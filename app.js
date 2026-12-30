@@ -36,6 +36,7 @@ let dlSources = [], dlSourceSel = [];   // 可用取链音源 / 当前勾选（�
 let onlineMode = false, onlineResults = [], onlineCurrentKey = '';  // 在线播放状态
 let onlineSearchBusy = false, onlineSearchStamp = '', onlinePollTimer = null, onlinePlayingKey = '';
 let onlineCoverToken = 0;  // 切歌令牌：在线封面异步返回时若已切歌则丢弃
+let onlineFetchSeq = 0;    // 在线取链代次：切歌后丢弃过期的取链结果（避免旧请求把新播放顶掉）
 let audioOnline = false;   // <audio> 当前是否加载在线代理流（与本地曲目隔离）
 let audioOnlineInserted = false;  // 当前在线流是否来自「插播队列」（播完要继续本地队列）
 let audioSwitching = false;  // 切换音源瞬间屏蔽 error，避免误触发本地重建
@@ -453,11 +454,19 @@ function playAt(id, keepQueue) {
   const t = all.find(x => x.id === id);
   if (!t) return;
   previewSeq++;   // 丢弃还没返回的合集取链结果
+  onlineFetchSeq++;   // 丢弃还没返回的在线取链结果
   audioSwitching = false;   // 本地接管音频，解除上一次在线/合集切换的 error 屏蔽
   audioOnline = false; audioOnlineInserted = false; audioCollection = false;   // 切回本地曲目
   collPlayingCid = ''; collPlayingIdx = -1; collLoading = false; collFailed = false;
   currentId = id;
-  if (!keepQueue) { insertedQueue = []; rebuildQueue(id); }
+  // 点歌只重建主队列；「插播下一首」队列保留（在线插播的歌不会因为点了首本地歌就丢掉），
+  // 只移除正在直接播放的这一首，避免播完又被插播队列重播一次
+  if (!keepQueue) {
+    const before = insertedQueue.length;
+    insertedQueue = insertedQueue.filter(x => !(x.type === 'local' && x.id === id));
+    rebuildQueue(id);
+    if (insertedQueue.length !== before) { updateNextHint(); updateQueuedRows(); }
+  }
   showTrack(t);
   ensureAudioGraph();
   // 按文件名定位音频（稳定标识），避免歌单增删导致 id 偏移而播错歌
@@ -547,9 +556,29 @@ function step(delta) {
     playCollectionAt(next);
     return;
   }
-  if (audioOnline && !audioOnlineInserted) { toast('在线试听不支持切歌，可点「插播」加入播放队列，或切回「自行导入」'); return; }
-  if (audioOnline && audioOnlineInserted) { audioOnline = false; audioOnlineInserted = false; }
-  if (currentId === null) { if (shown.length) playAt(shown[0].id); return; }
+  if (audioOnline && !audioOnlineInserted && onlineMode) {
+    toast('在线试听不支持切歌，可点「插播」加入播放队列，或切回「自行导入」'); return;
+  }
+  if (audioOnline && currentId === null && delta > 0 && insertedQueue.length) {
+    // 还没有本地播放头（如空歌单 / 只听了在线歌）：优先消费插播队列
+    consumeInserted(); return;
+  }
+  // 在线试听（普通试听或插播在线歌）：允许结束它并继续插播队列 / 本地歌单
+  if (audioOnline) {
+    if (currentId === null && !shown.length) {
+      // 空歌单且没有可播的本地歌：停掉在线试听
+      try { audio.pause(); } catch (e) {}
+      audioOnline = false; audioOnlineInserted = false;
+      playing = false; syncPlayUI();
+      return;
+    }
+    audioOnline = false; audioOnlineInserted = false;
+  }
+  if (currentId === null) {
+    if (shown.length) playAt(shown[0].id);
+    else { playing = false; syncPlayUI(); }
+    return;
+  }
   if (delta > 0) {
     if (insertedQueue.length) { consumeInserted(); return; }
     if (playMode === 'repeat-one') {
@@ -1236,8 +1265,12 @@ audio.addEventListener('ended', () => {
       // 插播的在线歌播完：清在线标志，继续消费插播队列/本地歌单
       audioOnline = false; audioOnlineInserted = false;
       try { step(1); } catch (e) { console.error('插播续播失败', e); }
+    } else if (!onlineMode) {
+      // 普通在线试听播完，但已经切回「自行导入」：按本地歌单继续（先消费插播队列）
+      audioOnline = false; audioOnlineInserted = false;
+      try { step(1); } catch (e) { console.error('在线试听续播失败', e); }
     } else {
-      playing = false; syncPlayUI();   // 普通在线试听播完停在末尾，不切本地歌单
+      playing = false; syncPlayUI();   // 在线搜索页里的普通试听播完停在末尾，不切本地歌单
     }
     return;
   }
@@ -1590,9 +1623,16 @@ function fetchOnlinePlay(meta, opts) {
   const key = meta && meta.key;
   if (!key) return;
   if (!inserted && !onlineMode) return;
+  if (!inserted) {
+    // 直接点播某首在线歌：若它还在插播队列里，移除以免播完又被插播重播一次
+    const before = insertedQueue.length;
+    insertedQueue = insertedQueue.filter(x => !(x.type === 'online' && x.meta.key === key));
+    if (insertedQueue.length !== before) { updateNextHint(); updateQueuedRows(); }
+  }
   clearOnlineRowLoading();
   if (!inserted && key === onlineCurrentKey && !audio.paused && !audio.error) return;
   previewSeq++;   // 丢弃还没返回的合集取链结果
+  const seq = ++onlineFetchSeq;   // 取链代次：期间若切到别的歌（本地/合集/另一首在线）就丢弃本次结果
   audioCollection = false; collPlayingCid = ''; collPlayingIdx = -1; collLoading = false; collFailed = false;
   if (row) {
     row.classList.add('loading');
@@ -1608,6 +1648,7 @@ function fetchOnlinePlay(meta, opts) {
   post('/api/online/url', {
     key: key, meta: meta, sources: dlSourceSel.slice(), quality: onlineQualityKey
   }).then(res => {
+    if (seq !== onlineFetchSeq) return;   // 已经切到别的歌：丢弃过期取链结果
     if (!inserted && !onlineMode) return;
     audioSwitching = false;
     if (res.error) {
@@ -1632,11 +1673,13 @@ function fetchOnlinePlay(meta, opts) {
         if (b) b.textContent = el.classList.contains('active') && playing ? '❚❚' : '▶';
       });
     }).catch(err => {
+      if (seq !== onlineFetchSeq) return;
       playing = false; syncPlayUI();
       clearOnlineRowLoading();
       toast('在线播放失败：' + (err && err.message || '直链不可用，可换音质档/音源再试'));
     });
   }).catch(() => {
+    if (seq !== onlineFetchSeq) return;
     audioSwitching = false;
     audioOnline = false; audioOnlineInserted = false;
     clearOnlineRowLoading();
@@ -1817,6 +1860,7 @@ async function playCollectionAt(idx, opts) {
   if (idx < 0 || idx >= songs.length) return;
   const song = songs[idx];
   const seq = ++previewSeq;
+  onlineFetchSeq++;   // 丢弃还没返回的在线取链结果
   const cid = currentCollection.id;
   const rk = cid + '#' + idx;
   if (!opts.retry) collRetry[rk] = 0;
