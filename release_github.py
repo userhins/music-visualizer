@@ -32,6 +32,16 @@ OUT_ROOT = os.path.normpath(os.path.join(BASE, '..', 'outputs'))
 API = 'https://api.github.com'
 UPLOADS = 'https://uploads.github.com'
 ASSETS = ['大杂烩音乐播放器_便携版.zip', '大杂烩音乐播放器_单文件版.exe', '说明文档.txt']
+# GitHub Release 附件名只保留 ASCII（中文会被替换成下划线），上传时用英文名
+ASSET_ASCII = {
+    '大杂烩音乐播放器_便携版.zip': 'DaZaHui-Music-Player_{ver}_Portable.zip',
+    '大杂烩音乐播放器_单文件版.exe': 'DaZaHui-Music-Player_{ver}_Standalone.exe',
+    '说明文档.txt': 'DaZaHui-Music-Player_{ver}_README.txt',
+}
+
+
+def asset_name(local_name, tag):
+    return ASSET_ASCII.get(local_name, local_name).format(ver=tag)
 TOKEN_FILES = [
     os.path.join(os.path.expanduser('~'), '.dhh_github_token'),
     os.path.join(BASE, '.github_token'),
@@ -152,8 +162,8 @@ def find_curl():
     return 'curl'
 
 
-def upload_asset(repo, release_id, token, file_path):
-    name = os.path.basename(file_path)
+def upload_asset(repo, release_id, token, file_path, upload_name=''):
+    name = upload_name or os.path.basename(file_path)
     size = os.path.getsize(file_path)
     q = urllib.parse.quote(name)
     url = '%s/repos/%s/releases/%d/assets?name=%s' % (UPLOADS, repo, release_id, q)
@@ -173,6 +183,13 @@ def upload_asset(repo, release_id, token, file_path):
         die('上传 %s 失败：%s' % (name, out[:500]))
     if info.get('state') != 'uploaded' or info.get('size') != size:
         die('上传 %s 校验失败：%s' % (name, json.dumps(info, ensure_ascii=False)[:500]))
+    if info.get('name') != name:
+        # 名字被 GitHub 改写（如非 ASCII）时改回预期名称
+        fixed = api('PATCH', '/repos/%s/releases/assets/%d' % (repo, info['id']), token, {'name': name})
+        if fixed.get('name') == name:
+            info = fixed
+        else:
+            print('  ! 附件名未能改为 %s（当前 %s），下载链接：%s' % (name, info.get('name'), info.get('browser_download_url')))
     print('  ✓ %s 已上传（%.1f MB，%.0fs）→ %s' % (name, size / 1048576, time.time() - t0, info.get('browser_download_url')))
 
 
@@ -294,13 +311,14 @@ def main():
         print('Release 已存在，更新说明并替换附件：%s' % rel.get('html_url'))
         rel = api('PATCH', '/repos/%s/releases/%d' % (repo, rel['id']), token, {'name': title, 'body': notes})
 
-    # 8. 上传附件（同名先删旧）
+    # 8. 上传附件（同名先删旧；GitHub 附件名用 ASCII，中文会被替换成下划线）
     existing = {a['name']: a for a in rel.get('assets') or []}
     for f in ASSETS:
-        if f in existing:
-            api('DELETE', '/repos/%s/releases/assets/%d' % (repo, existing[f]['id']), token)
-            print('  已移除旧附件：%s' % f)
-        upload_asset(repo, rel['id'], token, os.path.join(OUT_ROOT, f))
+        aname = asset_name(f, tag)
+        if aname in existing:
+            api('DELETE', '/repos/%s/releases/assets/%d' % (repo, existing[aname]['id']), token)
+            print('  已移除旧附件：%s' % aname)
+        upload_asset(repo, rel['id'], token, os.path.join(OUT_ROOT, f), aname)
 
     # 9. 汇总
     rel2 = api('GET', '/repos/%s/releases/%d' % (repo, rel['id']), token)

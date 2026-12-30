@@ -25,7 +25,9 @@
 ### 发布与文档
 - `build_dist.py` 打包清单加入 `collections_seed.json`，使用说明新增「五、合集与在线试听」章节并顺延后续章节；`outputs/说明文档.txt` 增加第 7 节。
 - 新增 `release_github.py`：一条命令完成「提交 → 打 tag → 推送 → 创建 GitHub Release → 上传 zip / exe / 说明文档」。
+- GitHub Release 附件名改用 ASCII（`DaZaHui-Music-Player_v0.4.0_Portable.zip` / `..._Standalone.exe` / `..._README.txt`），因为 GitHub 会把中文附件名替换成下划线；上传后自动校验并按预期名称修正。
 - 便携版 zip 294 条目 237.3MB；单文件版 exe 237.5MB（内嵌资源 291 个文件）。
+- 已发布到 GitHub：<https://github.com/userhins/music-visualizer/releases/tag/v0.4.0>。
 
 ## [v0.3.0] - 2026-12-29
 

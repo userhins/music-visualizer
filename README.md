@@ -8,13 +8,20 @@
 
 到本仓库的 **Releases** 页面下载最新版本：
 
-| 文件 | 说明 |
+| 文件（Release 附件名） | 说明 |
 | --- | --- |
-| `大杂烩音乐播放器_单文件版.exe` | 单个 exe，双击即用（自动解压程序文件并启动，升级直接双击新版 exe；歌单、设置、音乐库保存在 `%LOCALAPPDATA%\大杂烩音乐播放器`） |
-| `大杂烩音乐播放器_便携版.zip` | 解压到任意目录，双击 `大杂烩音乐播放器.exe` 或 `启动.bat` 使用；设置与数据随文件夹走 |
-| `说明文档.txt` | 详细使用说明 |
+| `DaZaHui-Music-Player_v0.4.0_Standalone.exe`（即单文件版 `大杂烩音乐播放器_单文件版.exe`） | 单个 exe，双击即用（自动解压程序文件并启动，升级直接双击新版 exe；歌单、设置、音乐库保存在 `%LOCALAPPDATA%\大杂烩音乐播放器`） |
+| `DaZaHui-Music-Player_v0.4.0_Portable.zip`（即便携版 `大杂烩音乐播放器_便携版.zip`） | 解压到任意目录，双击 `大杂烩音乐播放器.exe` 或 `启动.bat` 使用；设置与数据随文件夹走 |
+| `DaZaHui-Music-Player_v0.4.0_README.txt`（即 `说明文档.txt`） | 详细使用说明 |
 
 > 两个安装包都内置运行环境（Python / Node / PotPlayer / FxSound），无需另外安装。文件较大（约 237MB），放在 Release 附件里。
+> GitHub 的 Release 附件名只支持 ASCII（中文会被替换成下划线），所以附件用英文名；下载后解压/改名即为中文名文件，内容完全一致。
+
+最新版直链（把 `v0.4.0` 换成对应版本号，或访问 [最新 Release](../../releases/latest)）：
+
+- 单文件版：`https://github.com/userhins/music-visualizer/releases/download/v0.4.0/DaZaHui-Music-Player_v0.4.0_Standalone.exe`
+- 便携版：`https://github.com/userhins/music-visualizer/releases/download/v0.4.0/DaZaHui-Music-Player_v0.4.0_Portable.zip`
+- 说明文档：`https://github.com/userhins/music-visualizer/releases/download/v0.4.0/DaZaHui-Music-Player_v0.4.0_README.txt`
 
 ## 主要功能
 
@@ -23,7 +30,7 @@
 - **单曲放大页**：黑胶 + 唱臂 + 封面模糊背景 + 星空粒子 + 逐行歌词滚动高亮，可拖动歌词、点句播放。
 - **歌词关键词特效**：16 种全屏 Canvas 特效 + 单曲专属时间轴脚本，仅页面在前台时触发。
 - **搜歌下载**：网易云 + QQ 音乐搜索，洛雪自定义音源取链，并行下载、单独取消，自动补抓歌词。
-- **歌单合集 + 在线试听**：左侧栏「合集」列出我的歌单与各歌手合集；点歌在线匹配音源、流式播放，不下载不保存到本地——把程序发给别人（对方没有歌曲文件）也能看到合集并试听。
+- **歌单合集 + 在线试听**：左侧栏「合集」列出我的歌单与各歌手合集；自己听本地歌曲时仍直接读取本地音乐库（如 `D:\大杂烩`），点合集歌曲时改为在线匹配音源、流式播放，不下载不保存到本地——把程序发给别人（对方没有歌曲文件）也能看到合集并试听，对方也可以自行「＋ 导入」自己的歌曲文件/文件夹。
 - **在线播放**：在线搜索并试听网络歌曲，可插播到当前队列，播完回到原本地歌单。
 - **FxSound 音效**：放大页右上角「🎛 音效」实时调节清晰度 / 环绕 / 低音 / 均衡器等，首次使用自动准备虚拟声卡驱动。
 - **专辑封面**：内嵌封面优先，其次自动联网抓取并缓存，最后用歌手图兜底。
