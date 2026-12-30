@@ -814,6 +814,21 @@ function renderLyricBoxes(emptySide, emptyNp) {
   const linesHtml = () => lyricLines.map((l, i) => `<div class="line" data-i="${i}">${esc(l.content) || '&nbsp;'}</div>`).join('');
   $('lyric-body').innerHTML = lyricLines.length ? linesHtml() : emptySide;
   $('np-lyric-lines').innerHTML = lyricLines.length ? linesHtml() : emptyNp;
+  syncNpLyricPad();
+}
+/* 放大页歌词上下留白：让第一句（作词/作曲等）和最后一句（制作人/版权等）也能滚到视觉中心，
+   否则首尾行只能贴在被渐隐遮罩盖住的容器边缘，手动滑动永远滑不到它们 */
+function syncNpLyricPad() {
+  const sc = $('np-lyric-scroll');
+  const lines = $('np-lyric-lines');
+  if (!sc || !lines) return;
+  const h = sc.clientHeight;
+  if (!h) return;
+  const pad = Math.max(20, Math.round(h / 2 - 24));
+  if (lines.style.paddingTop !== pad + 'px') {
+    lines.style.paddingTop = pad + 'px';
+    lines.style.paddingBottom = pad + 'px';
+  }
 }
 /* ---------- 歌词加载：本地（含子文件夹）/ 在线播放自动匹配 ---------- */
 let lyricCtx = null;          // 当前歌曲的歌词归属：本地曲目或在线播放
@@ -1203,6 +1218,7 @@ function resetLyricIdle() {
 function enterLyricBrowsing() {
   if (!expanded || !lyricLines.length) return;
   npLyricBrowsing = true;
+  syncNpLyricPad();
   const sc = $('np-lyric-scroll');
   sc.scrollTo({top: sc.scrollTop, behavior: 'instant'});   // 打断可能进行中的平滑自动滚动
   showLyricLock(npLyricCenterIdx());
@@ -1451,7 +1467,12 @@ function drawParticles() {
   }
   requestAnimationFrame(drawParticles);
 }
-window.addEventListener('resize', () => { if (expanded) initParticles(); });
+window.addEventListener('resize', () => {
+  if (!expanded) return;
+  initParticles();
+  syncNpLyricPad();
+  if (!npLyricBrowsing && activeLyricIdx >= 0) syncLyricBox('np-lyric-scroll', activeLyricIdx);
+});
 
 /* ---------- 单曲放大页 ---------- */
 function setExpanded(on) {
@@ -1460,9 +1481,10 @@ function setExpanded(on) {
   hideLyricLock();   // 进出放大页都回到默认「跟随当前播放句」
   if (on) {
     initParticles();
+    syncNpLyricPad();
     // 仅在听本地歌、且从未选过本地曲目时补默认曲目；在线播放/合集试听时不能覆盖当前歌曲与歌词
     if (currentId === null && all.length && !audioOnline) { currentId = all[0].id; showTrack(all[0]); }
-    if (activeLyricIdx >= 0) setTimeout(() => syncLyric(lyricLines[activeLyricIdx].t + 0.01), 420);
+    if (activeLyricIdx >= 0) setTimeout(() => { syncNpLyricPad(); syncLyric(lyricLines[activeLyricIdx].t + 0.01); }, 420);
   }
 }
 
