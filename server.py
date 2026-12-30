@@ -2320,7 +2320,6 @@ def _pick_paths(kind):
 # 因此没有歌曲文件的人也能直接试听，且不会在本地留下歌曲文件。
 COLLECTIONS_PATH = os.path.join(os.path.dirname(USER_CONFIG_PATH) or BASE, 'collections.json')
 COLLECTIONS_SEED = os.path.join(BASE, 'collections_seed.json')
-COLLECTION_MIN_ARTIST = 8        # 歌手歌曲数达到该值自动生成「XX合集」
 collections_lock = threading.RLock()
 collections_cache = None
 collections_auto_n = -1          # 自动生成合集时的曲目数（-1 表示来自文件）
@@ -2342,9 +2341,10 @@ def _clean_album(v):
     return s
 
 
-def build_collections_from_tracks(ts, min_artist=COLLECTION_MIN_ARTIST):
-    """按歌单生成合集：我的歌单（全部歌曲）+ 歌曲数达到 min_artist 的歌手合集。
-    只保存歌名/歌手/专辑/时长等文本信息（不含音频），便于随程序拷给别人在线试听。"""
+def build_collections_from_tracks(ts, min_artist=None):
+    """按歌单生成合集：默认只保留「我的歌单」（全部歌曲），不再按歌手自动生成合集。
+    只保存歌名/歌手/专辑/时长等文本信息（不含音频），便于随程序拷给别人在线试听。
+    （min_artist 参数仅为兼容旧调用保留，已不再生成歌手合集。）"""
     songs = []
     for t in (ts or []):
         title = (t.get('title') or '').strip()
@@ -2359,27 +2359,12 @@ def build_collections_from_tracks(ts, min_artist=COLLECTION_MIN_ARTIST):
         if t.get('file'):
             item['file'] = t['file']
         songs.append(item)
-    cols = [{
+    return [{
         'id': 'all',
         'name': '我的歌单',
         'desc': '我的全部歌单 · %d 首 · 在线试听不保存本地' % len(songs),
         'songs': songs,
     }]
-    by_artist = {}
-    for s in songs:
-        a = s.get('artist') or ''
-        if a:
-            by_artist.setdefault(a, []).append(s)
-    for artist, arr in sorted(by_artist.items(), key=lambda kv: (-len(kv[1]), kv[0])):
-        if len(arr) < min_artist:
-            continue
-        cols.append({
-            'id': 'artist:' + artist,
-            'name': artist + '合集',
-            'desc': '%s · %d 首 · 在线试听不保存本地' % (artist, len(arr)),
-            'songs': arr,
-        })
-    return cols
 
 
 def _collections_valid(data):
@@ -2421,6 +2406,12 @@ def load_collections(force=False):
             if tracks:
                 _write_collections_locked(data)
         else:
+            # 兼容旧版本数据：合集里只保留「我的歌单」和自建合集，移除旧版按歌手自动生成的合集
+            cols = data.get('collections') or []
+            kept = [c for c in cols if c.get('custom') or c.get('id') == 'all']
+            if len(kept) != len(cols):
+                data = dict(data, collections=kept, updated=time.time())
+                _write_collections_locked(data)
             collections_auto_n = -1
         collections_cache = data
         return data
@@ -2500,7 +2491,7 @@ def collection_detail(cid):
 
 
 def refresh_collections():
-    """按当前歌单重新生成合集（我的歌单 + 歌手合集），自建合集原样保留，保存到数据目录"""
+    """按当前歌单重新生成合集（我的歌单），自建合集原样保留，保存到数据目录"""
     global collections_cache, collections_auto_n
     with collections_lock:
         if not tracks:
