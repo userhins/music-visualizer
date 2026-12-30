@@ -28,7 +28,7 @@ PORT = int(os.environ.get('DHH_PORT') or '8765')
 URL = 'http://127.0.0.1:%d' % PORT
 NO_WINDOW = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
 CODE_FILES = ('server.py', 'config.py', 'meta.py', 'cover_fetch.py', 'dl_worker.py', 'fx_setup.py',
-              'index.html', 'app.js', 'style.css', 'fx.js', 'lx_sandbox.js', 'pinyin_map.json')
+              'subtitle_overlay.py', 'index.html', 'app.js', 'style.css', 'fx.js', 'lx_sandbox.js', 'pinyin_map.json')
 
 
 def payload_digest():

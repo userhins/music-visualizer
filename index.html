@@ -28,7 +28,7 @@
       <button class="nav-item active" data-view="all"><span class="nav-ico">♫</span> 全部歌曲 <span class="nav-count" id="nav-count-all">0</span></button>
       <button class="nav-item" data-view="liked"><span class="nav-ico">♥</span> 我喜欢的 <span class="nav-count" id="nav-count-liked">0</span></button>
       <button class="nav-item" data-view="recent"><span class="nav-ico">◷</span> 最近播放 <span class="nav-count" id="nav-count-recent">0</span></button>
-      <div class="nav-label nav-label-row"><span>合集</span><button class="nav-mini-btn" id="btn-coll-refresh" title="按当前歌单重新生成合集（我的歌单 + 歌手合集）">⟳ 刷新</button></div>
+      <div class="nav-label nav-label-row"><span>合集</span><span class="nav-label-btns"><button class="nav-mini-btn" id="btn-coll-new" title="新建自建合集：自定义名称，可加入本地歌曲和在线搜到的歌">＋ 新建</button><button class="nav-mini-btn" id="btn-coll-refresh" title="按当前歌单重新生成合集（我的歌单 + 歌手合集；自建合集会保留）">⟳ 刷新</button></span></div>
       <div class="coll-list" id="coll-list"><div class="coll-empty">加载中…</div></div>
       <div class="nav-label">按歌手</div>
       <div class="artist-list" id="artist-list"></div>
@@ -142,6 +142,7 @@
           <button class="ctrl" id="btn-next" title="下一首">⏭</button>
           <button class="ctrl" id="btn-expand" title="单曲放大">⤢</button>
           <button class="ctrl" id="btn-lyric" title="歌词">词</button>
+          <button class="ctrl" id="btn-subtitle" title="桌面字幕：在桌面悬浮显示当前歌词（可拖动 / 滚轮缩放 / 右键关闭）">幕</button>
           <div class="vol-wrap">
             <span class="vol-ico">🔊</span>
             <input type="range" id="volume" min="0" max="1" step="0.01" value="0.85" title="音量">
@@ -159,6 +160,7 @@
         <div class="th-album">专辑</div>
         <div class="th-format">格式</div>
         <div class="th-dur">时长</div>
+        <div class="th-add" title="加入自建合集">＋</div>
         <div class="th-next" title="插播下一首">⤭</div>
         <div class="th-like">♥</div>
       </div>
@@ -172,11 +174,16 @@
             <div class="coll-sub" id="coll-sub">点任意歌曲即在线试听：流式读取，不下载、不保存到本地</div>
           </div>
           <div class="coll-actions">
+            <div class="coll-tools" id="coll-tools" hidden>
+              <button class="coll-tool-btn" id="coll-add-local" title="从本地歌单选择歌曲加入这个合集">＋ 添加歌曲</button>
+              <button class="coll-tool-btn" id="coll-rename" title="重命名这个合集">✎ 重命名</button>
+              <button class="coll-tool-btn danger" id="coll-delete" title="删除这个自建合集（不会删除本地歌曲文件）">✕ 删除</button>
+            </div>
             <label class="online-quality" title="合集试听优先音质（默认 FLAC 无损）">
               <span>试听音质</span>
               <select id="coll-quality"></select>
             </label>
-            <button class="coll-play-all" id="coll-play-all" title="从第一首开始在线播放整个合集">▶ 播放全部</button>
+            <button class="coll-play-all" id="coll-play-all" title="从第一首开始播放整个合集">▶ 播放全部</button>
           </div>
         </div>
         <div class="coll-songs" id="coll-songs"></div>
@@ -213,6 +220,7 @@
   <div class="np-top">
     <button class="np-back" id="np-back">‹ 返回列表</button>
     <div class="np-mode">单曲放大 · 歌词空间</div>
+    <button class="np-engine np-sub-btn" id="np-subtitle" title="桌面字幕：在桌面悬浮显示当前歌词（可拖动 / 滚轮缩放 / 右键关闭）">🖥 桌面字幕</button>
     <button class="np-engine np-fx-btn" id="np-fx" title="FxSound 音效调音台">🎛 音效</button>
     <button class="np-engine" id="np-pot" title="改用 PotPlayer 打开">↗ PotPlayer</button>
   </div>
@@ -456,6 +464,76 @@
         <button class="btn-ghost" id="lyric-import-btn" title="从电脑选择 .lrc 歌词文件并使用">导入本地 .lrc…</button>
         <button class="btn-ghost" id="lyric-cancel">关闭</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- 新建 / 重命名合集 -->
+<div class="modal-backdrop" id="coll-name-modal" hidden>
+  <div class="modal coll-small-modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="coll-name-title">新建合集</div>
+        <div class="modal-sub" id="coll-name-sub">给合集起个名字，之后可以把本地歌曲和在线搜到的歌添加进来</div>
+      </div>
+      <button class="modal-close" id="coll-name-close" title="关闭">×</button>
+    </div>
+    <div class="coll-name-body">
+      <input type="text" id="coll-name-input" maxlength="24" placeholder="例如：通勤循环、2026 最爱、KTV 必点…" autocomplete="off">
+      <div class="coll-name-msg" id="coll-name-msg"></div>
+    </div>
+    <div class="modal-foot">
+      <span class="dl-selected"></span>
+      <div class="dl-foot-btns">
+        <button class="btn-ghost" id="coll-name-cancel">取消</button>
+        <button class="dl-download-btn" id="coll-name-ok">创建</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 把歌曲加入自建合集（可选已有合集，或新建并添加） -->
+<div class="modal-backdrop" id="coll-pick-modal" hidden>
+  <div class="modal coll-pick-modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">＋ 添加到自建合集</div>
+        <div class="modal-sub">选一个自建合集加入，或直接输入名称新建一个合集并添加</div>
+      </div>
+      <button class="modal-close" id="coll-pick-close" title="关闭">×</button>
+    </div>
+    <div class="coll-pick-song" id="coll-pick-song"></div>
+    <div class="coll-pick-new">
+      <input type="text" id="coll-pick-newname" maxlength="24" placeholder="新建合集并添加，输入合集名称…" autocomplete="off">
+      <button class="dl-search-btn" id="coll-pick-create">新建并添加</button>
+    </div>
+    <div class="coll-pick-list" id="coll-pick-list"></div>
+    <div class="modal-foot">
+      <span class="dl-selected" id="coll-pick-msg"></span>
+      <div class="dl-foot-btns"><button class="btn-ghost" id="coll-pick-cancel">关闭</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- 从本地歌单选择歌曲加入当前自建合集 -->
+<div class="modal-backdrop" id="coll-local-modal" hidden>
+  <div class="modal coll-pick-modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="coll-local-title">＋ 从本地歌单添加歌曲</div>
+        <div class="modal-sub">点「添加」把歌曲加入当前自建合集；可连续添加多首，本地歌曲会直接读取本地文件播放</div>
+      </div>
+      <button class="modal-close" id="coll-local-close" title="关闭">×</button>
+    </div>
+    <div class="dl-search-bar">
+      <span class="dl-search-ico">⌕</span>
+      <input type="text" id="coll-local-search" placeholder="搜索歌名、歌手、专辑…" autocomplete="off">
+      <button class="dl-search-btn" id="coll-local-search-btn">搜索</button>
+    </div>
+    <div class="coll-pick-list" id="coll-local-list"></div>
+    <div class="modal-foot">
+      <span class="dl-selected" id="coll-local-msg">已加入 0 首</span>
+      <div class="dl-foot-btns"><button class="btn-ghost" id="coll-local-done">完成</button></div>
     </div>
   </div>
 </div>

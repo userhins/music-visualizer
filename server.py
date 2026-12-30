@@ -19,6 +19,7 @@ import subprocess
 import threading
 import shutil
 import tempfile
+import uuid
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs, unquote
 import urllib.request
@@ -2425,13 +2426,20 @@ def load_collections(force=False):
         return data
 
 
+def _collections_keep_custom(data):
+    """深拷贝现有合集里的自建合集（刷新/重建自动合集时保留用户自建的合集与歌曲）"""
+    import copy
+    return [copy.deepcopy(c) for c in (data.get('collections') or []) if c.get('custom')]
+
+
 def _ensure_collections_synced():
-    """自动生成的合集（库里原本没有歌曲）在歌单变化后按新歌单重建"""
+    """自动生成的合集（库里原本没有歌曲）在歌单变化后按新歌单重建；自建合集原样保留"""
     global collections_cache, collections_auto_n
     with collections_lock:
         if collections_auto_n >= 0 and collections_auto_n != len(tracks):
+            keep = _collections_keep_custom(load_collections())
             data = {'version': 1, 'updated': time.time(),
-                    'collections': build_collections_from_tracks(tracks)}
+                    'collections': build_collections_from_tracks(tracks) + keep}
             collections_cache = data
             collections_auto_n = len(tracks)
             if tracks:
@@ -2460,6 +2468,7 @@ def collections_summary():
             'desc': c.get('desc') or '',
             'count': len(songs),
             'cover': _collection_cover(songs),
+            'custom': bool(c.get('custom')),
         })
     return {'collections': out, 'updated': data.get('updated') or 0}
 
@@ -2479,28 +2488,238 @@ def collection_detail(cid):
                 'duration': float(s.get('duration') or 0),
             }
             f = s.get('file') or ''
+            if f:
+                item['file'] = f      # 前端据此判断本机是否有这首歌的本地文件（有则直接读本地，没有则在线试听）
             t = track_by_file.get(f.lower()) if f else None
             if t and t.get('cover'):
                 item['cover'] = t['cover']
             songs.append(item)
         return {'id': c.get('id'), 'name': c.get('name') or '合集', 'desc': c.get('desc') or '',
-                'count': len(songs), 'songs': songs}
+                'count': len(songs), 'songs': songs, 'custom': bool(c.get('custom'))}
     return {'error': '合集不存在或已被刷新，请重新选择'}
 
 
 def refresh_collections():
-    """按当前歌单重新生成合集（我的歌单 + 歌手合集）并保存到数据目录"""
+    """按当前歌单重新生成合集（我的歌单 + 歌手合集），自建合集原样保留，保存到数据目录"""
     global collections_cache, collections_auto_n
     with collections_lock:
         if not tracks:
             return {'error': '本地歌单还没有歌曲：当前显示的是随程序附带的合集，读取歌曲后再点刷新即可按你的歌单重新生成'}
+        keep = _collections_keep_custom(load_collections())
         data = {'version': 1, 'updated': time.time(),
-                'collections': build_collections_from_tracks(tracks)}
+                'collections': build_collections_from_tracks(tracks) + keep}
         if not _write_collections_locked(data):
             return {'error': '保存合集失败，请检查数据目录写入权限'}
         collections_cache = data
         collections_auto_n = -1
     return collections_summary()
+
+
+# ---------------- 自建合集（用户自定义名称，可加入本地歌曲 / 在线搜到的歌） ----------------
+CUSTOM_COLLECTION_MAX = 50        # 自建合集数量上限
+CUSTOM_COLLECTION_NAME_MAX = 24   # 合集名称长度上限
+
+
+def _clean_coll_name(name):
+    s = ' '.join(str(name or '').split()).strip()
+    return s[:CUSTOM_COLLECTION_NAME_MAX]
+
+
+def _clean_song_item(song):
+    """把前端/搜索结果传来的歌曲信息清洗成合集条目（只存文本元数据；有本地文件则带 file）"""
+    if not isinstance(song, dict):
+        return None
+    title = str(song.get('title') or song.get('songname') or song.get('name') or '').strip()
+    if not title:
+        return None
+    item = {
+        'title': title[:160],
+        'artist': str(song.get('artist') or song.get('singers') or '').strip()[:120],
+        'album': _clean_album(song.get('album'))[:160],
+        'duration': round(max(0.0, _parse_duration_sec(song.get('duration'))), 1),
+    }
+    f = str(song.get('file') or '').strip()
+    if f:
+        item['file'] = f[:500]
+    return item
+
+
+def _song_dup_key(item):
+    """判重：同一首本地文件，或 歌名+歌手 相同，视为同一首"""
+    f = str(item.get('file') or '').strip().lower()
+    if f:
+        return 'file:' + f
+    return 'ta:%s|%s' % (_norm_text(item.get('title')), _norm_text(item.get('artist')))
+
+
+def _song_in_collection(col, item):
+    k = _song_dup_key(item)
+    for s in col.get('songs') or []:
+        if _song_dup_key(s) == k:
+            return True
+        # 本地文件与在线条目之间也按 歌名+歌手 判重
+        if (_norm_text(s.get('title')) == _norm_text(item.get('title'))
+                and _norm_text(s.get('artist')) == _norm_text(item.get('artist'))):
+            return True
+    return False
+
+
+def _find_custom_collection(data, cid):
+    for c in data.get('collections') or []:
+        if c.get('id') == cid and c.get('custom'):
+            return c
+    return None
+
+
+def _commit_collections_locked(data):
+    """写入合集数据文件并更新内存缓存；失败返回 False（调用方负责回滚）"""
+    global collections_cache
+    data['updated'] = time.time()
+    if not _write_collections_locked(data):
+        return False
+    collections_cache = data
+    return True
+
+
+def create_custom_collection(name, song=None):
+    """新建自建合集；可同时把一首歌（song）放进去"""
+    global collections_cache
+    nm = _clean_coll_name(name)
+    if not nm:
+        return {'error': '请输入合集名称'}
+    with collections_lock:
+        import copy
+        data = copy.deepcopy(load_collections())
+        cols = data.setdefault('collections', [])
+        if any(c.get('custom') and (c.get('name') or '') == nm for c in cols):
+            return {'error': '已有同名合集「%s」，换一个名字吧' % nm}
+        if len([c for c in cols if c.get('custom')]) >= CUSTOM_COLLECTION_MAX:
+            return {'error': '自建合集最多 %d 个，先删掉不用的合集吧' % CUSTOM_COLLECTION_MAX}
+        cid = 'user:' + uuid.uuid4().hex[:10]
+        col = {'id': cid, 'name': nm, 'desc': '自建合集', 'custom': True,
+               'created': time.time(), 'songs': []}
+        item = _clean_song_item(song) if song else None
+        if item:
+            col['songs'].append(item)
+        cols.append(col)
+        old_cache = collections_cache
+        if not _commit_collections_locked(data):
+            collections_cache = old_cache
+            return {'error': '保存合集失败，请检查数据目录写入权限'}
+    out = {'ok': True, 'id': cid, 'name': nm, 'added': bool(item)}
+    out.update(collections_summary())
+    return out
+
+
+def rename_custom_collection(cid, name):
+    global collections_cache
+    nm = _clean_coll_name(name)
+    if not nm:
+        return {'error': '请输入合集名称'}
+    with collections_lock:
+        import copy
+        data = copy.deepcopy(load_collections())
+        col = _find_custom_collection(data, cid)
+        if col is None:
+            return {'error': '自建合集不存在或已被删除'}
+        if any(c.get('custom') and c.get('id') != cid and (c.get('name') or '') == nm
+               for c in data.get('collections') or []):
+            return {'error': '已有同名合集「%s」，换一个名字吧' % nm}
+        col['name'] = nm
+        col['desc'] = '自建合集'
+        old_cache = collections_cache
+        if not _commit_collections_locked(data):
+            collections_cache = old_cache
+            return {'error': '保存合集失败，请检查数据目录写入权限'}
+    out = {'ok': True, 'id': cid, 'name': nm}
+    out.update(collections_summary())
+    return out
+
+
+def delete_custom_collection(cid):
+    global collections_cache
+    with collections_lock:
+        import copy
+        data = copy.deepcopy(load_collections())
+        col = _find_custom_collection(data, cid)
+        if col is None:
+            return {'error': '自建合集不存在或已被删除'}
+        name = col.get('name') or ''
+        data['collections'] = [c for c in data.get('collections') or [] if c.get('id') != cid]
+        old_cache = collections_cache
+        if not _commit_collections_locked(data):
+            collections_cache = old_cache
+            return {'error': '保存合集失败，请检查数据目录写入权限'}
+    out = {'ok': True, 'id': cid, 'name': name}
+    out.update(collections_summary())
+    return out
+
+
+def add_song_to_collection(cid, song):
+    """把一首歌（本地歌曲或在线搜到的歌）加入自建合集；重复添加不报错"""
+    global collections_cache
+    with collections_lock:
+        import copy
+        data = copy.deepcopy(load_collections())
+        col = _find_custom_collection(data, cid)
+        if col is None:
+            return {'error': '只能添加到自建合集：合集不存在，或它不是自建的'}
+        item = _clean_song_item(song)
+        if not item:
+            return {'error': '歌曲信息不完整（缺少歌名），无法添加'}
+        songs = col.setdefault('songs', [])
+        duplicate = _song_in_collection(col, item)
+        if not duplicate:
+            songs.append(item)
+        old_cache = collections_cache
+        if not _commit_collections_locked(data):
+            collections_cache = old_cache
+            return {'error': '保存合集失败，请检查数据目录写入权限'}
+    out = {'ok': True, 'id': cid, 'name': col.get('name') or '', 'duplicate': duplicate,
+           'count': len(songs)}
+    out.update(collections_summary())
+    return out
+
+
+def remove_song_from_collection(cid, index=None, song=None):
+    """从自建合集移除一首歌（按序号，或按歌名+歌手/文件名匹配）"""
+    global collections_cache
+    with collections_lock:
+        import copy
+        data = copy.deepcopy(load_collections())
+        col = _find_custom_collection(data, cid)
+        if col is None:
+            return {'error': '自建合集不存在或已被删除'}
+        songs = col.setdefault('songs', [])
+        pos = -1
+        try:
+            i = int(index)
+        except (TypeError, ValueError):
+            i = -1
+        if 0 <= i < len(songs):
+            pos = i
+        elif isinstance(song, dict):
+            item = _clean_song_item(song)
+            if item:
+                k = _song_dup_key(item)
+                for j, s in enumerate(songs):
+                    if _song_dup_key(s) == k or (
+                            _norm_text(s.get('title')) == _norm_text(item.get('title'))
+                            and _norm_text(s.get('artist')) == _norm_text(item.get('artist'))):
+                        pos = j
+                        break
+        if pos < 0:
+            return {'error': '这首歌不在该合集里（可能已经移除）'}
+        removed = songs.pop(pos)
+        old_cache = collections_cache
+        if not _commit_collections_locked(data):
+            collections_cache = old_cache
+            return {'error': '保存合集失败，请检查数据目录写入权限'}
+    out = {'ok': True, 'id': cid, 'name': col.get('name') or '', 'index': pos,
+           'removed': {'title': removed.get('title') or '', 'artist': removed.get('artist') or ''},
+           'count': len(songs)}
+    out.update(collections_summary())
+    return out
 
 
 def _preview_search(keyword, timeout=8.5):
@@ -2692,6 +2911,100 @@ def resolve_preview(title, artist='', album='', duration=0, quality_key='', sour
             for k, _ in sorted(preview_cache.items(), key=lambda kv: kv[1]['created'])[:100]:
                 preview_cache.pop(k, None)
     return dict(result)
+
+
+# ---------------- 桌面字幕（桌面悬浮歌词：独立置顶透明窗口 subtitle_overlay.py） ----------------
+# 页面把当前歌词行/下一行/播放状态推给服务端（内存中保存），悬浮窗定时轮询并绘制；
+# 悬浮窗是一个独立的 Win32 分层窗口进程（GDI+ 逐像素透明文字），可拖动、滚轮缩放字号、右键关闭。
+subtitle_lock = threading.RLock()
+subtitle_proc = None
+subtitle_state = {'playing': False, 'title': '', 'artist': '', 'line': '', 'next': '',
+                  'updated': 0, 'idx': -1}
+
+
+def subtitle_proc_alive():
+    global subtitle_proc
+    with subtitle_lock:
+        p = subtitle_proc
+        if p is None:
+            return False
+        if p.poll() is not None:
+            subtitle_proc = None
+            return False
+        return True
+
+
+def subtitle_start():
+    """启动桌面字幕悬浮窗（已启动则直接返回）"""
+    global subtitle_proc
+    with subtitle_lock:
+        if subtitle_proc is not None and subtitle_proc.poll() is None:
+            return {'ok': True, 'enabled': True, 'pid': subtitle_proc.pid}
+        script = os.path.join(BASE, 'subtitle_overlay.py')
+        if not os.path.isfile(script):
+            return {'error': '缺少桌面字幕组件（subtitle_overlay.py），请重新解压完整程序包'}
+        py = sys.executable
+        pw = os.path.join(os.path.dirname(py), 'pythonw.exe')
+        if os.path.isfile(pw):
+            py = pw
+        data_dir = os.path.dirname(USER_CONFIG_PATH) or BASE
+        args = [py, script, '--port', str(PORT), '--data-dir', data_dir]
+        try:
+            kwargs = {'cwd': BASE, 'close_fds': True}
+            if os.name == 'nt':
+                kwargs['creationflags'] = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
+            subtitle_proc = subprocess.Popen(args, **kwargs)
+        except Exception as e:
+            return {'error': '启动桌面字幕失败：%s' % e}
+        return {'ok': True, 'enabled': True, 'pid': subtitle_proc.pid}
+
+
+def subtitle_stop():
+    """关闭桌面字幕悬浮窗"""
+    global subtitle_proc
+    with subtitle_lock:
+        p = subtitle_proc
+        subtitle_proc = None
+    if p is not None and p.poll() is None:
+        try:
+            p.terminate()
+        except Exception:
+            pass
+        try:
+            p.wait(timeout=2)
+        except Exception:
+            try:
+                p.kill()
+            except Exception:
+                pass
+    return {'ok': True, 'enabled': False}
+
+
+def subtitle_update(body):
+    """更新当前歌词状态（页面在切歌/换歌词/播放暂停/歌词行变化时推送）"""
+    with subtitle_lock:
+        subtitle_state['playing'] = bool(body.get('playing'))
+        subtitle_state['title'] = str(body.get('title') or '')[:200]
+        subtitle_state['artist'] = str(body.get('artist') or '')[:200]
+        subtitle_state['line'] = str(body.get('line') or '')[:400]
+        subtitle_state['next'] = str(body.get('next') or '')[:400]
+        try:
+            subtitle_state['idx'] = int(body.get('idx', -1))
+        except (TypeError, ValueError):
+            subtitle_state['idx'] = -1
+        subtitle_state['updated'] = time.time()
+        snap = dict(subtitle_state)
+    snap['ok'] = True
+    snap['enabled'] = subtitle_proc_alive()
+    return snap
+
+
+def subtitle_snapshot():
+    with subtitle_lock:
+        snap = dict(subtitle_state)
+    snap['ok'] = True
+    snap['enabled'] = subtitle_proc_alive()
+    return snap
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -2892,6 +3205,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(collections_summary())
         if path == '/api/collections/detail':
             return self._send(collection_detail(qs.get('id', [''])[0]))
+        if path == '/api/subtitle/state':
+            return self._send(subtitle_snapshot())
         if path == '/api/online/stream':
             tok = qs.get('token', [''])[0]
             with online_lock:
@@ -3230,6 +3545,41 @@ class Handler(BaseHTTPRequestHandler):
             if r.get('error'):
                 return self._send(r, code=500)
             return self._send(r)
+        if path == '/api/collections/create':
+            r = create_custom_collection(body.get('name'), body.get('song'))
+            if r.get('error'):
+                return self._send(r, code=400)
+            return self._send(r)
+        if path == '/api/collections/rename':
+            r = rename_custom_collection(str(body.get('id') or ''), body.get('name'))
+            if r.get('error'):
+                return self._send(r, code=400)
+            return self._send(r)
+        if path == '/api/collections/delete':
+            r = delete_custom_collection(str(body.get('id') or ''))
+            if r.get('error'):
+                return self._send(r, code=400)
+            return self._send(r)
+        if path == '/api/collections/songs/add':
+            r = add_song_to_collection(str(body.get('id') or ''), body.get('song'))
+            if r.get('error'):
+                return self._send(r, code=400)
+            return self._send(r)
+        if path == '/api/collections/songs/remove':
+            r = remove_song_from_collection(str(body.get('id') or ''), body.get('index'), body.get('song'))
+            if r.get('error'):
+                return self._send(r, code=400)
+            return self._send(r)
+        if path == '/api/subtitle/state':
+            return self._send(subtitle_update(body))
+        if path == '/api/subtitle/toggle':
+            want = body.get('on')
+            if want is None:
+                want = not subtitle_proc_alive()
+            r = subtitle_start() if want else subtitle_stop()
+            if r.get('error'):
+                return self._send(r, code=500)
+            return self._send(r)
         if path == '/api/preview/resolve':
             # 合集在线试听：按歌名+歌手匹配在线音源并生成代理流地址（只读流式播放，不落盘）
             raw_sources = body.get('sources') or []
@@ -3249,6 +3599,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 CODE_FILES = ('server.py', 'config.py', 'meta.py', 'cover_fetch.py', 'dl_worker.py', 'fx_setup.py',
+              'subtitle_overlay.py',
               'index.html', 'app.js', 'style.css', 'fx.js', 'lx_sandbox.js', 'pinyin_map.json')
 
 SERVER = None   # 当前 HTTP 服务实例（供 /api/shutdown 优雅退出）
@@ -3275,6 +3626,10 @@ def shutdown_server():
     """优雅停掉服务：结束本进程启动的下载/搜索子进程，再关闭 HTTP 监听。
     单文件版升级替换解压目录前，启动器会调用 /api/shutdown 让旧服务先退出，
     避免旧 python 进程占用目录导致新版本无法替换。"""
+    try:
+        subtitle_stop()   # 桌面字幕悬浮窗随服务一起关闭
+    except Exception:
+        pass
     try:
         with dl_lock:
             procs = [j.get('proc') for j in dl_jobs.values()]

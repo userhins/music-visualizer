@@ -51,6 +51,14 @@ let collFailed = false;           // 当前合集歌曲取链/播放失败
 let previewSeq = 0;               // 合集取链代次：切歌/换歌后丢弃过期结果
 let collOpenSeq = 0;              // 合集详情请求代次
 const collRetry = {};             // 合集直链失效自动重取次数：'<合集id>#<序号>' -> n
+let collNameCtx = null;           // 新建/重命名自建合集弹窗上下文 {mode:'create'|'rename', cid}
+let collPickSong = null;          // 「添加到自建合集」弹窗里当前要添加的歌曲
+let collLocalCid = '';            // 「从本地歌单添加」弹窗对应的自建合集 id
+let collLocalAdded = new Set();   // 本次弹窗里已添加的本地曲目 id
+let collLocalAddedCount = 0;      // 本次弹窗里新加入的歌曲数
+let subtitleOn = false;           // 桌面字幕是否开启（以服务端实际进程状态为准）
+let subtitleWatchTimer = 0;       // 轮询桌面字幕是否被右键关闭
+let subtitleLastSig = '';         // 上一次推送给桌面字幕的状态签名（避免重复请求）
 
 const audio = $('audio');
 const cv = $('visualizer'), cx = cv.getContext('2d');
@@ -224,9 +232,15 @@ function renderList() {
       <div class="t-cell t-album ${t.album ? '' : 'empty'}">${esc(t.album || '—')}</div>
       <div><span class="fmt ${t.ext === 'flac' ? 'lossless' : ''}">${badge}</span></div>
       <div class="t-dur" title="${quality}">${t.duration ? fmtTime(t.duration) : '—'}</div>
+      <div class="t-add" data-add="${t.id}" title="加入自建合集">＋</div>
       <div class="t-next ${insertedQueue.some(x => x.type === 'local' && x.id === t.id) ? 'queued' : ''}" data-next="${t.id}" title="插播：下一首播放">${NEXT_ICON}</div>
       <div class="t-like ${liked.has(t.id) ? 'on' : ''}" data-like="${t.id}">${liked.has(t.id) ? '♥' : '♡'}</div>`;
     row.onclick = e => {
+      const addEl = e.target.closest('.t-add');
+      if (addEl) {
+        openAddPick({title: t.title, artist: t.artist || '', album: t.album || '', duration: t.duration || 0, file: t.file});
+        return;
+      }
       const nextEl = e.target.closest('.t-next');
       if (nextEl) { queueNext(Number(nextEl.dataset.next)); return; }
       if (e.target.dataset.like) {
@@ -364,7 +378,11 @@ function syncPlayUI() {
   ['tonearm', 'np-tonearm'].forEach(id => $(id).classList.toggle('playing', playing));
   ['btn-play', 'np-play'].forEach(id => $(id).textContent = playing ? '❚❚' : '▶');
   $('live-dot').classList.toggle('on', playing);
-  if (audioOnline) {
+  if (audioCollection && !audioOnline) {
+    // 合集内本地歌曲：直接读取本地文件播放
+    $('now-source').textContent = playing ? '合集播放中 · 读取本地文件' : '合集已暂停 · 本地文件';
+    $('engine-status').querySelector('.engine-text').textContent = playing ? '合集播放 · 本地直出' : '合集播放 · 已就绪';
+  } else if (audioOnline) {
     if (audioCollection) {
       $('now-source').textContent = playing ? '合集在线试听中 · 不保存本地' : '合集试听已暂停 · 不保存本地';
       $('engine-status').querySelector('.engine-text').textContent = playing ? '合集试听 · 在线流式播放' : '合集试听 · 已就绪';
@@ -385,6 +403,7 @@ function syncPlayUI() {
     });
   }
   syncCollRows();
+  pushSubtitleState();
 }
 
 /* ---------- 播放核心（浏览器内） ---------- */
@@ -450,14 +469,22 @@ function updateQueuedRows() {
     el.classList.toggle('queued', insertedQueue.some(x => x.type === 'online' && x.meta.key === el.dataset.insert));
   });
 }
-function playAt(id, keepQueue) {
+function playAt(id, keepQueue, opts) {
   const t = all.find(x => x.id === id);
   if (!t) return;
+  const collCtx = opts && opts.collection;
   previewSeq++;   // 丢弃还没返回的合集取链结果
   onlineFetchSeq++;   // 丢弃还没返回的在线取链结果
   audioSwitching = false;   // 本地接管音频，解除上一次在线/合集切换的 error 屏蔽
-  audioOnline = false; audioOnlineInserted = false; audioCollection = false;   // 切回本地曲目
-  collPlayingCid = ''; collPlayingIdx = -1; collLoading = false; collFailed = false;
+  audioOnline = false; audioOnlineInserted = false;   // 切回本地曲目
+  if (collCtx && collCtx.cid) {
+    // 从自建合集里点播的本地歌曲：保留合集上下文，播完/上一首/下一首仍在合集内前进
+    audioCollection = true; collPlayingCid = collCtx.cid; collPlayingIdx = collCtx.idx;
+    collLoading = false; collFailed = false;
+  } else {
+    audioCollection = false;
+    collPlayingCid = ''; collPlayingIdx = -1; collLoading = false; collFailed = false;
+  }
   currentId = id;
   // 点歌只重建主队列；「插播下一首」队列保留（在线插播的歌不会因为点了首本地歌就丢掉），
   // 只移除正在直接播放的这一首，避免播完又被插播队列重播一次
@@ -825,6 +852,7 @@ function applyLyricText(lrc, ctxKey) {
   if (window.DhhFx) window.DhhFx.onLyric(lyricLines);
   renderLyricBoxes(lyricEmptyHtml('side'), lyricEmptyHtml('np'));
   if (lyricLines.length) syncLyric(lyricNowSec(), true);
+  pushSubtitleState();
   return true;
 }
 
@@ -842,16 +870,19 @@ function loadLyric(t) {
   if (lyricLoadedFor === key) {
     // 同一首歌重播/单曲循环时歌词缓存未变，但特效脚本需要重新挂载时间轴
     if (window.DhhFx) window.DhhFx.onLyric(lyricLines);
+    pushSubtitleState();
     return;
   }
   lyricLoadedFor = key;
   activeLyricIdx = -1;
+  pushSubtitleState();
   api('/api/lyric?name=' + encodeURIComponent(base) + '&file=' + encodeURIComponent(t.file)).then(d => {
     if (seq !== lyricReqSeq || lyricLoadedFor !== key) return;   // 已被后续切歌取代
     lyricLines = d.lrc ? parseLrc(d.lrc) : [];
     if (window.DhhFx) window.DhhFx.onLyric(lyricLines);
     renderLyricBoxes(lyricEmptyHtml('side'), lyricEmptyHtml('np'));
     if (lyricLines.length) syncLyric(lyricNowSec(), true);
+    pushSubtitleState();
   });
 }
 /* 在线播放：按 歌名+歌手+时长 向服务端查在线歌词（LRCLIB / 网易云），不用下载 */
@@ -867,6 +898,7 @@ function loadOnlineLyric(info) {
   activeLyricIdx = -1;
   lyricLines = [];
   hideLyricLock();
+  pushSubtitleState();
   renderLyricBoxes(
     '<p class="lyric-empty">正在加载在线歌词…</p>',
     '<p class="np-lyric-empty">正在加载在线歌词…</p>'
@@ -884,6 +916,7 @@ function loadOnlineLyric(info) {
       lyricEmptyHtml('np', { head: '暂无在线歌词', sub: '可在线搜索其它版本歌词，或导入本地 .lrc' })
     );
     if (lyricLines.length) syncLyric(lyricNowSec(), true);
+    pushSubtitleState();
   }).catch(() => {
     if (seq !== lyricReqSeq || lyricLoadedFor !== key) return;
     lyricLines = [];
@@ -891,6 +924,7 @@ function loadOnlineLyric(info) {
       lyricEmptyHtml('side', { head: '在线歌词加载失败', sub: '请检查网络，或直接在线搜索歌词' }),
       lyricEmptyHtml('np', { head: '在线歌词加载失败', sub: '请检查网络，或直接在线搜索歌词' })
     );
+    pushSubtitleState();
   });
 }
 
@@ -1107,6 +1141,7 @@ function syncLyric(sec, force) {
   activeLyricIdx = idx;
   // 歌词关键词特效：唱到「日落」「下雨」「星空」等词时触发对应全屏动画
   if (idx >= 0 && lyricLines[idx].content && window.DhhFx) window.DhhFx.onLine(lyricLines[idx].content);
+  pushSubtitleState();   // 桌面字幕跟随当前歌词行
   syncLyricBox('lyric-body', idx);   // 侧边抽屉歌词始终跟随播放
   // 放大页歌词：手动浏览（锁定某句）时暂停自动滚动，避免把歌词拽回当前句
   if (!npLyricBrowsing) syncLyricBox('np-lyric-scroll', idx);
@@ -1280,7 +1315,7 @@ audio.addEventListener('ended', () => {
 audio.addEventListener('error', () => {
   if (!audio.src || audioSwitching) return;
   playing = false; syncPlayUI();
-  if (audioCollection) {
+  if (audioCollection && audioOnline) {
     // 合集试听：直链过期/被拦截时自动重新取链一次，仍失败则标记该行
     collLoading = false;
     const idx = collPlayingIdx;
@@ -1568,13 +1603,21 @@ function onlineRenderResults(list) {
       <div class="ol-cell ol-album">${esc(r.album && r.album !== 'NULL' ? r.album : '—')}</div>
       <div class="ol-src">${esc(r.source)}</div>
       <div class="ol-cell">${esc(r.duration || '—')}</div>
+      <div class="ol-add" data-add="${esc(r.key)}" title="加入自建合集">＋</div>
       <div class="ol-play" title="在线播放">${active ? '❚❚' : '▶'}</div>
       <div class="ol-next ${queued ? 'queued' : ''}" data-insert="${esc(r.key)}" title="插播：下一首播放（无需下载，播完继续原歌单）">${NEXT_ICON}</div>
     </div>`;
   }).join('');
-  $('online-foot').textContent = `共 ${list.length} 个结果 · 点行/▶ 直接在线试听，点 ⤭ 插播到下一首（不下载）`;
+  $('online-foot').textContent = `共 ${list.length} 个结果 · 点行/▶ 直接在线试听，点 ＋ 加入自建合集，点 ⤭ 插播到下一首（不下载）`;
   $('online-list').querySelectorAll('.online-row').forEach(row => {
-    row.onclick = () => onlinePlayRow(row.dataset.key, row);
+    row.onclick = e => {
+      if (e.target.closest('.ol-add')) {
+        const meta = list.find(x => x.key === row.dataset.key);
+        if (meta) openAddPick({title: meta.songname || '', artist: meta.singers || '', album: (meta.album && meta.album !== 'NULL') ? meta.album : '', duration: meta.duration || 0});
+        return;
+      }
+      onlinePlayRow(row.dataset.key, row);
+    };
     const ins = row.querySelector('.ol-next');
     if (ins) ins.onclick = e => {
       e.stopPropagation();
@@ -1713,9 +1756,12 @@ function renderCollections() {
     box.innerHTML = '<div class="coll-empty">暂无合集，点「刷新」按当前歌单生成</div>';
     return;
   }
-  box.innerHTML = collections.map(c => {
+  // 自建合集排在前面（新建后立刻能看到），自动合集保持原顺序
+  const ordered = collections.slice().sort((a, b) => (b.custom ? 1 : 0) - (a.custom ? 1 : 0));
+  box.innerHTML = ordered.map(c => {
     const active = view === 'collection' && currentCollection && currentCollection.id === c.id;
-    return `<button class="coll-item${active ? ' active' : ''}" data-cid="${esc(c.id)}" title="${esc(c.desc || c.name || '')}">
+    const custom = !!c.custom;
+    return `<button class="coll-item${active ? ' active' : ''}${custom ? ' custom' : ''}" data-cid="${esc(c.id)}" title="${esc(custom ? '自建合集 · ' + (c.count || 0) + ' 首（点开可添加/移除/重命名/删除）' : (c.desc || c.name || ''))}">
       <span class="coll-ico" style="background:${fallbackStyle(c.name || '合集')}">${esc((c.name || '合').slice(0, 1))}</span>
       <span class="coll-name">${esc(c.name || '未命名合集')}</span>
       <span class="coll-num">${Number(c.count) || 0}</span>
@@ -1765,39 +1811,55 @@ async function openCollection(cid, silent) {
 function renderCollectionView() {
   const c = currentCollection;
   if (!c) return;
+  const custom = !!c.custom;
   $('coll-title').textContent = c.name || '合集';
-  $('coll-sub').textContent = `${c.count} 首 · 点任意歌曲在线试听：流式读取，不下载、不保存到本地`;
+  $('coll-sub').textContent = custom
+    ? `${c.count} 首 · 自建合集：本地歌曲直接读取本地文件播放，在线歌曲在线试听（流式，不保存本地）`
+    : `${c.count} 首 · 点任意歌曲在线试听：流式读取，不下载、不保存到本地`;
+  const tools = $('coll-tools');
+  if (tools) tools.hidden = !custom;
   const qsel = $('coll-quality');
   if (qsel) {
     qsel.innerHTML = qualityOptionsHtml();
     if ([...qsel.options].some(o => o.value === onlineQualityKey)) qsel.value = onlineQualityKey;
   }
   const box = $('coll-songs');
+  if (box) box.classList.toggle('custom', custom);
   const songs = c.songs || [];
   if (!songs.length) {
-    box.innerHTML = '<div class="online-empty"><span class="oe-ico">▦</span><div class="oe-title">这个合集还没有歌曲</div><small>点左侧「⟳ 刷新」按当前歌单重新生成合集</small></div>';
+    box.innerHTML = custom
+      ? `<div class="online-empty"><span class="oe-ico">▦</span><div class="oe-title">「${esc(c.name || '合集')}」里还没有歌曲</div><small>可以添加本地歌单里的歌，也可以去在线搜索把喜欢的歌加进来</small>
+          <div class="coll-empty-add"><button class="coll-tool-btn" data-empty-act="local">＋ 从本地歌单添加</button> <button class="coll-tool-btn" data-empty-act="online">⌕ 去在线搜索添加</button></div></div>`
+      : '<div class="online-empty"><span class="oe-ico">▦</span><div class="oe-title">这个合集还没有歌曲</div><small>点左侧「⟳ 刷新」按当前歌单重新生成合集</small></div>';
     $('coll-foot').textContent = '';
     return;
   }
   box.innerHTML = songs.map((s, i) => {
     const active = audioCollection && collPlayingCid === c.id && collPlayingIdx === i;
+    const localT = custom ? collLocalTrack(s) : null;
     const cover = s.cover ? `<img src="${esc(s.cover)}" loading="lazy" alt="">` : esc((s.title || '?').slice(0, 1));
     const dur = s.duration ? fmtTime(s.duration) : '—';
+    const sub = custom
+      ? `<span class="src-tag ${localT ? 'local' : 'online'}">${localT ? '本地' : '在线'}</span>${esc(s.album || (localT ? '读取本地文件播放' : '在线试听 · 不保存本地'))}`
+      : esc(s.album || '在线试听 · 不保存本地');
     return `<div class="coll-row${active ? ' active' : ''}${active && collLoading ? ' loading' : ''}${active && collFailed ? ' failed' : ''}" data-i="${i}">
       <div class="idx">${String(i + 1).padStart(2, '0')}</div>
       <div class="t-main">
         <div class="t-thumb" style="${s.cover ? '' : 'background:' + fallbackStyle(s.title || '')}">${cover}</div>
         <div style="min-width:0">
           <div class="t-title">${esc(s.title || '未知歌曲')}</div>
-          <div class="t-sub">${esc(s.album || '在线试听 · 不保存本地')}</div>
+          <div class="t-sub">${sub}</div>
         </div>
       </div>
       <div class="t-cell">${esc(s.artist || '未知歌手')}</div>
       <div class="t-dur">${dur}</div>
       <div class="coll-play">${active ? (collLoading ? '…' : (playing ? '❚❚' : '▶')) : '▶'}</div>
+      ${custom ? `<div class="coll-del" data-del="${i}" title="从合集移除这首歌">✕</div>` : ''}
     </div>`;
   }).join('');
-  $('coll-foot').textContent = `共 ${songs.length} 首 · 在线试听自动匹配音源并流式播放，不保存到本地；支持上一首/下一首、放大歌词与 FxSound 音效`;
+  $('coll-foot').textContent = custom
+    ? `共 ${songs.length} 首 · 带「本地」标记的歌曲直接读取本地文件播放（无损）；带「在线」标记的歌曲自动匹配在线音源流式试听，不保存到本地`
+    : `共 ${songs.length} 首 · 在线试听自动匹配音源并流式播放，不保存到本地；支持上一首/下一首、放大歌词与 FxSound 音效`;
 }
 function syncCollRows() {
   const box = $('coll-songs');
@@ -1852,17 +1914,28 @@ function showCollectionTrack(song, res, pending) {
     if (d && d.cover) setPlayerCover(d.cover, title);
   }).catch(() => {});
 }
-/* 播放合集里第 idx 首：在线匹配取链 → 代理流式播放（不下载、不保存到本地） */
+/* 播放合集里第 idx 首：本地歌单里有这首歌就直接读取本地文件；否则在线匹配取链 → 代理流式播放（不下载、不保存到本地） */
 async function playCollectionAt(idx, opts) {
   opts = opts || {};
   if (!currentCollection) return;
   const songs = currentCollection.songs || [];
   if (idx < 0 || idx >= songs.length) return;
   const song = songs[idx];
-  const seq = ++previewSeq;
-  onlineFetchSeq++;   // 丢弃还没返回的在线取链结果
   const cid = currentCollection.id;
   const rk = cid + '#' + idx;
+  const local = collLocalTrack(song);
+  if (local) {
+    // 自建合集里的本地歌曲：直接读取本地文件播放（无损、无需在线取链），并保留合集上下文
+    if (!opts.retry) collRetry[rk] = 0;
+    insertedQueue = [];
+    updateNextHint(); updateQueuedRows();
+    onlineCurrentKey = '';
+    collLoading = false; collFailed = false;
+    playAt(local.id, true, { collection: { cid: cid, idx: idx } });
+    return;
+  }
+  const seq = ++previewSeq;
+  onlineFetchSeq++;   // 丢弃还没返回的在线取链结果
   if (!opts.retry) collRetry[rk] = 0;
   collPlayingCid = cid;
   collPlayingIdx = idx;
@@ -1928,25 +2001,331 @@ function prefetchNextCollectionSong(idx) {
   if (!currentCollection || currentCollection.id !== collPlayingCid) return;
   const songs = (currentCollection && currentCollection.songs) || [];
   const s = songs[idx];
-  if (!s) return;
+  if (!s || collLocalTrack(s)) return;   // 下一首是本地歌曲，无需预取在线直链
   post('/api/preview/resolve', {
     title: s.title || '', artist: s.artist || '', album: s.album || '',
     duration: s.duration || 0, quality: onlineQualityKey, sources: dlSourceSel.slice()
   }).catch(() => {});
 }
+/* ---------- 自建合集：新建/重命名/删除 + 把本地歌曲/在线搜到的歌添加进去 ---------- */
+/* 合集条目对应的本地曲目（有 file 且当前歌单里存在同路径曲目才直接读本地，否则在线试听） */
+function collLocalTrack(song) {
+  if (!song || !song.file) return null;
+  const f = String(song.file).toLowerCase();
+  return all.find(t => t.file && String(t.file).toLowerCase() === f) || null;
+}
+/* 服务端合集接口都会返回最新合集摘要列表：有则直接刷新左侧栏，没有则重新拉取 */
+function applyCollectionsPayload(r) {
+  if (r && Array.isArray(r.collections)) {
+    collections = r.collections;
+    renderCollections();
+  } else {
+    loadCollections();
+  }
+}
+function collNorm(s) { return String(s || '').trim().toLowerCase(); }
+function collHasSong(song) {
+  const c = currentCollection;
+  if (!c || !song) return false;
+  const f = collNorm(song.file), ti = collNorm(song.title), ar = collNorm(song.artist);
+  return (c.songs || []).some(s =>
+    (f && s.file && collNorm(s.file) === f) ||
+    (ti && collNorm(s.title) === ti && collNorm(s.artist) === ar));
+}
+
+/* --- 新建 / 重命名合集弹窗 --- */
+function openCollNameModal(opts) {
+  opts = opts || {};
+  collNameCtx = {mode: opts.mode === 'rename' ? 'rename' : 'create', cid: opts.cid || ''};
+  const rename = collNameCtx.mode === 'rename';
+  $('coll-name-title').textContent = rename ? '重命名合集' : '新建合集';
+  $('coll-name-sub').textContent = rename
+    ? '修改这个自建合集的名称，合集里的歌曲不受影响'
+    : '给合集起个名字，之后可以把本地歌单里的歌和在线搜到的歌添加进来';
+  $('coll-name-ok').textContent = rename ? '保存' : '创建';
+  const inp = $('coll-name-input');
+  inp.value = rename ? (opts.name || '') : '';
+  $('coll-name-msg').textContent = '';
+  $('coll-name-modal').hidden = false;
+  setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 30);
+}
+function closeCollNameModal() {
+  const m = $('coll-name-modal');
+  if (m) m.hidden = true;
+  collNameCtx = null;
+}
+async function submitCollName() {
+  if (!collNameCtx) return;
+  const inp = $('coll-name-input'), msg = $('coll-name-msg');
+  const name = inp.value.trim();
+  if (!name) { msg.textContent = '请输入合集名称'; try { inp.focus(); } catch (e) {} return; }
+  const btn = $('coll-name-ok');
+  if (btn.disabled) return;
+  const ctx = collNameCtx;
+  btn.disabled = true;
+  try {
+    const r = ctx.mode === 'rename'
+      ? await post('/api/collections/rename', {id: ctx.cid, name: name})
+      : await post('/api/collections/create', {name: name});
+    if (!r || r.error) { msg.textContent = (r && r.error) || '操作失败，请重试'; return; }
+    applyCollectionsPayload(r);
+    if (ctx.mode === 'rename') {
+      if (currentCollection && currentCollection.id === r.id) currentCollection.name = r.name;
+      closeCollNameModal();
+      toast('已重命名为「' + r.name + '」');
+      if (view === 'collection' && currentCollection && currentCollection.id === r.id) await openCollection(r.id, true);
+      else renderCollections();
+    } else {
+      closeCollNameModal();
+      toast('已创建合集「' + r.name + '」，可以把歌曲加进来了');
+      // 直接打开新建的合集（空合集里有「从本地歌单添加」「去在线搜索添加」入口）
+      await openCollection(r.id, true);
+    }
+  } catch (e) {
+    msg.textContent = '无法连接本地服务，请确认播放器已启动';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* --- 「添加到自建合集」弹窗（本地曲目 / 在线搜索结果的 ＋ 按钮都走这里） --- */
+function openAddPick(song) {
+  if (!song || !String(song.title || '').trim()) { toast('这首歌缺少歌名，无法添加'); return; }
+  collPickSong = {
+    title: String(song.title).trim(),
+    artist: song.artist || '',
+    album: (song.album && song.album !== 'NULL') ? song.album : '',
+    duration: song.duration || 0
+  };
+  if (song.file) collPickSong.file = song.file;
+  $('coll-pick-song').innerHTML = `<span class="coll-pick-tag">＋</span><span class="coll-pick-name">${esc(collPickSong.title)}</span><span class="coll-pick-artist">${esc(collPickSong.artist || '未知歌手')}</span>`;
+  $('coll-pick-newname').value = '';
+  $('coll-pick-msg').textContent = '';
+  renderCollPickList();
+  $('coll-pick-modal').hidden = false;
+  setTimeout(() => { try { $('coll-pick-newname').focus(); } catch (e) {} }, 30);
+}
+function renderCollPickList() {
+  const box = $('coll-pick-list');
+  if (!box) return;
+  const custom = collections.filter(c => c.custom);
+  if (!custom.length) {
+    box.innerHTML = '<div class="coll-pick-empty">还没有自建合集：在上方输入合集名称，点「新建并添加」即可创建并把这首歌放进去</div>';
+    return;
+  }
+  box.innerHTML = custom.map(c => `<button class="coll-pick-item" data-cid="${esc(c.id)}">
+      <span class="coll-ico" style="background:${fallbackStyle(c.name || '合集')}">${esc((c.name || '合').slice(0, 1))}</span>
+      <span class="coll-pick-item-name">${esc(c.name || '未命名合集')}</span>
+      <span class="coll-pick-item-num">${Number(c.count) || 0} 首</span>
+      <span class="coll-pick-item-add">＋ 加入</span>
+    </button>`).join('');
+}
+function closeCollPickModal() {
+  const m = $('coll-pick-modal');
+  if (m) m.hidden = true;
+  collPickSong = null;
+}
+async function addPickToCollection(cid) {
+  if (!collPickSong || !cid) return;
+  const msg = $('coll-pick-msg');
+  msg.textContent = '正在添加…';
+  try {
+    const r = await post('/api/collections/songs/add', {id: cid, song: collPickSong});
+    if (!r || r.error) { msg.textContent = (r && r.error) || '添加失败，请重试'; return; }
+    applyCollectionsPayload(r);
+    toast(r.duplicate ? `「${r.name}」里已经有这首歌了` : `已添加到「${r.name}」`);
+    if (view === 'collection' && currentCollection && currentCollection.id === cid) openCollection(cid, true);
+    closeCollPickModal();
+  } catch (e) {
+    msg.textContent = '无法连接本地服务，请确认播放器已启动';
+  }
+}
+async function createPickCollection() {
+  if (!collPickSong) return;
+  const inp = $('coll-pick-newname'), msg = $('coll-pick-msg');
+  const name = inp.value.trim();
+  if (!name) { msg.textContent = '请输入合集名称'; try { inp.focus(); } catch (e) {} return; }
+  const btn = $('coll-pick-create');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  msg.textContent = '';
+  try {
+    const r = await post('/api/collections/create', {name: name, song: collPickSong});
+    if (!r || r.error) { msg.textContent = (r && r.error) || '创建失败，请重试'; return; }
+    applyCollectionsPayload(r);
+    toast(`已新建合集「${r.name}」并添加歌曲`);
+    if (view === 'collection' && currentCollection && currentCollection.id === r.id) openCollection(r.id, true);
+    closeCollPickModal();
+  } catch (e) {
+    msg.textContent = '无法连接本地服务，请确认播放器已启动';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* --- 「从本地歌单添加歌曲」弹窗（当前自建合集） --- */
+function openCollLocalModal() {
+  if (!currentCollection || !currentCollection.custom) { toast('请先打开一个自建合集'); return; }
+  collLocalCid = currentCollection.id;
+  collLocalAdded = new Set();
+  collLocalAddedCount = 0;
+  $('coll-local-title').textContent = '＋ 从本地歌单添加歌曲 · ' + (currentCollection.name || '');
+  $('coll-local-search').value = '';
+  $('coll-local-msg').textContent = '已加入 0 首';
+  renderCollLocalList();
+  $('coll-local-modal').hidden = false;
+  setTimeout(() => { try { $('coll-local-search').focus(); } catch (e) {} }, 30);
+}
+function renderCollLocalList() {
+  const box = $('coll-local-list');
+  if (!box) return;
+  if (!all.length) {
+    box.innerHTML = '<div class="coll-pick-empty">本地歌单还没有歌曲：先在「自行导入」读取本地歌曲，再回来添加</div>';
+    return;
+  }
+  const kw = $('coll-local-search').value.trim().toLowerCase();
+  let matched;
+  if (!kw) {
+    matched = all.slice();
+  } else {
+    const terms = kw.split(/\s+/).filter(Boolean);
+    matched = all.map(t => {
+      const scores = terms.map(term => searchScore(t, term));
+      return {t, s: scores.every(v => v > 0) ? scores.reduce((a, b) => a + b, 0) : 0};
+    }).filter(x => x.s > 0).sort((a, b) => b.s - a.s).map(x => x.t);
+  }
+  const list = matched.slice(0, 120);
+  if (!list.length) {
+    box.innerHTML = `<div class="coll-pick-empty">没有找到与「${esc(kw)}」匹配的本地歌曲</div>`;
+    return;
+  }
+  box.innerHTML = list.map(t => {
+    const added = collHasSong(t) || collLocalAdded.has(t.id);
+    const sub = [t.artist || '未知歌手', t.album].filter(Boolean).join(' · ');
+    return `<div class="coll-local-row" data-tid="${t.id}">
+      <div class="coll-local-info">
+        <div class="coll-local-title">${esc(t.title)}</div>
+        <div class="coll-local-sub">${esc(sub)}</div>
+      </div>
+      <span class="coll-local-dur">${t.duration ? fmtTime(t.duration) : ''}</span>
+      <button class="coll-local-add${added ? ' added' : ''}" data-tid="${t.id}" ${added ? 'disabled' : ''}>${added ? '已添加' : '＋ 添加'}</button>
+    </div>`;
+  }).join('') + (matched.length > list.length
+    ? `<div class="coll-pick-more">共 ${matched.length} 首，仅显示前 ${list.length} 首；输入歌名/歌手（支持拼音）可缩小范围</div>` : '');
+}
+async function addLocalSongToColl(tid, btn) {
+  const t = all.find(x => x.id === tid);
+  if (!t || !collLocalCid) return;
+  if (btn) { btn.disabled = true; btn.textContent = '…'; }
+  try {
+    const r = await post('/api/collections/songs/add', {
+      id: collLocalCid,
+      song: {title: t.title, artist: t.artist || '', album: t.album || '', duration: t.duration || 0, file: t.file}
+    });
+    if (!r || r.error) {
+      toast((r && r.error) || '添加失败，请重试');
+      if (btn) { btn.disabled = false; btn.textContent = '＋ 添加'; }
+      return;
+    }
+    applyCollectionsPayload(r);
+    if (!r.duplicate) collLocalAddedCount++;
+    collLocalAdded.add(tid);
+    if (btn) { btn.classList.add('added'); btn.textContent = '已添加'; }
+    $('coll-local-msg').textContent = `已加入 ${collLocalAddedCount} 首` + (r.duplicate ? '（这首原本就在合集里）' : '');
+  } catch (e) {
+    toast('无法连接本地服务，请确认播放器已启动');
+    if (btn) { btn.disabled = false; btn.textContent = '＋ 添加'; }
+  }
+}
+function closeCollLocalModal() {
+  const m = $('coll-local-modal');
+  if (m) m.hidden = true;
+  const cid = collLocalCid;
+  const added = collLocalAddedCount;
+  collLocalAdded = new Set();
+  collLocalAddedCount = 0;
+  collLocalCid = '';
+  if (added > 0 && cid && view === 'collection' && currentCollection && currentCollection.id === cid) {
+    openCollection(cid, true);
+  }
+}
+
+/* --- 从当前自建合集移除一首歌 / 删除当前自建合集 --- */
+async function removeCollSong(cid, idx) {
+  const c = currentCollection;
+  if (!c || c.id !== cid || !c.custom) return;
+  const song = (c.songs || [])[idx];
+  if (!song) return;
+  try {
+    const r = await post('/api/collections/songs/remove', {id: cid, index: idx});
+    if (!r || r.error) { toast((r && r.error) || '移除失败，请重试'); return; }
+    // 正在播合集里的歌：移除的正是当前曲 → 保持音频继续播，但脱离合集上下文；移除前面的曲 → 序号前移
+    if (audioCollection && collPlayingCid === cid) {
+      if (collPlayingIdx === idx) {
+        audioCollection = false; collPlayingCid = ''; collPlayingIdx = -1; collLoading = false; collFailed = false;
+      } else if (collPlayingIdx > idx) {
+        collPlayingIdx--;
+      }
+      syncPlayUI();
+    }
+    applyCollectionsPayload(r);
+    toast('已从合集移除：' + (r.removed && r.removed.title ? r.removed.title : (song.title || '')));
+    await openCollection(cid, true);
+  } catch (e) {
+    toast('无法连接本地服务，请确认播放器已启动');
+  }
+}
+async function deleteCurrentCollection() {
+  if (!currentCollection || !currentCollection.custom) return;
+  const cid = currentCollection.id, name = currentCollection.name || '这个合集';
+  if (!window.confirm(`确定删除自建合集「${name}」吗？\n只删除合集本身，不会删除本地歌曲文件。`)) return;
+  try {
+    const r = await post('/api/collections/delete', {id: cid});
+    if (!r || r.error) { toast((r && r.error) || '删除失败，请重试'); return; }
+    if (audioCollection && collPlayingCid === cid) {
+      audioCollection = false; collPlayingCid = ''; collPlayingIdx = -1; collLoading = false; collFailed = false;
+      syncPlayUI();
+    }
+    collOpenSeq++;
+    currentCollection = null;
+    view = 'all';
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === 'all'));
+    applyCollectionsPayload(r);
+    updateMainPanels();
+    renderList();
+    renderCollections();
+    toast(`已删除合集「${name}」`);
+  } catch (e) {
+    toast('无法连接本地服务，请确认播放器已启动');
+  }
+}
+
 function bindCollectionUI() {
   const box = $('coll-songs');
   if (box) box.addEventListener('click', e => {
+    const delEl = e.target.closest('.coll-del');
+    if (delEl) {
+      e.stopPropagation();
+      if (currentCollection && currentCollection.custom) removeCollSong(currentCollection.id, Number(delEl.dataset.del));
+      return;
+    }
+    const emptyAct = e.target.closest('[data-empty-act]');
+    if (emptyAct) {
+      if (emptyAct.dataset.emptyAct === 'local') openCollLocalModal();
+      else { setOnlineMode(true); try { $('search').focus(); } catch (err) {} }
+      return;
+    }
     const row = e.target.closest('.coll-row');
     if (!row) return;
     const i = Number(row.dataset.i);
-    if (audioOnline && audioCollection && collPlayingIdx === i && !collLoading && !collFailed) { togglePlay(); return; }
+    const curCid = currentCollection ? currentCollection.id : '';
+    if (audioCollection && collPlayingCid === curCid && collPlayingIdx === i && !collLoading && !collFailed) { togglePlay(); return; }
     playCollectionAt(i);
   });
   const pa = $('coll-play-all');
   if (pa) pa.onclick = () => {
     if (!currentCollection || !(currentCollection.songs || []).length) { toast('这个合集还没有歌曲'); return; }
-    if (audioOnline && audioCollection && collPlayingIdx === 0 && !audio.paused) { togglePlay(); return; }
+    if (currentCollection && audioCollection && collPlayingCid === currentCollection.id && collPlayingIdx === 0 && !audio.paused) { togglePlay(); return; }
     playCollectionAt(0);
   };
   const q = $('coll-quality');
@@ -1975,13 +2354,169 @@ function bindCollectionUI() {
           updateMainPanels(); renderList(); renderCollections();
         }
       }
-      toast(`已按当前歌单生成 ${collections.length} 个合集`);
+      const nCustom = collections.filter(c => c.custom).length;
+      toast(`已按当前歌单刷新合集（自建合集 ${nCustom} 个已保留）`);
     } catch (e) {
       toast('刷新合集失败，请确认本地服务已启动');
     } finally {
       rf.disabled = false;
     }
   };
+  // 新建 / 重命名 / 删除 / 从本地歌单添加
+  const cn = $('btn-coll-new');
+  if (cn) cn.onclick = () => openCollNameModal({mode: 'create'});
+  const ca = $('coll-add-local');
+  if (ca) ca.onclick = openCollLocalModal;
+  const cr = $('coll-rename');
+  if (cr) cr.onclick = () => {
+    if (!currentCollection || !currentCollection.custom) return;
+    openCollNameModal({mode: 'rename', cid: currentCollection.id, name: currentCollection.name || ''});
+  };
+  const cd = $('coll-delete');
+  if (cd) cd.onclick = deleteCurrentCollection;
+
+  // 新建/重命名弹窗
+  const nm = $('coll-name-modal');
+  if (nm) {
+    nm.addEventListener('click', e => { if (e.target === nm) closeCollNameModal(); });
+    $('coll-name-close').onclick = closeCollNameModal;
+    $('coll-name-cancel').onclick = closeCollNameModal;
+    $('coll-name-ok').onclick = submitCollName;
+    $('coll-name-input').addEventListener('keydown', e => {
+      if (e.isComposing) return;
+      if (e.key === 'Enter') { e.preventDefault(); submitCollName(); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeCollNameModal(); }
+    });
+  }
+  // 添加到自建合集弹窗
+  const pk = $('coll-pick-modal');
+  if (pk) {
+    pk.addEventListener('click', e => { if (e.target === pk) closeCollPickModal(); });
+    $('coll-pick-close').onclick = closeCollPickModal;
+    $('coll-pick-cancel').onclick = closeCollPickModal;
+    $('coll-pick-create').onclick = createPickCollection;
+    $('coll-pick-newname').addEventListener('keydown', e => {
+      if (e.isComposing) return;
+      if (e.key === 'Enter') { e.preventDefault(); createPickCollection(); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeCollPickModal(); }
+    });
+    const pl = $('coll-pick-list');
+    if (pl) pl.addEventListener('click', e => {
+      const item = e.target.closest('.coll-pick-item');
+      if (item) addPickToCollection(item.dataset.cid);
+    });
+  }
+  // 从本地歌单添加弹窗
+  const lm = $('coll-local-modal');
+  if (lm) {
+    lm.addEventListener('click', e => { if (e.target === lm) closeCollLocalModal(); });
+    $('coll-local-close').onclick = closeCollLocalModal;
+    $('coll-local-done').onclick = closeCollLocalModal;
+    const si = $('coll-local-search');
+    let searchTmr = 0;
+    if (si) {
+      si.addEventListener('input', () => { clearTimeout(searchTmr); searchTmr = setTimeout(renderCollLocalList, 120); });
+      si.addEventListener('keydown', e => {
+        if (e.isComposing) return;
+        if (e.key === 'Enter') { e.preventDefault(); clearTimeout(searchTmr); renderCollLocalList(); }
+        else if (e.key === 'Escape') { e.preventDefault(); closeCollLocalModal(); }
+      });
+    }
+    const sb = $('coll-local-search-btn');
+    if (sb) sb.onclick = () => { clearTimeout(searchTmr); renderCollLocalList(); };
+    const ll = $('coll-local-list');
+    if (ll) ll.addEventListener('click', e => {
+      const btn = e.target.closest('.coll-local-add');
+      if (btn && !btn.disabled) addLocalSongToColl(Number(btn.dataset.tid), btn);
+    });
+  }
+}
+
+/* ---------- 桌面字幕（独立悬浮窗由服务端启动/关闭，页面负责把当前歌词推给悬浮窗） ---------- */
+function subtitleSetUI() {
+  ['btn-subtitle', 'np-subtitle'].forEach(id => {
+    const el = $(id);
+    if (!el) return;
+    el.classList.toggle('active', subtitleOn);
+    el.title = subtitleOn
+      ? '桌面字幕已开启（点击关闭；字幕窗可拖动 / 滚轮缩放 / 右键关闭）'
+      : '桌面字幕：在桌面悬浮显示当前歌词（可拖动 / 滚轮缩放 / 右键关闭）';
+  });
+  const nb = $('np-subtitle');
+  if (nb) nb.textContent = subtitleOn ? '🖥 桌面字幕 · 开' : '🖥 桌面字幕';
+}
+function subtitlePayload() {
+  const idx = activeLyricIdx;
+  const line = idx >= 0 && lyricLines[idx] ? (lyricLines[idx].content || '') : '';
+  const next = idx >= 0 && lyricLines[idx + 1] ? (lyricLines[idx + 1].content || '') : '';
+  let title = '', artist = '';
+  if (lyricCtx) { title = lyricCtx.title || ''; artist = lyricCtx.artist || ''; }
+  if (!title && currentId !== null) {
+    const t = all.find(x => x.id === currentId);
+    if (t) { title = t.title || ''; artist = t.artist || ''; }
+  }
+  return {playing: !!playing, title: title, artist: artist, line: line, next: next, idx: idx};
+}
+function pushSubtitleState(force) {
+  if (!subtitleOn) return;
+  const p = subtitlePayload();
+  const sig = [p.playing ? 1 : 0, p.title, p.artist, p.line, p.next, p.idx].join('\u0001');
+  if (!force && sig === subtitleLastSig) return;
+  subtitleLastSig = sig;
+  post('/api/subtitle/state', p).then(r => {
+    if (r && r.enabled === false && subtitleOn) {
+      // 字幕窗已被右键关闭 / 进程退出：同步按钮状态
+      subtitleOn = false;
+      subtitleSetUI();
+      stopSubtitleWatch();
+    }
+  }).catch(() => {});
+}
+function stopSubtitleWatch() {
+  if (subtitleWatchTimer) { clearInterval(subtitleWatchTimer); subtitleWatchTimer = 0; }
+}
+function startSubtitleWatch() {
+  stopSubtitleWatch();
+  subtitleWatchTimer = setInterval(() => {
+    if (!subtitleOn) { stopSubtitleWatch(); return; }
+    api('/api/subtitle/state').then(s => {
+      if (subtitleOn && s && s.enabled === false) {
+        subtitleOn = false;
+        subtitleSetUI();
+        stopSubtitleWatch();
+        toast('桌面字幕已关闭');
+      }
+    }).catch(() => {});
+  }, 2000);
+}
+function syncSubtitleFromServer() {
+  api('/api/subtitle/state').then(s => {
+    const on = !!(s && s.enabled);
+    subtitleOn = on;
+    subtitleSetUI();
+    if (on) { startSubtitleWatch(); subtitleLastSig = ''; pushSubtitleState(true); }
+    else stopSubtitleWatch();
+  }).catch(() => {});
+}
+async function toggleSubtitle() {
+  const want = !subtitleOn;
+  try {
+    const r = await post('/api/subtitle/toggle', {on: want});
+    if (r && r.error) { toast('桌面字幕启动失败：' + r.error); return; }
+    subtitleOn = !!(r && r.enabled);
+    subtitleSetUI();
+    if (subtitleOn) {
+      subtitleLastSig = '';
+      startSubtitleWatch();
+      pushSubtitleState(true);
+      toast('桌面字幕已开启：拖动移动位置 · 滚轮缩放字号 · 右键关闭');
+    } else {
+      stopSubtitleWatch();
+      toast('桌面字幕已关闭');
+    }
+  } catch (e) {
+    toast('无法连接本地服务，请确认播放器已启动');
+  }
 }
 
 /* ---------- FxSound 音效调音台（系统级音效，命令行实时调参） ---------- */
@@ -2301,6 +2836,10 @@ function bind() {
   $('np-back').onclick = () => setExpanded(false);
   $('btn-lyric').onclick = () => $('lyric-drawer').classList.toggle('open');
   $('close-lyric').onclick = () => $('lyric-drawer').classList.remove('open');
+  const sbMain = $('btn-subtitle'), sbNp = $('np-subtitle');
+  if (sbMain) sbMain.onclick = toggleSubtitle;
+  if (sbNp) sbNp.onclick = toggleSubtitle;
+  subtitleSetUI();
   bindSeek($('progress'));
   bindSeek($('np-progress'));
   bindLyricBrowse($('np-lyric-scroll'));
@@ -3190,6 +3729,7 @@ bindStorage();
 bindLyricTools();
 bindCollectionUI();
 loadCollections();
+syncSubtitleFromServer();
 api('/api/tracks').then(d => {
   all = d.tracks || [];
   catalogSig = d.sig || '';
