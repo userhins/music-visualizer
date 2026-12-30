@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大杂烩 · Music</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<!-- 浏览器内播放引擎（音频解析与播放都在这里完成，无需 PotPlayer） -->
+<audio id="audio" preload="metadata"></audio>
+
+<div class="app" id="app">
+  <!-- 左侧导航 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 40 40" width="34" height="34"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/><circle cx="20" cy="20" r="4" fill="currentColor"/><path d="M28 8 L22 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">大杂烩</div>
+        <div class="brand-sub">MUSIC COLLECTION</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">音乐库</div>
+      <button class="nav-item active" data-view="all"><span class="nav-ico">♫</span> 全部歌曲 <span class="nav-count" id="nav-count-all">0</span></button>
+      <button class="nav-item" data-view="liked"><span class="nav-ico">♥</span> 我喜欢的 <span class="nav-count" id="nav-count-liked">0</span></button>
+      <button class="nav-item" data-view="recent"><span class="nav-ico">◷</span> 最近播放 <span class="nav-count" id="nav-count-recent">0</span></button>
+      <div class="nav-label nav-label-row"><span>合集</span><button class="nav-mini-btn" id="btn-coll-refresh" title="按当前歌单重新生成合集（我的歌单 + 歌手合集）">⟳ 刷新</button></div>
+      <div class="coll-list" id="coll-list"><div class="coll-empty">加载中…</div></div>
+      <div class="nav-label">按歌手</div>
+      <div class="artist-list" id="artist-list"></div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="engine-status" id="engine-status">
+        <span class="dot"></span><span class="engine-text">网页内播放 · 无损直出</span>
+      </div>
+      <div class="folder-path" id="folder-path" title="音乐库">音乐库</div>
+      <button class="storage-entry" id="btn-storage" title="更改缓存/下载目录，管理原地读取的歌曲文件夹（不复制文件）">⚙ 存储与读取设置</button>
+    </div>
+  </aside>
+
+  <!-- 主区域 -->
+  <main class="main">
+    <header class="topbar">
+      <div class="src-switch" id="src-switch" title="切换播放来源：自行导入（本地音乐库） / 在线播放（网络搜歌即点即听，不下载不导入）">
+        <button class="ss-btn active" data-src="local">♫ 自行导入</button>
+        <button class="ss-btn" data-src="online">☁ 在线播放</button>
+      </div>
+      <div class="search-wrap">
+        <span class="search-ico">⌕</span>
+        <input type="text" id="search" placeholder="搜索歌名、歌手、专辑… 支持拼音/首字母，如 chen、zjx" autocomplete="off">
+        <button class="clear-btn" id="clear-search" title="清空">×</button>
+        <button class="online-search-btn" id="online-search-btn" title="搜索网络歌曲">搜索</button>
+      </div>
+      <div class="top-actions">
+        <button class="btn-dl" id="btn-dl" title="在线搜索歌曲并下载到音乐库"><span class="dl-ico">⬇</span> 搜歌下载<span class="dl-badge-count" id="dl-badge-count" hidden></span></button>
+        <button class="btn-ghost btn-import" id="btn-import" title="读取本机歌曲（原地读取，不复制、不占额外空间；支持 FLAC / MP3 / OGG / WAV / M4A 等，同名 .lrc 歌词自动识别）"><span class="imp-ico">＋</span> 读取</button>
+        <select id="sort" title="排序方式">
+          <option value="artist" selected>按歌手</option>
+          <option value="default">默认排序</option>
+          <option value="title">按歌名</option>
+          <option value="duration">按时长</option>
+          <option value="size">按大小</option>
+        </select>
+        <div class="mode-wrap" id="mode-wrap">
+          <button class="btn-ghost mode-btn" id="btn-play-mode" title="播放模式">
+            <span class="mode-ico" id="mode-ico">⤨</span>
+            <span id="mode-label">随机播放</span>
+            <span class="mode-caret">▾</span>
+          </button>
+          <div class="mode-menu" id="mode-menu">
+            <button class="mode-opt" data-mode="order"><span class="mo-ico">≡</span><span>顺序播放</span><span class="mo-check">✓</span></button>
+            <button class="mode-opt active" data-mode="shuffle"><span class="mo-ico">⤨</span><span>随机播放</span><span class="mo-check">✓</span></button>
+            <button class="mode-opt" data-mode="repeat-one"><span class="mo-ico">↻</span><span>单曲循环</span><span class="mo-check">✓</span></button>
+          </div>
+        </div>
+        <div class="fx-wrap" id="fx-wrap">
+          <button class="btn-ghost fx-btn" id="btn-fx" title="歌词关键词特效（唱到「日落」「下雨」「星空」等词时自动出现）">
+            <span class="fx-ico">✦</span><span>特效</span><span class="mode-caret">▾</span>
+          </button>
+          <div class="fx-menu" id="fx-menu">
+            <button class="fx-opt fx-switch-row" id="fx-toggle" role="switch" aria-checked="true" title="关闭后不再触发任何全屏特效（打游戏/录屏时更省性能）">
+              <span>全屏歌词特效</span>
+              <span class="fx-switch-side">
+                <span class="fx-switch-state" id="fx-switch-state">已开</span>
+                <span class="fx-switch"><span class="fx-knob"></span></span>
+              </span>
+            </button>
+            <div class="fx-menu-title">点击预览特效</div>
+            <div class="fx-chips" id="fx-chips"></div>
+            <div class="fx-note">仅在本页面处于前台时触发，切到其他窗口或标签页时会自动停止</div>
+          </div>
+        </div>
+        <button class="btn-ghost" id="btn-open-pot" title="改用 PotPlayer 打开当前歌曲">↗ PotPlayer</button>
+      </div>
+    </header>
+
+    <!-- 可视化舞台 -->
+    <section class="stage">
+      <div class="stage-glow" id="stage-glow"></div>
+      <div class="vinyl-wrap" id="vinyl-wrap" title="点击进入单曲放大">
+        <div class="vinyl" id="vinyl">
+          <div class="vinyl-grooves"></div>
+          <div class="vinyl-label" id="vinyl-label">
+            <img id="cover-img" alt="cover" src="">
+            <div class="cover-fallback" id="cover-fallback"></div>
+          </div>
+          <div class="vinyl-hole"></div>
+        </div>
+        <div class="tonearm" id="tonearm"></div>
+        <div class="expand-hint">⤢ 放大</div>
+      </div>
+
+      <div class="stage-info">
+        <div class="now-badge-row">
+          <div class="now-badge"><span class="live-dot" id="live-dot"></span> <span id="now-source">点击歌曲，网页内直接播放</span></div>
+          <div class="next-hint" id="next-hint" title="插播：下一首播放"><span class="nh-ico">⤭</span><span id="next-hint-text"></span></div>
+        </div>
+        <h1 class="now-title" id="now-title">大杂烩</h1>
+        <div class="now-artist" id="now-artist">正在读取音乐库…</div>
+        <div class="now-tags" id="now-tags"></div>
+
+        <canvas id="visualizer" class="visualizer" width="640" height="96"></canvas>
+
+        <div class="progress-row">
+          <span class="time" id="time-cur">0:00</span>
+          <div class="progress" id="progress" title="点击或拖动调整进度">
+            <div class="progress-fill" id="progress-fill"></div>
+            <div class="progress-thumb" id="progress-thumb"></div>
+          </div>
+          <span class="time" id="time-total">0:00</span>
+        </div>
+
+        <div class="controls">
+          <button class="ctrl" id="btn-like" title="收藏">♡</button>
+          <button class="ctrl" id="btn-prev" title="上一首">⏮</button>
+          <button class="ctrl play" id="btn-play" title="播放 / 暂停">▶</button>
+          <button class="ctrl" id="btn-next" title="下一首">⏭</button>
+          <button class="ctrl" id="btn-expand" title="单曲放大">⤢</button>
+          <button class="ctrl" id="btn-lyric" title="歌词">词</button>
+          <div class="vol-wrap">
+            <span class="vol-ico">🔊</span>
+            <input type="range" id="volume" min="0" max="1" step="0.01" value="0.85" title="音量">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 歌曲列表 -->
+    <section class="track-section" id="track-section">
+      <div class="track-head" id="track-head">
+        <div class="th-idx">#</div>
+        <div class="th-title">歌曲</div>
+        <div class="th-artist">歌手</div>
+        <div class="th-album">专辑</div>
+        <div class="th-format">格式</div>
+        <div class="th-dur">时长</div>
+        <div class="th-next" title="插播下一首">⤭</div>
+        <div class="th-like">♥</div>
+      </div>
+      <div class="track-list" id="track-list"></div>
+      <div class="list-foot" id="list-foot"></div>
+      <!-- 合集在线试听区（左侧栏点开合集后显示：点歌即在线流式试听，不下载不保存本地） -->
+      <div class="coll-panel" id="coll-panel" hidden>
+        <div class="coll-bar">
+          <div class="coll-head-main">
+            <div class="coll-title" id="coll-title">合集</div>
+            <div class="coll-sub" id="coll-sub">点任意歌曲即在线试听：流式读取，不下载、不保存到本地</div>
+          </div>
+          <div class="coll-actions">
+            <label class="online-quality" title="合集试听优先音质（默认 FLAC 无损）">
+              <span>试听音质</span>
+              <select id="coll-quality"></select>
+            </label>
+            <button class="coll-play-all" id="coll-play-all" title="从第一首开始在线播放整个合集">▶ 播放全部</button>
+          </div>
+        </div>
+        <div class="coll-songs" id="coll-songs"></div>
+        <div class="online-foot" id="coll-foot"></div>
+      </div>
+      <!-- 在线播放结果区（在线模式显示，复用列表滚动区域） -->
+      <div class="online-panel" id="online-panel" hidden>
+        <div class="online-bar">
+          <span class="online-bar-title" id="online-bar-title">☁ 在线搜索 · 输入歌名/歌手回车，点结果即听（不下载不导入）</span>
+          <label class="online-quality" title="在线试听优先音质（默认 FLAC 无损，可选 Hi-Res / 母带）">
+            <span>试听音质</span>
+            <select id="online-quality"></select>
+          </label>
+        </div>
+        <div class="online-list" id="online-list"></div>
+        <div class="online-foot" id="online-foot"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 歌词抽屉（列表页用） -->
+  <div class="lyric-drawer" id="lyric-drawer">
+    <div class="lyric-head"><span>歌词</span><div class="lyric-head-btns"><button class="lyric-head-search" id="lyric-drawer-search" title="在线搜索或更换歌词">⌕ 搜歌词</button><button id="close-lyric">×</button></div></div>
+    <div class="lyric-body" id="lyric-body"><p class="lyric-empty">这首歌暂无同名 .lrc 歌词文件</p></div>
+  </div>
+</div>
+
+<!-- 单曲放大沉浸页（酷狗式：大黑胶 + 滚动歌词 + 星空粒子） -->
+<div class="now-playing" id="now-playing">
+  <canvas id="particles" class="particles"></canvas>
+  <div class="np-bg" id="np-bg"></div>
+  <div class="np-overlay"></div>
+
+  <div class="np-top">
+    <button class="np-back" id="np-back">‹ 返回列表</button>
+    <div class="np-mode">单曲放大 · 歌词空间</div>
+    <button class="np-engine np-fx-btn" id="np-fx" title="FxSound 音效调音台">🎛 音效</button>
+    <button class="np-engine" id="np-pot" title="改用 PotPlayer 打开">↗ PotPlayer</button>
+  </div>
+
+  <div class="np-body">
+    <div class="np-left">
+      <div class="np-vinyl-wrap">
+        <div class="np-vinyl" id="np-vinyl">
+          <div class="np-vinyl-grooves"></div>
+          <div class="np-vinyl-label">
+            <img id="np-cover" alt="cover" src="">
+            <div class="np-cover-fallback" id="np-cover-fallback"></div>
+          </div>
+          <div class="np-vinyl-hole"></div>
+        </div>
+        <div class="np-tonearm" id="np-tonearm"></div>
+      </div>
+      <canvas id="np-visualizer" class="np-visualizer" width="420" height="60"></canvas>
+    </div>
+
+    <div class="np-right">
+      <div class="np-song">
+        <div class="np-song-head">
+          <h2 id="np-title">—</h2>
+          <button class="np-lyric-search" id="np-lyric-search" title="歌词对不上？搜索并更换这首歌的歌词（优先展示本文件内嵌歌词，也可在线搜索其它版本）"><span class="np-ls-ico">⌕</span> 搜索歌词</button>
+        </div>
+        <div class="np-artist" id="np-artist">—</div>
+        <div class="np-tags" id="np-tags"></div>
+      </div>
+      <div class="np-lyric" id="np-lyric">
+        <div class="np-lyric-scroll" id="np-lyric-scroll" title="滚轮或拖动浏览歌词，点锁定行的 ▶ 从该句开始播放">
+          <div class="np-lyric-lines" id="np-lyric-lines"><p class="np-lyric-empty">暂无同名 .lrc 歌词<br><span>把同名 .lrc 放进音乐库的「歌词」文件夹即可显示逐行歌词</span></p></div>
+        </div>
+        <div class="np-lyric-lock" id="np-lyric-lock" hidden>
+          <span class="np-lock-time" id="np-lock-time">0:00</span>
+          <span class="np-lock-rule"></span>
+          <span class="np-lock-text" id="np-lock-text"></span>
+          <span class="np-lock-rule grow"></span>
+          <button class="np-lock-play" id="np-lock-play" title="从这句开始播放" aria-label="从这句开始播放">▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="np-bottom">
+    <div class="np-progress-row">
+      <span class="np-time" id="np-time-cur">0:00</span>
+      <div class="np-progress" id="np-progress" title="点击或拖动调整进度">
+        <div class="np-progress-fill" id="np-progress-fill"></div>
+        <div class="np-progress-thumb" id="np-progress-thumb"></div>
+      </div>
+      <span class="np-time" id="np-time-total">0:00</span>
+    </div>
+    <div class="np-controls">
+      <button class="np-ctrl" id="np-like" title="收藏">♡</button>
+      <button class="np-ctrl" id="np-prev" title="上一首">⏮</button>
+      <button class="np-ctrl play" id="np-play" title="播放 / 暂停">▶</button>
+      <button class="np-ctrl" id="np-next" title="下一首">⏭</button>
+      <div class="vol-wrap">
+        <span class="vol-ico">🔊</span>
+        <input type="range" id="np-volume" min="0" max="1" step="0.01" value="0.85" title="音量">
+      </div>
+    </div>
+  </div>
+
+  <!-- FxSound 音效调音台（系统级音效增强，命令行实时调参） -->
+  <div class="fx-panel" id="fx-panel" hidden>
+    <div class="fx-head">
+      <div>
+        <div class="fx-title">🎛 FxSound 音效调音台</div>
+        <div class="fx-sub" id="fx-sub">系统级音效 · 实时作用于当前播放</div>
+      </div>
+      <div class="fx-head-right">
+        <label class="fx-power" title="开启 / 关闭 FxSound 音效处理">
+          <input type="checkbox" id="fx-power">
+          <span class="fx-power-track"><span class="fx-power-dot"></span></span>
+          <span id="fx-power-text">开</span>
+        </label>
+        <button class="modal-close" id="fx-close" title="关闭">×</button>
+      </div>
+    </div>
+
+    <div class="fx-body" id="fx-body">
+      <div class="fx-notice" id="fx-notice" hidden></div>
+
+      <div class="fx-block">
+        <div class="fx-block-title">预设</div>
+        <div class="fx-row">
+          <select class="fx-select" id="fx-preset"></select>
+          <button class="fx-mini-btn" id="fx-undo" title="撤销当前预设的未保存修改">撤销改动</button>
+        </div>
+      </div>
+
+      <div class="fx-block">
+        <div class="fx-block-title">音效增强</div>
+        <div class="fx-sliders" id="fx-effects"></div>
+      </div>
+
+      <div class="fx-block">
+        <div class="fx-block-title">均衡器 EQ <span class="fx-block-hint" id="fx-eq-hint"></span></div>
+        <div class="fx-eq" id="fx-eq"></div>
+      </div>
+
+      <div class="fx-block">
+        <div class="fx-block-title">主控</div>
+        <div class="fx-sliders" id="fx-master"></div>
+      </div>
+
+      <div class="fx-block">
+        <div class="fx-row">
+          <span class="fx-out-label">输出设备</span>
+          <select class="fx-select" id="fx-output"></select>
+        </div>
+      </div>
+
+      <div class="fx-foot">
+        <button class="fx-save-btn" id="fx-save">保存为新预设</button>
+        <span class="fx-foot-hint">调节实时生效，仅改 FxSound 参数，不影响歌单</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 搜索下载弹窗（多平台搜索 + 洛雪音源取最高音质） -->
+<div class="modal-backdrop" id="dl-modal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">⬇ 搜索并下载歌曲</div>
+        <div class="modal-sub" id="dl-modal-sub">多平台检索 · 音质可选 · 可边下边搜 · 自动匹配歌词</div>
+      </div>
+      <div class="dl-head-right">
+        <label class="dl-quality" title="选择优先下载的音质档（从该档起向下回退，不会尝试更高档；仅保留无损档）">
+          <span class="dl-quality-label">优先音质</span>
+          <select id="dl-quality" class="dl-quality-select"></select>
+        </label>
+        <button class="modal-close" id="dl-close" title="关闭">×</button>
+      </div>
+    </div>
+
+    <div class="dl-search-bar">
+      <span class="dl-search-ico">⌕</span>
+      <input type="text" id="dl-keyword" placeholder="输入歌名或歌手，如：邓紫棋 摩天动物园" autocomplete="off">
+      <button class="dl-search-btn" id="dl-search-btn">搜索</button>
+    </div>
+
+    <div class="dl-sources" id="dl-sources">
+      <span class="dl-sources-label">取链音源</span>
+      <div class="dl-source-list" id="dl-source-list"><span class="dl-sources-empty">正在读取音源…</span></div>
+      <span class="dl-sources-hint" id="dl-sources-hint">可多选，按勾选顺序依次尝试取链；右上角「优先音质」决定音质档（仅保留无损档）。下载与搜索互不阻塞，可边下边搜、同时开多个任务，各任务独立看进度或取消</span>
+    </div>
+
+    <div class="dl-jobs" id="dl-jobs" hidden></div>
+
+    <div class="dl-progress" id="dl-progress" hidden>
+      <div class="dl-progress-text"><span id="dl-progress-msg">搜索中…</span><span id="dl-progress-pct"></span></div>
+      <div class="dl-progress-track"><div class="dl-progress-fill" id="dl-progress-fill"></div></div>
+    </div>
+
+    <div class="dl-result-head" id="dl-result-head" hidden>
+      <label class="dl-check-all"><input type="checkbox" id="dl-check-all"> 全选 / 取消</label>
+      <span id="dl-result-count">共 0 个结果</span>
+      <span class="dl-tip">按所选优先音质取链 · 可勾选多个</span>
+    </div>
+
+    <div class="dl-results" id="dl-results">
+      <div class="dl-placeholder" id="dl-placeholder">输入歌名或歌手开始搜索，勾选想要的版本后下载</div>
+    </div>
+
+    <div class="modal-foot">
+      <span class="dl-selected" id="dl-selected">已选 0 首</span>
+      <div class="dl-foot-btns">
+        <button class="btn-ghost" id="dl-cancel">关闭</button>
+        <button class="dl-download-btn" id="dl-download-btn" disabled>下载所选</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 存储与读取设置：缓存目录 + 原地读取的引用目录 -->
+<div class="modal-backdrop" id="storage-modal" hidden>
+  <div class="modal storage-modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">⚙ 存储与读取设置</div>
+        <div class="modal-sub">读取的歌曲留在原位置不复制；下载与拖拽导入的歌曲保存在缓存目录</div>
+      </div>
+      <button class="modal-close" id="storage-close" title="关闭">×</button>
+    </div>
+    <div class="storage-body">
+      <div class="storage-block">
+        <div class="storage-block-title">缓存 / 下载目录 <span class="storage-count" id="storage-lib-count"></span></div>
+        <div class="storage-lib-row">
+          <span class="storage-lib-path" id="storage-lib-path" title=""></span>
+          <button class="btn-ghost storage-pick-btn" id="storage-pick-lib">更改目录…</button>
+        </div>
+        <label class="storage-move"><input type="checkbox" id="storage-move" checked> 同时把已有歌曲、歌词和图片迁移到新目录</label>
+        <div class="storage-hint">「搜歌下载」保存的歌曲和拖拽进来的歌曲放在这里；默认在 C 盘用户目录，想省 C 盘空间可以改到 D 盘等其它磁盘。</div>
+      </div>
+      <div class="storage-block">
+        <div class="storage-block-title">读取的歌曲位置 <span class="storage-count" id="storage-ref-count"></span></div>
+        <div class="storage-refs" id="storage-refs"></div>
+        <div class="storage-ref-actions">
+          <button class="btn-ghost" id="storage-add-folder">＋ 读取文件夹</button>
+          <button class="btn-ghost" id="storage-add-files">＋ 读取歌曲文件</button>
+        </div>
+        <div class="storage-hint">这些位置里的歌曲原地读取，不复制、不占额外空间（文件夹会包含子文件夹）；同名 .lrc 歌词放在歌曲旁边即可识别。移除只取消读取，不会删除原文件。</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="dl-selected" id="storage-msg"></span>
+      <div class="dl-foot-btns">
+        <button class="btn-ghost" id="storage-done">完成</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 搜索歌词弹窗：显示歌名、歌手、时长与歌词内容，方便挑选正确版本 -->
+<div class="modal-backdrop" id="lyric-modal" hidden>
+  <div class="modal lyric-modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">⌕ 搜索歌词</div>
+        <div class="modal-sub">优先显示本文件内嵌歌词，同时检索 LRCLIB 与网易云 · 对比歌手和时长，选中后直接应用到当前歌曲并记住</div>
+      </div>
+      <button class="modal-close" id="lyric-close" title="关闭">×</button>
+    </div>
+    <div class="dl-search-bar">
+      <span class="dl-search-ico">⌕</span>
+      <input type="text" id="lyric-keyword" placeholder="输入歌名 歌手（可只输歌名），如：晴天 周杰伦" autocomplete="off">
+      <button class="dl-search-btn" id="lyric-search-btn">搜索</button>
+    </div>
+    <div class="lyric-current" id="lyric-current"></div>
+    <div class="lyric-results" id="lyric-results">
+      <div class="dl-placeholder">输入歌名或歌手，搜索后对比歌名、歌手、时长和歌词内容选择正确版本</div>
+    </div>
+    <div class="modal-foot">
+      <span class="dl-selected" id="lyric-msg"></span>
+      <div class="dl-foot-btns">
+        <button class="btn-ghost" id="lyric-import-btn" title="从电脑选择 .lrc 歌词文件并使用">导入本地 .lrc…</button>
+        <button class="btn-ghost" id="lyric-cancel">关闭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 导入进度面板 -->
+<div class="import-panel" id="import-panel" hidden>
+  <div class="import-panel-text"><span id="import-panel-msg">正在导入…</span><span class="import-panel-pct" id="import-panel-pct"></span></div>
+  <div class="import-panel-track"><div class="import-panel-fill" id="import-panel-fill"></div></div>
+</div>
+<input type="file" id="import-files" multiple hidden accept=".flac,.mp3,.ogg,.opus,.wav,.m4a,.ape,.aac,.lrc,audio/*">
+<input type="file" id="import-folder" webkitdirectory multiple hidden>
+
+<script src="/fx.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

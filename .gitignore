@@ -1,0 +1,13 @@
+# 本地虚拟环境与运行缓存（不进仓库）
+.venv/
+__pycache__/
+*.pyc
+_dlwork/
+covers/
+catalog.json
+dl_state.json
+_fx_device_check.json
+
+# 本地凭据与工作目录
+.github_token
+.workbuddy/

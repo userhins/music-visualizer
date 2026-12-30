@@ -1,0 +1,8812 @@
+{
+ "version": 1,
+ "updated": 1798594713.9215188,
+ "collections": [
+  {
+   "id": "all",
+   "name": "我的歌单",
+   "desc": "我的全部歌单 · 699 首 · 在线试听不保存本地",
+   "songs": [
+    {
+     "title": "1.1",
+     "artist": "鹿晗",
+     "album": "1.1",
+     "duration": 208.9,
+     "file": "@2c0f1d/1.1.flac"
+    },
+    {
+     "title": "180度",
+     "artist": "孙燕姿",
+     "album": "是时候",
+     "duration": 303.7,
+     "file": "@2c0f1d/180度.flac"
+    },
+    {
+     "title": "Always Online",
+     "artist": "林俊杰",
+     "album": "JJ陆",
+     "duration": 225.0,
+     "file": "@2c0f1d/Always Online.flac"
+    },
+    {
+     "title": "BB88",
+     "artist": "方大同",
+     "album": "BB88",
+     "duration": 198.7,
+     "file": "@2c0f1d/BB88.flac"
+    },
+    {
+     "title": "Baby Song",
+     "artist": "陈奕迅",
+     "album": "",
+     "duration": 198.5,
+     "file": "@2c0f1d/Baby Song.flac"
+    },
+    {
+     "title": "By my side",
+     "artist": "张敬轩/Tyson Yoshi",
+     "album": "By my side",
+     "duration": 191.7,
+     "file": "@2c0f1d/By my side.flac"
+    },
+    {
+     "title": "Deadline",
+     "artist": "张敬轩",
+     "album": "P.S. I Love You",
+     "duration": 222.4,
+     "file": "@2c0f1d/Deadline.flac"
+    },
+    {
+     "title": "Dear U",
+     "artist": "张敬轩",
+     "album": "a.m. / p.m.",
+     "duration": 282.7,
+     "file": "@2c0f1d/Dear U.flac"
+    },
+    {
+     "title": "Do What You Want",
+     "artist": "张敬轩",
+     "album": "Hins Live in Passion 张敬轩演唱会 2014",
+     "duration": 247.4,
+     "file": "@2c0f1d/Do What You Want (Live).flac"
+    },
+    {
+     "title": "Dream All Summer (夏夜)",
+     "artist": "鹿晗",
+     "album": "Dream All Summer (夏夜)",
+     "duration": 182.7,
+     "file": "@2c0f1d/Dream All Summer (夏夜).flac"
+    },
+    {
+     "title": "01 Dream All Summer夏夜（Electropop Remix）",
+     "artist": "鹿晗",
+     "album": "Dream All Summer (夏夜) Remix",
+     "duration": 188.0,
+     "file": "@2c0f1d/Dream All Summer 夏夜 (Electropop Remix).flac"
+    },
+    {
+     "title": "E-Lover",
+     "artist": "孙燕姿",
+     "album": "孙燕姿同名专辑",
+     "duration": 301.4,
+     "file": "@2c0f1d/E-Lover.flac"
+    },
+    {
+     "title": "Falling You",
+     "artist": "曾可妮",
+     "album": "点燃我，温暖你 影视原声专辑",
+     "duration": 222.3,
+     "file": "@2c0f1d/Falling You.flac"
+    },
+    {
+     "title": "Favorite Song",
+     "artist": "刘瑞琦",
+     "album": "琦遇记",
+     "duration": 303.2,
+     "file": "@2c0f1d/Favorite Song.flac"
+    },
+    {
+     "title": "Fool Me Right",
+     "artist": "鹿晗",
+     "album": "Fool Me Right",
+     "duration": 171.5,
+     "file": "@2c0f1d/Fool Me Right.flac"
+    },
+    {
+     "title": "Frenemy",
+     "artist": "MC 张天赋",
+     "album": "Frenemy",
+     "duration": 235.3,
+     "file": "@2c0f1d/Frenemy.flac"
+    },
+    {
+     "title": "Hey Jude",
+     "artist": "孙燕姿",
+     "album": "Start 自选集",
+     "duration": 274.9,
+     "file": "@2c0f1d/Hey Jude.flac"
+    },
+    {
+     "title": "How Many Times",
+     "artist": "MC 张天赋",
+     "album": "Have A Good Time",
+     "duration": 229.1,
+     "file": "@2c0f1d/How Many Times.flac"
+    },
+    {
+     "title": "Hurt So Bad",
+     "artist": "张敬轩",
+     "album": "Love 07 情歌集",
+     "duration": 267.6,
+     "file": "@2c0f1d/Hurt So Bad.flac"
+    },
+    {
+     "title": "track 08",
+     "artist": "周杰伦",
+     "album": "太阳之子",
+     "duration": 216.3,
+     "file": "@2c0f1d/I Do.flac"
+    },
+    {
+     "title": "Katrina",
+     "artist": "陈奕迅",
+     "album": "Live For Today",
+     "duration": 230.8,
+     "file": "@2c0f1d/Katrina.flac"
+    },
+    {
+     "title": "Keep Me Alive",
+     "artist": "鹿晗",
+     "album": "Keep Me Alive",
+     "duration": 184.9,
+     "file": "@2c0f1d/Keep Me Alive - 鹿晗.flac"
+    },
+    {
+     "title": "Lonely Christmas",
+     "artist": "陈奕迅",
+     "album": "Eason 4 A Chance & Hits",
+     "duration": 280.2,
+     "file": "@2c0f1d/Lonely Christmas.flac"
+    },
+    {
+     "title": "Love Song",
+     "artist": "方大同",
+     "album": "未来",
+     "duration": 269.3,
+     "file": "@2c0f1d/Love Song.flac"
+    },
+    {
+     "title": "Love U U",
+     "artist": "林俊杰",
+     "album": "学不会",
+     "duration": 219.5,
+     "file": "@2c0f1d/Love U U.flac"
+    },
+    {
+     "title": "Mr.J",
+     "artist": "刘瑞琦",
+     "album": "琦遇记",
+     "duration": 229.4,
+     "file": "@2c0f1d/Mr.J.flac"
+    },
+    {
+     "title": "My Girl",
+     "artist": "陈奕迅",
+     "album": "婚礼的祝福",
+     "duration": 237.9,
+     "file": "@2c0f1d/My Girl.flac"
+    },
+    {
+     "title": "My Sugar",
+     "artist": "鹿晗",
+     "album": "Seasons",
+     "duration": 170.6,
+     "file": "@2c0f1d/My Sugar.flac"
+    },
+    {
+     "title": "My Way",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 251.0,
+     "file": "@2c0f1d/My Way - 张敬轩 (国语).flac"
+    },
+    {
+     "title": "My Way",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 249.5,
+     "file": "@2c0f1d/My Way - 张敬轩 (粤语).flac"
+    },
+    {
+     "title": "Nothing's Gonna Change My Love For You",
+     "artist": "方大同",
+     "album": "Timeless",
+     "duration": 209.4,
+     "file": "@2c0f1d/Nothing's Gonna Change My Love For You.flac"
+    },
+    {
+     "title": "Numb Little Bug",
+     "artist": "Em Beihold",
+     "album": "Numb Little Bug",
+     "duration": 169.2,
+     "file": "@2c0f1d/Numb Little Bug.flac"
+    },
+    {
+     "title": "On my way",
+     "artist": "张敬轩",
+     "album": "On my way",
+     "duration": 315.8,
+     "file": "@2c0f1d/On my way.flac"
+    },
+    {
+     "title": "P.S. I Love You",
+     "artist": "张敬轩",
+     "album": "现代爱情故事",
+     "duration": 248.5,
+     "file": "@2c0f1d/P.S. I Love You.flac"
+    },
+    {
+     "title": "P.S.我爱你",
+     "artist": "A-Lin",
+     "album": "天生歌姬",
+     "duration": 255.7,
+     "file": "@2c0f1d/P.S.我爱你.flac"
+    },
+    {
+     "title": "Ring Finger",
+     "artist": "方大同",
+     "album": "JTW 西游记 (Black)",
+     "duration": 284.4,
+     "file": "@2c0f1d/Ring Finger.flac"
+    },
+    {
+     "title": "Shall we talk",
+     "artist": "陈奕迅",
+     "album": "Shall We Dance Shall We talk",
+     "duration": 227.9,
+     "file": "@2c0f1d/Shall We Talk.flac"
+    },
+    {
+     "title": "Silent All These Years",
+     "artist": "孙燕姿",
+     "album": "Start 自选集",
+     "duration": 255.2,
+     "file": "@2c0f1d/Silent All These Years.flac"
+    },
+    {
+     "title": "Sleep Alone",
+     "artist": "陈奕迅",
+     "album": "Sleep Alone",
+     "duration": 145.5,
+     "file": "@2c0f1d/Sleep Alone.flac"
+    },
+    {
+     "title": "Someone",
+     "artist": "孙燕姿",
+     "album": "Start 自选集",
+     "duration": 205.1,
+     "file": "@2c0f1d/Someone.flac"
+    },
+    {
+     "title": "Sometimes Love Just Ain't Enough",
+     "artist": "孙燕姿",
+     "album": "Start 自选集",
+     "duration": 273.1,
+     "file": "@2c0f1d/Sometimes Love Just Ain't Enough.flac"
+    },
+    {
+     "title": "kuwo",
+     "artist": "kuwo",
+     "album": "kuwo",
+     "duration": 6.3,
+     "file": "@2c0f1d/Stars With You (1).flac"
+    },
+    {
+     "title": "Stars With You",
+     "artist": "鹿晗",
+     "album": "Seasons",
+     "duration": 212.3,
+     "file": "@2c0f1d/Stars With You.flac"
+    },
+    {
+     "title": "Stop The Time",
+     "artist": "张敬轩",
+     "album": "Why Not",
+     "duration": 228.5,
+     "file": "@2c0f1d/Stop The Time.flac"
+    },
+    {
+     "title": "Sweet Escape",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 202.0,
+     "file": "@2c0f1d/Sweet Escape.flac"
+    },
+    {
+     "title": "The moment",
+     "artist": "孙燕姿",
+     "album": "The Moment",
+     "duration": 254.5,
+     "file": "@2c0f1d/The Moment.flac"
+    },
+    {
+     "title": "Too Bad",
+     "artist": "林俊杰",
+     "album": "和自己对话 From M.E. To Myself",
+     "duration": 260.2,
+     "file": "@2c0f1d/Too Bad.flac"
+    },
+    {
+     "title": "We Will Get There",
+     "artist": "孙燕姿",
+     "album": "离开",
+     "duration": 249.1,
+     "file": "@2c0f1d/We Will Get There.flac"
+    },
+    {
+     "title": "Where Did U Go",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "G.E.M.",
+     "duration": 234.8,
+     "file": "@2c0f1d/Where Did U Go.flac"
+    },
+    {
+     "title": "YES & NO",
+     "artist": "张敬轩",
+     "album": "P.S. I Love You 新歌+精选",
+     "duration": 232.8,
+     "file": "@2c0f1d/YES & NO.flac"
+    },
+    {
+     "title": "YOU",
+     "artist": "张敬轩",
+     "album": "YOU",
+     "duration": 206.4,
+     "file": "@2c0f1d/YOU.flac"
+    },
+    {
+     "title": "一万个理由",
+     "artist": "郑源",
+     "album": "真的用心良苦",
+     "duration": 265.2,
+     "file": "@2c0f1d/一万个理由.flac"
+    },
+    {
+     "title": "一切还好",
+     "artist": "陈奕迅",
+     "album": "Great 5000 Secs",
+     "duration": 298.3,
+     "file": "@2c0f1d/一切还好 - 004BlOl21MlUFI.flac"
+    },
+    {
+     "title": "一天",
+     "artist": "鹿晗",
+     "album": "一天",
+     "duration": 215.1,
+     "file": "@2c0f1d/一天.flac"
+    },
+    {
+     "title": "一定会",
+     "artist": "林俊杰",
+     "album": "一定会/After The Rain",
+     "duration": 207.3,
+     "file": "@2c0f1d/一定会.flac"
+    },
+    {
+     "title": "一样的夏天",
+     "artist": "孙燕姿",
+     "album": "离开",
+     "duration": 238.4,
+     "file": "@2c0f1d/一样的夏天.flac"
+    },
+    {
+     "title": "一样的月光",
+     "artist": "徐佳莹",
+     "album": "LaLa首张创作专辑",
+     "duration": 240.4,
+     "file": "@2c0f1d/一样的月光.flac"
+    },
+    {
+     "title": "一百个未老先衰的方法",
+     "artist": "MC 张天赋",
+     "album": "一百个未老先衰的方法",
+     "duration": 253.8,
+     "file": "@2c0f1d/一百个未老先衰的方法.flac"
+    },
+    {
+     "title": "一直很安静",
+     "artist": "阿桑",
+     "album": "寂寞在唱歌",
+     "duration": 250.1,
+     "file": "@2c0f1d/一直很安静.flac"
+    },
+    {
+     "title": "一程山路",
+     "artist": "毛不易",
+     "album": "小王",
+     "duration": 215.8,
+     "file": "@2c0f1d/一程山路.flac"
+    },
+    {
+     "title": "一笑倾城",
+     "artist": "汪苏泷",
+     "album": "微微一笑很倾城 电视剧原声带",
+     "duration": 231.9,
+     "file": "@2c0f1d/一笑倾城.flac"
+    },
+    {
+     "title": "一起走到",
+     "artist": "孙燕姿",
+     "album": "离开",
+     "duration": 249.2,
+     "file": "@2c0f1d/一起走到.flac"
+    },
+    {
+     "title": "一路逆风",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "新的心跳",
+     "duration": 0.0,
+     "file": "@2c0f1d/一路逆风 - G.E.M. 邓紫棋.ogg"
+    },
+    {
+     "title": "七点半钟的阳光",
+     "artist": "MC 张天赋",
+     "album": "TREBLE",
+     "duration": 251.9,
+     "file": "@2c0f1d/七点半钟的阳光.flac"
+    },
+    {
+     "title": "七百年后",
+     "artist": "陈奕迅",
+     "album": "H3M",
+     "duration": 262.4,
+     "file": "@2c0f1d/七百年后.flac"
+    },
+    {
+     "title": "万有引力",
+     "artist": "汪苏泷",
+     "album": "万有引力",
+     "duration": 245.6,
+     "file": "@2c0f1d/万有引力.flac"
+    },
+    {
+     "title": "三人游",
+     "artist": "方大同",
+     "album": "橙月",
+     "duration": 237.4,
+     "file": "@2c0f1d/三人游.flac"
+    },
+    {
+     "title": "三国杀",
+     "artist": "汪苏泷",
+     "album": "汪苏泷原创合集",
+     "duration": 227.7,
+     "file": "@2c0f1d/三国杀.flac"
+    },
+    {
+     "title": "三度和弦",
+     "artist": "刘瑞琦",
+     "album": "早安，琦",
+     "duration": 182.1,
+     "file": "@2c0f1d/三度和弦.flac"
+    },
+    {
+     "title": "下一个天亮",
+     "artist": "郭静",
+     "album": "追星揽月精选流行音乐榜",
+     "duration": 266.5,
+     "file": "@2c0f1d/下一个天亮.flac"
+    },
+    {
+     "title": "下一站天后",
+     "artist": "Twins",
+     "album": "我们相爱6年",
+     "duration": 210.7,
+     "file": "@2c0f1d/下一站天后.flac"
+    },
+    {
+     "title": "下完这场雨",
+     "artist": "后弦",
+     "album": "下完这场雨",
+     "duration": 271.2,
+     "file": "@2c0f1d/下完这场雨.flac"
+    },
+    {
+     "title": "下次下次",
+     "artist": "薛凯琪",
+     "album": "'F' Best (新曲+精选)",
+     "duration": 266.1,
+     "file": "@2c0f1d/下次下次.flac"
+    },
+    {
+     "title": "下次爱你 (Live)",
+     "artist": "张敬轩",
+     "album": "HINSIDEOUT张敬轩演唱会2018",
+     "duration": 275.8,
+     "file": "@2c0f1d/下次爱你 (Live).flac"
+    },
+    {
+     "title": "不分手的恋爱",
+     "artist": "汪苏泷",
+     "album": "好安静",
+     "duration": 205.7,
+     "file": "@2c0f1d/不分手的恋爱.flac"
+    },
+    {
+     "title": "不吐不快",
+     "artist": "张敬轩",
+     "album": "张敬轩X香港中乐团《盛乐》演唱会",
+     "duration": 265.8,
+     "file": "@2c0f1d/不吐不快 (Live).flac"
+    },
+    {
+     "title": "不吐不快",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 283.3,
+     "file": "@2c0f1d/不吐不快.flac"
+    },
+    {
+     "title": "不如不见",
+     "artist": "陈奕迅",
+     "album": "What's Going On...? (Remastered 2019)",
+     "duration": 249.7,
+     "file": "@2c0f1d/不如不见.flac"
+    },
+    {
+     "title": "不是因为寂寞才想你",
+     "artist": "T.R.Y",
+     "album": "精彩TRY",
+     "duration": 260.5,
+     "file": "@2c0f1d/不是因为寂寞才想你.flac"
+    },
+    {
+     "title": "不是真的爱我",
+     "artist": "孙燕姿",
+     "album": "风筝",
+     "duration": 241.3,
+     "file": "@2c0f1d/不是真的爱我.flac"
+    },
+    {
+     "title": "不染",
+     "artist": "毛不易",
+     "album": "香蜜沉沉烬如霜 电视原声音乐专辑",
+     "duration": 325.8,
+     "file": "@2c0f1d/不染.flac"
+    },
+    {
+     "title": "不流泪的机场",
+     "artist": "林俊杰",
+     "album": "西界",
+     "duration": 288.0,
+     "file": "@2c0f1d/不流泪的机场.flac"
+    },
+    {
+     "title": "不知所措",
+     "artist": "王靖雯",
+     "album": "不知所措",
+     "duration": 248.4,
+     "file": "@2c0f1d/不知所措.flac"
+    },
+    {
+     "title": "不能和你一起",
+     "artist": "孙燕姿",
+     "album": "The Moment",
+     "duration": 282.0,
+     "file": "@2c0f1d/不能和你一起.flac"
+    },
+    {
+     "title": "不要",
+     "artist": "张敬轩",
+     "album": "春·夏·秋·冬",
+     "duration": 265.3,
+     "file": "@2c0f1d/不要.flac"
+    },
+    {
+     "title": "不要在我寂寞的时候说爱我",
+     "artist": "郑源",
+     "album": "擦肩而过",
+     "duration": 244.8,
+     "file": "@2c0f1d/不要在我寂寞的时候说爱我.flac"
+    },
+    {
+     "title": "与我无关",
+     "artist": "MC 张天赋",
+     "album": "与我无关",
+     "duration": 205.8,
+     "file": "@2c0f1d/与我无关.flac"
+    },
+    {
+     "title": "世一",
+     "artist": "MC 张天赋",
+     "album": "世一",
+     "duration": 263.1,
+     "file": "@2c0f1d/世一.flac"
+    },
+    {
+     "title": "世说心语",
+     "artist": "孙燕姿",
+     "album": "是时候",
+     "duration": 222.1,
+     "file": "@2c0f1d/世说心语.flac"
+    },
+    {
+     "title": "两座位跑车",
+     "artist": "张敬轩",
+     "album": "笑忘书",
+     "duration": 203.8,
+     "file": "@2c0f1d/两座位跑车.flac"
+    },
+    {
+     "title": "临床治疗",
+     "artist": "刘瑞琦",
+     "album": "晚安，琦",
+     "duration": 231.2,
+     "file": "@2c0f1d/临床治疗.flac"
+    },
+    {
+     "title": "为何他会离开你",
+     "artist": "张敬轩",
+     "album": "903 id Club 张敬轩拉阔变奏厅 Live",
+     "duration": 337.2,
+     "file": "@2c0f1d/为何他会离开你 (Live).flac"
+    },
+    {
+     "title": "之外",
+     "artist": "陈奕迅",
+     "album": "C'mon in~",
+     "duration": 239.0,
+     "file": "@2c0f1d/之外.flac"
+    },
+    {
+     "title": "乖乖报到",
+     "artist": "MC 张天赋",
+     "album": "This is MC (Explicit)",
+     "duration": 218.4,
+     "file": "@2c0f1d/乖乖报到.flac"
+    },
+    {
+     "title": "了解",
+     "artist": "孙燕姿",
+     "album": "未完成",
+     "duration": 286.6,
+     "file": "@2c0f1d/了解.flac"
+    },
+    {
+     "title": "二个人的夜晚",
+     "artist": "陈奕迅",
+     "album": "一滴眼泪",
+     "duration": 294.4,
+     "file": "@2c0f1d/二个人的夜晚.flac"
+    },
+    {
+     "title": "于心有愧",
+     "artist": "陈奕迅",
+     "album": "H3M",
+     "duration": 238.1,
+     "file": "@2c0f1d/于心有愧.flac"
+    },
+    {
+     "title": "云裳羽衣曲",
+     "artist": "周深",
+     "album": "云裳羽衣曲",
+     "duration": 296.7,
+     "file": "@2c0f1d/云裳羽衣曲.flac"
+    },
+    {
+     "title": "云里的月光",
+     "artist": "张敬轩",
+     "album": "春·夏·秋·冬",
+     "duration": 262.0,
+     "file": "@2c0f1d/云里的月光.flac"
+    },
+    {
+     "title": "井",
+     "artist": "张敬轩",
+     "album": "HINSIDEOUT张敬轩演唱会2018",
+     "duration": 305.9,
+     "file": "@2c0f1d/井.flac"
+    },
+    {
+     "title": "亲爱的陌生人",
+     "artist": "蔡宥绮",
+     "album": "亲爱的陌生人",
+     "duration": 261.0,
+     "file": "@2c0f1d/亲爱的陌生人.flac"
+    },
+    {
+     "title": "人生马拉松",
+     "artist": "陈奕迅",
+     "album": "准备中",
+     "duration": 284.4,
+     "file": "@2c0f1d/人生马拉松.flac"
+    },
+    {
+     "title": "人间共鸣",
+     "artist": "李健",
+     "album": "人间共鸣",
+     "duration": 259.1,
+     "file": "@2c0f1d/人间共鸣.flac"
+    },
+    {
+     "title": "今天只做一件事",
+     "artist": "陈奕迅",
+     "album": "H3M",
+     "duration": 229.9,
+     "file": "@2c0f1d/今天只做一件事 - 487225.flac"
+    },
+    {
+     "title": "今日",
+     "artist": "陈奕迅",
+     "album": "天佑爱人",
+     "duration": 271.2,
+     "file": "@2c0f1d/今日.flac"
+    },
+    {
+     "title": "他的故事",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 226.2,
+     "file": "@2c0f1d/他的故事.flac"
+    },
+    {
+     "title": "他约我去迪士尼",
+     "artist": "陈慧琳",
+     "album": "香港迪士尼乐园开幕纪念大碟",
+     "duration": 226.5,
+     "file": "@2c0f1d/他约我去迪士尼.flac"
+    },
+    {
+     "title": "任性",
+     "artist": "孙燕姿",
+     "album": "风筝",
+     "duration": 229.5,
+     "file": "@2c0f1d/任性.flac"
+    },
+    {
+     "title": "任我行",
+     "artist": "陈奕迅",
+     "album": "The Key",
+     "duration": 278.6,
+     "file": "@2c0f1d/任我行.flac"
+    },
+    {
+     "title": "会呼吸的痛",
+     "artist": "梁静茹",
+     "album": "崇拜",
+     "duration": 273.0,
+     "file": "@2c0f1d/会呼吸的痛.flac"
+    },
+    {
+     "title": "伤信",
+     "artist": "陈奕迅",
+     "album": "陈奕迅",
+     "duration": 280.6,
+     "file": "@2c0f1d/伤信.flac"
+    },
+    {
+     "title": "体会（Nature）",
+     "artist": "鹿晗",
+     "album": "π-volume.1",
+     "duration": 219.7,
+     "file": "@2c0f1d/体会 (Nature).flac"
+    },
+    {
+     "title": "余震",
+     "artist": "张敬轩",
+     "album": "笑忘书",
+     "duration": 225.5,
+     "file": "@2c0f1d/余震.flac"
+    },
+    {
+     "title": "余额",
+     "artist": "孙燕姿",
+     "album": "余额",
+     "duration": 212.9,
+     "file": "@2c0f1d/余额.flac"
+    },
+    {
+     "title": "你救哪一个",
+     "artist": "张敬轩",
+     "album": "Vibes",
+     "duration": 217.0,
+     "file": "@2c0f1d/你救哪一个.flac"
+    },
+    {
+     "title": "你是我的OK绷",
+     "artist": "浪花兄弟",
+     "album": "浪花兄弟",
+     "duration": 278.3,
+     "file": "@2c0f1d/你是我的OK绷.flac"
+    },
+    {
+     "title": "你是爱我的",
+     "artist": "张惠妹",
+     "album": "Star",
+     "duration": 238.4,
+     "file": "@2c0f1d/你是爱我的.flac"
+    },
+    {
+     "title": "依然爱你",
+     "artist": "王力宏",
+     "album": "火力全开",
+     "duration": 246.2,
+     "file": "@2c0f1d/依然爱你.flac"
+    },
+    {
+     "title": "俏郎君",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 280.8,
+     "file": "@2c0f1d/俏郎君.flac"
+    },
+    {
+     "title": "倒数",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "另一个童话",
+     "duration": 229.3,
+     "file": "@2c0f1d/倒数.flac"
+    },
+    {
+     "title": "倔强",
+     "artist": "五月天",
+     "album": "神的孩子都在跳舞",
+     "duration": 261.6,
+     "file": "@2c0f1d/倔强.flac"
+    },
+    {
+     "title": "值得",
+     "artist": "张敬轩",
+     "album": "Pink Dahlia",
+     "duration": 228.2,
+     "file": "@2c0f1d/值得.flac"
+    },
+    {
+     "title": "8. 假以時日 - 張敬軒 Mastered Mix MFiT",
+     "artist": "张敬轩",
+     "album": "Senses Inherited",
+     "duration": 270.0,
+     "file": "@2c0f1d/假以时日.flac"
+    },
+    {
+     "title": "偷故事的人",
+     "artist": "张敬轩",
+     "album": "春·夏·秋·冬",
+     "duration": 221.3,
+     "file": "@2c0f1d/偷故事的人.flac"
+    },
+    {
+     "title": "像我的我",
+     "artist": "蔡宥绮",
+     "album": "像我的我",
+     "duration": 165.0,
+     "file": "@2c0f1d/像我的我.flac"
+    },
+    {
+     "title": "像晴天像雨天",
+     "artist": "汪苏泷",
+     "album": "像晴天像雨天 (电视剧《难哄》心动曲)",
+     "duration": 236.6,
+     "file": "@2c0f1d/像晴天像雨天.flac"
+    },
+    {
+     "title": "光年之外",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "光年之外",
+     "duration": 235.5,
+     "file": "@2c0f1d/光年之外.flac"
+    },
+    {
+     "title": "光辉岁月",
+     "artist": "BEYOND",
+     "album": "命运派对 - BEYOND",
+     "duration": 302.7,
+     "file": "@2c0f1d/光辉岁月.flac"
+    },
+    {
+     "title": "克卜勒",
+     "artist": "孙燕姿",
+     "album": "克卜勒",
+     "duration": 249.0,
+     "file": "@2c0f1d/克卜勒.flac"
+    },
+    {
+     "title": "全城热恋",
+     "artist": "汪苏泷",
+     "album": "21世纪罗曼史",
+     "duration": 254.9,
+     "file": "@2c0f1d/全城热恋.flac"
+    },
+    {
+     "title": "公园",
+     "artist": "方大同",
+     "album": "未来",
+     "duration": 241.3,
+     "file": "@2c0f1d/公园.flac"
+    },
+    {
+     "title": "公园前",
+     "artist": "张敬轩",
+     "album": "a.m. / p.m.",
+     "duration": 272.5,
+     "file": "@2c0f1d/公园前.flac"
+    },
+    {
+     "title": "关于",
+     "artist": "孙燕姿",
+     "album": "逆光",
+     "duration": 237.2,
+     "file": "@2c0f1d/关于.flac"
+    },
+    {
+     "title": "关于爱的定义",
+     "artist": "方大同",
+     "album": "回到未来",
+     "duration": 239.1,
+     "file": "@2c0f1d/关于爱的定义.flac"
+    },
+    {
+     "title": "关键词",
+     "artist": "林俊杰",
+     "album": "和自己对话 From M.E. To Myself",
+     "duration": 210.3,
+     "file": "@2c0f1d/关键词.flac"
+    },
+    {
+     "title": "内疚",
+     "artist": "陈奕迅",
+     "album": "",
+     "duration": 240.3,
+     "file": "@2c0f1d/内疚.flac"
+    },
+    {
+     "title": "再见",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "新的心跳",
+     "duration": 206.1,
+     "file": "@2c0f1d/再见.flac"
+    },
+    {
+     "title": "写不完的温柔",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "18...",
+     "duration": 238.9,
+     "file": "@2c0f1d/写不完的温柔.flac"
+    },
+    {
+     "title": "冰河时代",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "启示录",
+     "duration": 210.8,
+     "file": "@2c0f1d/冰河时代.flac"
+    },
+    {
+     "title": "冲口而出",
+     "artist": "陈奕迅",
+     "album": "The Easy Ride",
+     "duration": 213.1,
+     "file": "@2c0f1d/冲口而出.flac"
+    },
+    {
+     "title": "冷雨夜",
+     "artist": "BEYOND",
+     "album": "Beyond The Stage",
+     "duration": 371.2,
+     "file": "@2c0f1d/冷雨夜.flac"
+    },
+    {
+     "title": "分手前的雨天",
+     "artist": "张敬轩",
+     "album": "春·夏·秋·冬",
+     "duration": 271.2,
+     "file": "@2c0f1d/分手前的雨天.flac"
+    },
+    {
+     "title": "到此为止",
+     "artist": "徐佳莹",
+     "album": "心里学",
+     "duration": 220.9,
+     "file": "@2c0f1d/到此为止.flac"
+    },
+    {
+     "title": "剑魂",
+     "artist": "汪苏泷",
+     "album": "剑魂",
+     "duration": 214.8,
+     "file": "@2c0f1d/剑魂.flac"
+    },
+    {
+     "title": "剩下的盛夏",
+     "artist": "TFBOYS",
+     "album": "大梦想家",
+     "duration": 254.7,
+     "file": "@2c0f1d/剩下的盛夏.flac"
+    },
+    {
+     "title": "勇气",
+     "artist": "梁静茹",
+     "album": "勇气",
+     "duration": 239.3,
+     "file": "@2c0f1d/勇气.flac"
+    },
+    {
+     "title": "勋章",
+     "artist": "鹿晗",
+     "album": "勋章",
+     "duration": 215.9,
+     "file": "@2c0f1d/勋章.flac"
+    },
+    {
+     "title": "包容",
+     "artist": "郑源",
+     "album": "包容",
+     "duration": 263.4,
+     "file": "@2c0f1d/包容.flac"
+    },
+    {
+     "title": "匿名的好友",
+     "artist": "杨丞琳",
+     "album": "Rainie & Love…? 雨爱",
+     "duration": 262.8,
+     "file": "@2c0f1d/匿名的好友.flac"
+    },
+    {
+     "title": "十分错",
+     "artist": "JUDE曾若华",
+     "album": "十分错",
+     "duration": 218.5,
+     "file": "@2c0f1d/十分错.flac"
+    },
+    {
+     "title": "十面埋伏",
+     "artist": "陈奕迅",
+     "album": "Live For Today",
+     "duration": 232.1,
+     "file": "@2c0f1d/十面埋伏.flac"
+    },
+    {
+     "title": "千万次想象",
+     "artist": "张杰",
+     "album": "千万次想象",
+     "duration": 244.8,
+     "file": "@2c0f1d/千万次想象.flac"
+    },
+    {
+     "title": "千山万水",
+     "artist": "周杰伦",
+     "album": "北京2008年奥运会歌曲专辑",
+     "duration": 247.7,
+     "file": "@2c0f1d/千山万水 - 003To9qp0jQdhW.flac"
+    },
+    {
+     "title": "千百度",
+     "artist": "许嵩",
+     "album": "网络情歌十大才子",
+     "duration": 225.7,
+     "file": "@2c0f1d/千百度.flac"
+    },
+    {
+     "title": "千纸鹤",
+     "artist": "方大同",
+     "album": "千纸鹤",
+     "duration": 246.2,
+     "file": "@2c0f1d/千纸鹤.flac"
+    },
+    {
+     "title": "半句再见",
+     "artist": "孙燕姿",
+     "album": "半句再见",
+     "duration": 242.5,
+     "file": "@2c0f1d/半句再见.flac"
+    },
+    {
+     "title": "半城烟沙",
+     "artist": "许嵩",
+     "album": "半城烟沙",
+     "duration": 292.6,
+     "file": "@2c0f1d/半城烟沙.flac"
+    },
+    {
+     "title": "华丽邂逅",
+     "artist": "容祖儿",
+     "album": "Close Up",
+     "duration": 234.7,
+     "file": "@2c0f1d/华丽邂逅.flac"
+    },
+    {
+     "title": "单打独斗",
+     "artist": "张敬轩",
+     "album": "Love & Living",
+     "duration": 270.4,
+     "file": "@2c0f1d/单打独斗.flac"
+    },
+    {
+     "title": "南音",
+     "artist": "方大同",
+     "album": "Soulboy",
+     "duration": 215.9,
+     "file": "@2c0f1d/南音.flac"
+    },
+    {
+     "title": "原来你什么都不要",
+     "artist": "孙燕姿",
+     "album": "Start 自选集",
+     "duration": 223.0,
+     "file": "@2c0f1d/原来你什么都不要.flac"
+    },
+    {
+     "title": "原来这里没有你",
+     "artist": "陈奕迅",
+     "album": "68'29''",
+     "duration": 314.9,
+     "file": "@2c0f1d/原来这里没有你.flac"
+    },
+    {
+     "title": "原点",
+     "artist": "孙燕姿",
+     "album": "双栖动物",
+     "duration": 250.1,
+     "file": "@2c0f1d/原点.flac"
+    },
+    {
+     "title": "原色 (True Colour)",
+     "artist": "鹿晗",
+     "album": "π-volume.4",
+     "duration": 228.0,
+     "file": "@2c0f1d/原色 (True Colour).flac"
+    },
+    {
+     "title": "反对无效",
+     "artist": "MC 张天赋",
+     "album": "反对无效",
+     "duration": 228.8,
+     "file": "@2c0f1d/反对无效.flac"
+    },
+    {
+     "title": "反高潮",
+     "artist": "陈奕迅",
+     "album": "我的快乐时代",
+     "duration": 219.6,
+     "file": "@2c0f1d/反高潮.flac"
+    },
+    {
+     "title": "发如雪",
+     "artist": "周杰伦",
+     "album": "十一月的萧邦",
+     "duration": 299.2,
+     "file": "@2c0f1d/发如雪.flac"
+    },
+    {
+     "title": "古怪",
+     "artist": "汪苏泷",
+     "album": "我是唱作人 第2期",
+     "duration": 252.4,
+     "file": "@2c0f1d/古怪 (Live).flac"
+    },
+    {
+     "title": "另一个童话",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "另一个童话",
+     "duration": 183.4,
+     "file": "@2c0f1d/另一个童话.flac"
+    },
+    {
+     "title": "只是太爱你",
+     "artist": "张敬轩",
+     "album": "P.S. I Love You (2nd Edition)",
+     "duration": 248.8,
+     "file": "@2c0f1d/只是太爱你.flac"
+    },
+    {
+     "title": "只限成人入场",
+     "artist": "MC 张天赋",
+     "album": "This is MC (Explicit)",
+     "duration": 203.0,
+     "file": "@2c0f1d/只限成人入场.flac"
+    },
+    {
+     "title": "叮当可否不要老",
+     "artist": "张敬轩",
+     "album": "Felix",
+     "duration": 200.0,
+     "file": "@2c0f1d/叮当可否不要老.flac"
+    },
+    {
+     "title": "可一可再",
+     "artist": "陈奕迅",
+     "album": "可一可再",
+     "duration": 284.6,
+     "file": "@2c0f1d/可一可再.flac"
+    },
+    {
+     "title": "可惜我是水瓶座",
+     "artist": "杨千嬅",
+     "album": "Miriam's Music Box",
+     "duration": 215.3,
+     "file": "@2c0f1d/可惜我是水瓶座.flac"
+    },
+    {
+     "title": "同类",
+     "artist": "孙燕姿",
+     "album": "Stefanie",
+     "duration": 212.7,
+     "file": "@2c0f1d/同类.flac"
+    },
+    {
+     "title": "同花顺",
+     "artist": "林倛玉",
+     "album": "12莲花 原著电影原声带",
+     "duration": 238.0,
+     "file": "@2c0f1d/同花顺.flac"
+    },
+    {
+     "title": "后会无期",
+     "artist": "汪苏泷",
+     "album": "不良少年",
+     "duration": 211.8,
+     "file": "@2c0f1d/后会无期.flac"
+    },
+    {
+     "title": "后来的我们",
+     "artist": "五月天",
+     "album": "自传",
+     "duration": 346.3,
+     "file": "@2c0f1d/后来的我们.flac"
+    },
+    {
+     "title": "听",
+     "artist": "方大同",
+     "album": "听",
+     "duration": 212.3,
+     "file": "@2c0f1d/听.flac"
+    },
+    {
+     "title": "听妈妈的话",
+     "artist": "周杰伦",
+     "album": "依然范特西",
+     "duration": 265.6,
+     "file": "@2c0f1d/听妈妈的话.flac"
+    },
+    {
+     "title": "听海",
+     "artist": "张惠妹",
+     "album": "Bad Boy",
+     "duration": 318.3,
+     "file": "@2c0f1d/听海.flac"
+    },
+    {
+     "title": "听见",
+     "artist": "孙燕姿",
+     "album": "Stefanie",
+     "duration": 226.2,
+     "file": "@2c0f1d/听见.flac"
+    },
+    {
+     "title": "听见下雨的声音",
+     "artist": "周杰伦",
+     "album": "哎呦，不错哦",
+     "duration": 279.4,
+     "file": "@2c0f1d/听见下雨的声音.flac"
+    },
+    {
+     "title": "听说爱情回来过",
+     "artist": "张敬轩",
+     "album": "张敬轩UNPLUGGED第一乐章音乐会",
+     "duration": 313.1,
+     "file": "@2c0f1d/听说爱情回来过.flac"
+    },
+    {
+     "title": "吹吹风",
+     "artist": "鹿晗",
+     "album": "吹吹风",
+     "duration": 175.5,
+     "file": "@2c0f1d/吹吹风.flac"
+    },
+    {
+     "title": "吹微风",
+     "artist": "陈奕迅",
+     "album": "打得火热",
+     "duration": 219.2,
+     "file": "@2c0f1d/吹微风.flac"
+    },
+    {
+     "title": "吻得太逼真",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 231.0,
+     "file": "@2c0f1d/吻得太逼真.flac"
+    },
+    {
+     "title": "告别娑婆",
+     "artist": "陈奕迅",
+     "album": "The Key",
+     "duration": 260.8,
+     "file": "@2c0f1d/告别娑婆.flac"
+    },
+    {
+     "title": "告诉我好吗",
+     "artist": "蔡宥绮",
+     "album": "亲爱的陌生人",
+     "duration": 235.0,
+     "file": "@2c0f1d/告诉我好吗.flac"
+    },
+    {
+     "title": "呓语",
+     "artist": "毛不易",
+     "album": "小王",
+     "duration": 271.2,
+     "file": "@2c0f1d/呓语.flac"
+    },
+    {
+     "title": "和平",
+     "artist": "孙燕姿",
+     "album": "孙燕姿同名专辑",
+     "duration": 247.8,
+     "file": "@2c0f1d/和平.flac"
+    },
+    {
+     "title": "唯一",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "T.I.M.E.",
+     "duration": 253.7,
+     "file": "@2c0f1d/唯一.flac"
+    },
+    {
+     "title": "善变",
+     "artist": "王靖雯",
+     "album": "善变",
+     "duration": 256.6,
+     "file": "@2c0f1d/善变.flac"
+    },
+    {
+     "title": "喜欢你",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "喜欢你",
+     "duration": 239.0,
+     "file": "@2c0f1d/喜欢你.flac"
+    },
+    {
+     "title": "囍帖街",
+     "artist": "张敬轩",
+     "album": "Dahlia II",
+     "duration": 264.0,
+     "file": "@2c0f1d/囍帖街.flac"
+    },
+    {
+     "title": "四人游",
+     "artist": "方大同",
+     "album": "爱爱爱",
+     "duration": 228.3,
+     "file": "@2c0f1d/四人游.flac"
+    },
+    {
+     "title": "四季",
+     "artist": "陈奕迅",
+     "album": "四季",
+     "duration": 244.8,
+     "file": "@2c0f1d/四季 - 陈奕迅.flac"
+    },
+    {
+     "title": "四季",
+     "artist": "鹿晗",
+     "album": "Seasons",
+     "duration": 178.8,
+     "file": "@2c0f1d/四季 - 鹿晗.flac"
+    },
+    {
+     "title": "回忆的沙漏",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "G.E.M.",
+     "duration": 233.5,
+     "file": "@2c0f1d/回忆的沙漏.flac"
+    },
+    {
+     "title": "回留",
+     "artist": "方大同",
+     "album": "梦想家 The Dreamer",
+     "duration": 236.3,
+     "file": "@2c0f1d/回留.flac"
+    },
+    {
+     "title": "因为你",
+     "artist": "方大同",
+     "album": "15",
+     "duration": 224.8,
+     "file": "@2c0f1d/因为你.flac"
+    },
+    {
+     "title": "圆",
+     "artist": "AGA",
+     "album": "Ginadoll",
+     "duration": 254.1,
+     "file": "@2c0f1d/圆.flac"
+    },
+    {
+     "title": "土星环",
+     "artist": "陈奕迅",
+     "album": "不想放手",
+     "duration": 269.6,
+     "file": "@2c0f1d/土星环.flac"
+    },
+    {
+     "title": "圣所",
+     "artist": "林俊杰",
+     "album": "伟大的渺小",
+     "duration": 229.5,
+     "file": "@2c0f1d/圣所.flac"
+    },
+    {
+     "title": "圣诞夜的站台",
+     "artist": "刘瑞琦",
+     "album": "圣诞夜的站台",
+     "duration": 219.1,
+     "file": "@2c0f1d/圣诞夜的站台.flac"
+    },
+    {
+     "title": "圣诞结",
+     "artist": "陈奕迅",
+     "album": "七",
+     "duration": 282.1,
+     "file": "@2c0f1d/圣诞结.flac"
+    },
+    {
+     "title": "在,也不见",
+     "artist": "孙燕姿",
+     "album": "在，也不见",
+     "duration": 233.0,
+     "file": "@2c0f1d/在,也不见.flac"
+    },
+    {
+     "title": "地球之盐",
+     "artist": "华晨宇",
+     "album": "异类",
+     "duration": 319.5,
+     "file": "@2c0f1d/地球之盐 - 华晨宇.flac"
+    },
+    {
+     "title": "坏天气",
+     "artist": "孙燕姿",
+     "album": "我要的幸福",
+     "duration": 270.9,
+     "file": "@2c0f1d/坏天气.flac"
+    },
+    {
+     "title": "壮举",
+     "artist": "张敬轩",
+     "album": "P.S. I Love You",
+     "duration": 229.1,
+     "file": "@2c0f1d/壮举.flac"
+    },
+    {
+     "title": "声音",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 289.7,
+     "file": "@2c0f1d/声音.flac"
+    },
+    {
+     "title": "夏天的风",
+     "artist": "温岚",
+     "album": "温式效应",
+     "duration": 240.7,
+     "file": "@2c0f1d/夏天的风.flac"
+    },
+    {
+     "title": "多一点",
+     "artist": "陈奕迅",
+     "album": "新生活",
+     "duration": 241.3,
+     "file": "@2c0f1d/多一点 (Acoustic Version).flac"
+    },
+    {
+     "title": "多远都要在一起",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "多远都要在一起",
+     "duration": 217.7,
+     "file": "@2c0f1d/多远都要在一起.flac"
+    },
+    {
+     "title": "夜机",
+     "artist": "张敬轩",
+     "album": "张敬轩 是时候...",
+     "duration": 256.2,
+     "file": "@2c0f1d/夜机.flac"
+    },
+    {
+     "title": "夜的第七章",
+     "artist": "周杰伦",
+     "album": "依然范特西",
+     "duration": 228.6,
+     "file": "@2c0f1d/夜的第七章.flac"
+    },
+    {
+     "title": "夜行记（Say it）",
+     "artist": "鹿晗",
+     "album": "XXVII+",
+     "duration": 208.2,
+     "file": "@2c0f1d/夜行记 (Say it) (Mai Remix).flac"
+    },
+    {
+     "title": "夜行记（Say it）",
+     "artist": "鹿晗",
+     "album": "Imagination",
+     "duration": 199.4,
+     "file": "@2c0f1d/夜行记 (Say it).flac"
+    },
+    {
+     "title": "够钟",
+     "artist": "周柏豪",
+     "album": "Follow",
+     "duration": 228.6,
+     "file": "@2c0f1d/够钟.flac"
+    },
+    {
+     "title": "大个女",
+     "artist": "陈奕迅",
+     "album": "U 87",
+     "duration": 236.5,
+     "file": "@2c0f1d/大个女.flac"
+    },
+    {
+     "title": "大地",
+     "artist": "BEYOND",
+     "album": "秘密警察",
+     "duration": 260.5,
+     "file": "@2c0f1d/大地.flac"
+    },
+    {
+     "title": "大城小爱",
+     "artist": "王力宏",
+     "album": "盖世英雄",
+     "duration": 225.0,
+     "file": "@2c0f1d/大城小爱.flac"
+    },
+    {
+     "title": "大火",
+     "artist": "李佳薇",
+     "album": "感谢爱人",
+     "duration": 324.5,
+     "file": "@2c0f1d/大火.flac"
+    },
+    {
+     "title": "大鱼",
+     "artist": "周深",
+     "album": "大鱼",
+     "duration": 313.7,
+     "file": "@2c0f1d/大鱼.flac"
+    },
+    {
+     "title": "天下无双",
+     "artist": "陈奕迅",
+     "album": "我的快乐时代",
+     "duration": 260.7,
+     "file": "@2c0f1d/天下无双.flac"
+    },
+    {
+     "title": "天使的指纹",
+     "artist": "孙燕姿",
+     "album": "克卜勒",
+     "duration": 245.8,
+     "file": "@2c0f1d/天使的指纹.flac"
+    },
+    {
+     "title": "天公地道",
+     "artist": "陈奕迅",
+     "album": "What's Going On...?",
+     "duration": 245.5,
+     "file": "@2c0f1d/天公地道.flac"
+    },
+    {
+     "title": "天天年年",
+     "artist": "孙燕姿",
+     "album": "孙燕姿 No.13 作品：跳舞的梵谷",
+     "duration": 236.7,
+     "file": "@2c0f1d/天天年年.flac"
+    },
+    {
+     "title": "天才与白痴",
+     "artist": "古巨基",
+     "album": "星战",
+     "duration": 265.3,
+     "file": "@2c0f1d/天才与白痴.flac"
+    },
+    {
+     "title": "天才儿童1985",
+     "artist": "张敬轩",
+     "album": "天才儿童1985",
+     "duration": 221.4,
+     "file": "@2c0f1d/天才儿童1985.flac"
+    },
+    {
+     "title": "天气先生",
+     "artist": "方大同",
+     "album": "危险世界",
+     "duration": 271.5,
+     "file": "@2c0f1d/天气先生.flac"
+    },
+    {
+     "title": "天涯过客",
+     "artist": "周杰伦",
+     "album": "哎呦，不错哦",
+     "duration": 253.4,
+     "file": "@2c0f1d/天涯过客.flac"
+    },
+    {
+     "title": "天灯",
+     "artist": "梁静茹",
+     "album": "靜茹 & 情歌 別再为他流泪",
+     "duration": 241.3,
+     "file": "@2c0f1d/天灯.flac"
+    },
+    {
+     "title": "天空",
+     "artist": "孙燕姿",
+     "album": "Start 自选集",
+     "duration": 254.5,
+     "file": "@2c0f1d/天空 - 孙燕姿.flac"
+    },
+    {
+     "title": "天空",
+     "artist": "蔡依林",
+     "album": "心情出口",
+     "duration": 278.5,
+     "file": "@2c0f1d/天空 - 蔡依林.flac"
+    },
+    {
+     "title": "天空没有极限",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "启示录",
+     "duration": 279.7,
+     "file": "@2c0f1d/天空没有极限.flac"
+    },
+    {
+     "title": "天若有情",
+     "artist": "A-Lin",
+     "album": "天若有情",
+     "duration": 257.3,
+     "file": "@2c0f1d/天若有情.flac"
+    },
+    {
+     "title": "天越亮，夜越黑",
+     "artist": "孙燕姿",
+     "album": "孙燕姿 No.13 作品：跳舞的梵谷",
+     "duration": 231.9,
+     "file": "@2c0f1d/天越亮，夜越黑.flac"
+    },
+    {
+     "title": "天黑黑",
+     "artist": "孙燕姿",
+     "album": "孙燕姿同名专辑",
+     "duration": 236.2,
+     "file": "@2c0f1d/天黑黑.flac"
+    },
+    {
+     "title": "天龙八部之宿敌",
+     "artist": "许嵩",
+     "album": "天龙八部之宿敌",
+     "duration": 264.3,
+     "file": "@2c0f1d/天龙八部之宿敌.flac"
+    },
+    {
+     "title": "太远",
+     "artist": "张敬轩",
+     "album": "Hins'First",
+     "duration": 303.9,
+     "file": "@2c0f1d/太远 (Original Version).flac"
+    },
+    {
+     "title": "太阳之子",
+     "artist": "周杰伦",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/太阳之子.mp3"
+    },
+    {
+     "title": "失忆蝴蝶",
+     "artist": "陈奕迅",
+     "album": "The Key",
+     "duration": 237.6,
+     "file": "@2c0f1d/失忆蝴蝶.flac"
+    },
+    {
+     "title": "失恋有奖",
+     "artist": "张敬轩",
+     "album": "Love & Living",
+     "duration": 286.0,
+     "file": "@2c0f1d/失恋有奖.flac"
+    },
+    {
+     "title": "失落沙洲",
+     "artist": "徐佳莹",
+     "album": "LaLa首张创作专辑",
+     "duration": 299.3,
+     "file": "@2c0f1d/失落沙洲.flac"
+    },
+    {
+     "title": "头发乱了",
+     "artist": "张敬轩",
+     "album": "The Magical Teeter Totter 张敬轩‧王菀之 演唱会 2017",
+     "duration": 293.1,
+     "file": "@2c0f1d/头发乱了 (Live).flac"
+    },
+    {
+     "title": "女神",
+     "artist": "张敬轩",
+     "album": "HINSIDEOUT张敬轩演唱会2018",
+     "duration": 288.9,
+     "file": "@2c0f1d/女神 (Live).flac"
+    },
+    {
+     "title": "好不容易",
+     "artist": "方大同",
+     "album": "15",
+     "duration": 380.0,
+     "file": "@2c0f1d/好不容易.flac"
+    },
+    {
+     "title": "好久不见",
+     "artist": "陈奕迅",
+     "album": "认了吧",
+     "duration": 250.5,
+     "file": "@2c0f1d/好久不见.flac"
+    },
+    {
+     "title": "好想好想你",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "摩天动物园",
+     "duration": 204.1,
+     "file": "@2c0f1d/好想好想你.flac"
+    },
+    {
+     "title": "好想爱这个世界啊 (Live)",
+     "artist": "华晨宇",
+     "album": "歌手·当打之年 第9期",
+     "duration": 262.7,
+     "file": "@2c0f1d/好想爱这个世界啊 (Live) - 华晨宇.flac"
+    },
+    {
+     "title": "好时辰",
+     "artist": "张敬轩",
+     "album": "The Whimsical Voyage",
+     "duration": 287.0,
+     "file": "@2c0f1d/好时辰.flac"
+    },
+    {
+     "title": "如果你也听说",
+     "artist": "张惠妹",
+     "album": "Star",
+     "duration": 311.8,
+     "file": "@2c0f1d/如果你也听说.flac"
+    },
+    {
+     "title": "如果当时",
+     "artist": "许嵩",
+     "album": "自定义",
+     "duration": 316.2,
+     "file": "@2c0f1d/如果当时.flac"
+    },
+    {
+     "title": "如果这一秒钟你跟我讲你不爱我",
+     "artist": "陈奕迅",
+     "album": "天佑爱人",
+     "duration": 245.7,
+     "file": "@2c0f1d/如果这一秒钟你跟我讲你不爱我.flac"
+    },
+    {
+     "title": "如约而至",
+     "artist": "许嵩",
+     "album": "寻宝游戏",
+     "duration": 255.7,
+     "file": "@2c0f1d/如约而至.flac"
+    },
+    {
+     "title": "妥协",
+     "artist": "蔡依林",
+     "album": "花蝴蝶",
+     "duration": 264.1,
+     "file": "@2c0f1d/妥协.flac"
+    },
+    {
+     "title": "威廉古堡",
+     "artist": "周杰伦",
+     "album": "范特西",
+     "duration": 236.2,
+     "file": "@2c0f1d/威廉古堡.flac"
+    },
+    {
+     "title": "婚礼的祝福",
+     "artist": "陈奕迅",
+     "album": "The 1st Eleven Years 然后呢？",
+     "duration": 261.9,
+     "file": "@2c0f1d/婚礼的祝福.flac"
+    },
+    {
+     "title": "存在",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "我是歌手第二季 第2期",
+     "duration": 248.0,
+     "file": "@2c0f1d/存在 (Live).flac"
+    },
+    {
+     "title": "孤独",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "孤独",
+     "duration": 230.8,
+     "file": "@2c0f1d/孤独.flac"
+    },
+    {
+     "title": "学会",
+     "artist": "孙燕姿",
+     "album": "未完成",
+     "duration": 258.5,
+     "file": "@2c0f1d/学会.flac"
+    },
+    {
+     "title": "孩子 (Live)",
+     "artist": "华晨宇",
+     "album": "歌手2018 第5期",
+     "duration": 321.4,
+     "file": "@2c0f1d/孩子 (Live) - 华晨宇.flac"
+    },
+    {
+     "title": "安宁",
+     "artist": "孙燕姿",
+     "album": "逆光",
+     "duration": 198.8,
+     "file": "@2c0f1d/安宁.flac"
+    },
+    {
+     "title": "安静",
+     "artist": "周杰伦",
+     "album": "范特西",
+     "duration": 334.2,
+     "file": "@2c0f1d/安静.flac"
+    },
+    {
+     "title": "完",
+     "artist": "陈奕迅",
+     "album": "...3mm",
+     "duration": 204.0,
+     "file": "@2c0f1d/完.flac"
+    },
+    {
+     "title": "定格",
+     "artist": "刘瑞琦",
+     "album": "定格",
+     "duration": 221.2,
+     "file": "@2c0f1d/定格.flac"
+    },
+    {
+     "title": "家园",
+     "artist": "张敬轩",
+     "album": "Morph",
+     "duration": 332.4,
+     "file": "@2c0f1d/家园.flac"
+    },
+    {
+     "title": "寂寞流星群",
+     "artist": "张敬轩",
+     "album": "903 id Club 张敬轩拉阔变奏厅 Live",
+     "duration": 235.3,
+     "file": "@2c0f1d/寂寞流星群 (Live).flac"
+    },
+    {
+     "title": "寂寞的季节",
+     "artist": "陶喆",
+     "album": "Ultrasound 乐之路 1997-2003",
+     "duration": 215.8,
+     "file": "@2c0f1d/寂寞的季节.flac"
+    },
+    {
+     "title": "寻",
+     "artist": "华晨宇",
+     "album": "寻",
+     "duration": 270.5,
+     "file": "@2c0f1d/寻.flac"
+    },
+    {
+     "title": "小城大事",
+     "artist": "张学友",
+     "album": "活出生命Live演唱会 (Live)",
+     "duration": 230.3,
+     "file": "@2c0f1d/小城大事 (Live).flac"
+    },
+    {
+     "title": "小城大事",
+     "artist": "杨千嬅",
+     "album": "电光幻影",
+     "duration": 208.5,
+     "file": "@2c0f1d/小城大事.flac"
+    },
+    {
+     "title": "小宇",
+     "artist": "蓝心羽",
+     "album": "小宇",
+     "duration": 269.2,
+     "file": "@2c0f1d/小宇.flac"
+    },
+    {
+     "title": "小小虫",
+     "artist": "方大同",
+     "album": "橙月",
+     "duration": 240.1,
+     "file": "@2c0f1d/小小虫.flac"
+    },
+    {
+     "title": "小心地滑",
+     "artist": "MC 张天赋",
+     "album": "小心地滑",
+     "duration": 239.3,
+     "file": "@2c0f1d/小心地滑.flac"
+    },
+    {
+     "title": "小心碰头",
+     "artist": "MC 张天赋",
+     "album": "小心碰头",
+     "duration": 257.6,
+     "file": "@2c0f1d/小心碰头.flac"
+    },
+    {
+     "title": "小手拉大手",
+     "artist": "梁静茹",
+     "album": "亲亲",
+     "duration": 246.6,
+     "file": "@2c0f1d/小手拉大手.flac"
+    },
+    {
+     "title": "小星星",
+     "artist": "汪苏泷",
+     "album": "汪苏泷原创合集",
+     "duration": 196.9,
+     "file": "@2c0f1d/小星星.flac"
+    },
+    {
+     "title": "少女的祈祷",
+     "artist": "张敬轩",
+     "album": "旧歌新唱精选",
+     "duration": 248.4,
+     "file": "@2c0f1d/少女的祈祷.flac"
+    },
+    {
+     "title": "尘埃落定",
+     "artist": "张敬轩",
+     "album": "张敬轩 是时候...",
+     "duration": 261.2,
+     "file": "@2c0f1d/尘埃落定.flac"
+    },
+    {
+     "title": "尚好的青春",
+     "artist": "孙燕姿",
+     "album": "克卜勒",
+     "duration": 265.0,
+     "file": "@2c0f1d/尚好的青春.flac"
+    },
+    {
+     "title": "就是我",
+     "artist": "林俊杰",
+     "album": "乐行者",
+     "duration": 194.3,
+     "file": "@2c0f1d/就是我.flac"
+    },
+    {
+     "title": "山河图",
+     "artist": "凤凰传奇",
+     "album": "山河图",
+     "duration": 227.0,
+     "file": "@2c0f1d/山河图.flac"
+    },
+    {
+     "title": "岁月静好",
+     "artist": "张敬轩",
+     "album": "Senses Inherited (抢先听)",
+     "duration": 279.9,
+     "file": "@2c0f1d/岁月静好.flac"
+    },
+    {
+     "title": "左边",
+     "artist": "杨丞琳",
+     "album": "异想天开 新歌+精选",
+     "duration": 274.8,
+     "file": "@2c0f1d/左边.flac"
+    },
+    {
+     "title": "已经有我啦",
+     "artist": "姚晓棠",
+     "album": "已经有我啦（GotChu）",
+     "duration": 233.4,
+     "file": "@2c0f1d/已经有我啦 (GotChu).flac"
+    },
+    {
+     "title": "巴赫旧约",
+     "artist": "汪苏泷",
+     "album": "汪苏泷原创合集",
+     "duration": 227.3,
+     "file": "@2c0f1d/巴赫旧约.flac"
+    },
+    {
+     "title": "带我走",
+     "artist": "杨丞琳",
+     "album": "半熟宣言",
+     "duration": 291.0,
+     "file": "@2c0f1d/带我走.flac"
+    },
+    {
+     "title": "年轮",
+     "artist": "汪苏泷",
+     "album": "花千骨 电视剧原声带",
+     "duration": 245.8,
+     "file": "@2c0f1d/年轮.flac"
+    },
+    {
+     "title": "年轮说",
+     "artist": "杨丞琳",
+     "album": "年轮说",
+     "duration": 266.5,
+     "file": "@2c0f1d/年轮说.flac"
+    },
+    {
+     "title": "年轻无极限",
+     "artist": "孙燕姿",
+     "album": "未完成",
+     "duration": 300.7,
+     "file": "@2c0f1d/年轻无极限.flac"
+    },
+    {
+     "title": "幸福了 然后呢",
+     "artist": "A-Lin",
+     "album": "幸福了 然后呢",
+     "duration": 307.7,
+     "file": "@2c0f1d/幸福了 然后呢.flac"
+    },
+    {
+     "title": "幸运符号",
+     "artist": "TFBOYS",
+     "album": "青春修炼手册",
+     "duration": 217.7,
+     "file": "@2c0f1d/幸运符号.flac"
+    },
+    {
+     "title": "幻听",
+     "artist": "许嵩",
+     "album": "梦游计",
+     "duration": 273.2,
+     "file": "@2c0f1d/幻听.flac"
+    },
+    {
+     "title": "床头床尾",
+     "artist": "陈奕迅",
+     "album": "The Key",
+     "duration": 244.9,
+     "file": "@2c0f1d/床头床尾.flac"
+    },
+    {
+     "title": "庐州月",
+     "artist": "许嵩",
+     "album": "寻雾启示",
+     "duration": 255.5,
+     "file": "@2c0f1d/庐州月.flac"
+    },
+    {
+     "title": "开不了口",
+     "artist": "周杰伦",
+     "album": "范特西",
+     "duration": 285.0,
+     "file": "@2c0f1d/开不了口.flac"
+    },
+    {
+     "title": "开不了心",
+     "artist": "陈奕迅",
+     "album": "Great 5000 Secs Vol.2",
+     "duration": 279.4,
+     "file": "@2c0f1d/开不了心.flac"
+    },
+    {
+     "title": "开始懂了",
+     "artist": "孙燕姿",
+     "album": "我要的幸福",
+     "duration": 271.5,
+     "file": "@2c0f1d/开始懂了.flac"
+    },
+    {
+     "title": "弥敦道",
+     "artist": "洪卓立",
+     "album": "Go",
+     "duration": 245.5,
+     "file": "@2c0f1d/弥敦道.flac"
+    },
+    {
+     "title": "当冬夜渐暖",
+     "artist": "孙燕姿",
+     "album": "是时候",
+     "duration": 287.9,
+     "file": "@2c0f1d/当冬夜渐暖.flac"
+    },
+    {
+     "title": "当爱",
+     "artist": "黄霄雲",
+     "album": "当爱",
+     "duration": 250.2,
+     "file": "@2c0f1d/当爱.flac"
+    },
+    {
+     "title": "6. 形影不離 - 張敬軒 Mastered Mix MFiT",
+     "artist": "张敬轩",
+     "album": "Senses Inherited",
+     "duration": 350.7,
+     "file": "@2c0f1d/形影不离 - 张敬轩 (MFiT).flac"
+    },
+    {
+     "title": "形影不离",
+     "artist": "张敬轩",
+     "album": "Senses Inherited",
+     "duration": 350.7,
+     "file": "@2c0f1d/形影不离 - 张敬轩 (母带版).flac"
+    },
+    {
+     "title": "很好",
+     "artist": "孙燕姿",
+     "album": "孙燕姿同名专辑",
+     "duration": 266.0,
+     "file": "@2c0f1d/很好.flac"
+    },
+    {
+     "title": "微白城市",
+     "artist": "鹿晗",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/微白城市.mp3"
+    },
+    {
+     "title": "心中的日月",
+     "artist": "王力宏",
+     "album": "心中的日月",
+     "duration": 237.2,
+     "file": "@2c0f1d/心中的日月.flac"
+    },
+    {
+     "title": "心之科学",
+     "artist": "容祖儿",
+     "album": "心之科学",
+     "duration": 235.8,
+     "file": "@2c0f1d/心之科学.flac"
+    },
+    {
+     "title": "心愿",
+     "artist": "孙燕姿",
+     "album": "完美的一天",
+     "duration": 273.2,
+     "file": "@2c0f1d/心愿.flac"
+    },
+    {
+     "title": "心深伤透",
+     "artist": "陈奕迅",
+     "album": "What's Going On...?",
+     "duration": 250.7,
+     "file": "@2c0f1d/心深伤透.flac"
+    },
+    {
+     "title": "心率",
+     "artist": "鹿晗",
+     "album": "Xxvii+",
+     "duration": 220.1,
+     "file": "@2c0f1d/心率 (Like a dream).flac"
+    },
+    {
+     "title": "心的距离",
+     "artist": "陈奕迅",
+     "album": "上五楼的快活\" 2ND EDITION",
+     "duration": 321.8,
+     "file": "@2c0f1d/心的距离.flac"
+    },
+    {
+     "title": "心门",
+     "artist": "汪苏泷",
+     "album": "心门",
+     "duration": 205.0,
+     "file": "@2c0f1d/心门.flac"
+    },
+    {
+     "title": "心雨",
+     "artist": "周杰伦",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/心雨.mp3"
+    },
+    {
+     "title": "忘记",
+     "artist": "林俊杰",
+     "album": "音乐进化全过程",
+     "duration": 236.7,
+     "file": "@2c0f1d/忘记 (Live).flac"
+    },
+    {
+     "title": "忘记歌词",
+     "artist": "陈奕迅",
+     "album": "Live For Today",
+     "duration": 213.9,
+     "file": "@2c0f1d/忘记歌词.flac"
+    },
+    {
+     "title": "忽然之间",
+     "artist": "莫文蔚",
+     "album": "就是 莫文蔚",
+     "duration": 201.7,
+     "file": "@2c0f1d/忽然之间.flac"
+    },
+    {
+     "title": "怀旧情人",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 213.4,
+     "file": "@2c0f1d/怀旧情人.flac"
+    },
+    {
+     "title": "怎么会狠心伤害我",
+     "artist": "郑源",
+     "album": "源情歌",
+     "duration": 268.7,
+     "file": "@2c0f1d/怎么会狠心伤害我.flac"
+    },
+    {
+     "title": "怎么可",
+     "artist": "张敬轩",
+     "album": "No. Eleven",
+     "duration": 251.0,
+     "file": "@2c0f1d/怎么可.flac"
+    },
+    {
+     "title": "思觉失调",
+     "artist": "刘浩龙",
+     "album": "Start Up",
+     "duration": 205.9,
+     "file": "@2c0f1d/思觉失调.flac"
+    },
+    {
+     "title": "怪美的",
+     "artist": "蔡依林",
+     "album": "UGLY BEAUTY",
+     "duration": 182.3,
+     "file": "@2c0f1d/怪美的.flac"
+    },
+    {
+     "title": "恋西游",
+     "artist": "TFBOYS",
+     "album": "恋西游",
+     "duration": 270.7,
+     "file": "@2c0f1d/恋西游.flac"
+    },
+    {
+     "title": "悔过诗",
+     "artist": "张敬轩",
+     "album": "张敬轩X香港中乐团《盛乐》演唱会",
+     "duration": 235.7,
+     "file": "@2c0f1d/悔过诗 (Live).flac"
+    },
+    {
+     "title": "情人",
+     "artist": "BEYOND",
+     "album": "乐与怒",
+     "duration": 317.0,
+     "file": "@2c0f1d/情人.flac"
+    },
+    {
+     "title": "情归何处",
+     "artist": "张敬轩",
+     "album": "张敬轩X香港中乐团《盛乐》演唱会",
+     "duration": 254.9,
+     "file": "@2c0f1d/情归何处 (Live).flac"
+    },
+    {
+     "title": "情歌",
+     "artist": "梁静茹",
+     "album": "靜茹 & 情歌 別再为他流泪",
+     "duration": 260.1,
+     "file": "@2c0f1d/情歌.flac"
+    },
+    {
+     "title": "惜爱",
+     "artist": "张敬轩",
+     "album": "P.S. I Love You (2nd Edition)",
+     "duration": 277.7,
+     "file": "@2c0f1d/惜爱.flac"
+    },
+    {
+     "title": "想听",
+     "artist": "陈奕迅",
+     "album": "Life Continues",
+     "duration": 207.2,
+     "file": "@2c0f1d/想听.flac"
+    },
+    {
+     "title": "想象之中",
+     "artist": "许嵩",
+     "album": "苏格拉没有底",
+     "duration": 249.8,
+     "file": "@2c0f1d/想象之中.flac"
+    },
+    {
+     "title": "愚人的国度",
+     "artist": "孙燕姿",
+     "album": "是时候",
+     "duration": 248.7,
+     "file": "@2c0f1d/愚人的国度.flac"
+    },
+    {
+     "title": "感情寄生族",
+     "artist": "张敬轩",
+     "album": "感情寄生族",
+     "duration": 291.0,
+     "file": "@2c0f1d/感情寄生族.flac"
+    },
+    {
+     "title": "感情用事",
+     "artist": "张敬轩",
+     "album": "酷爱",
+     "duration": 290.6,
+     "file": "@2c0f1d/感情用事 - 张敬轩.flac"
+    },
+    {
+     "title": "愿与愁",
+     "artist": "林俊杰",
+     "album": "重拾_快乐",
+     "duration": 231.6,
+     "file": "@2c0f1d/愿与愁.flac"
+    },
+    {
+     "title": "愿望树上",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 204.6,
+     "file": "@2c0f1d/愿望树上.flac"
+    },
+    {
+     "title": "慕容雪",
+     "artist": "薛凯琪",
+     "album": "Read Me",
+     "duration": 240.5,
+     "file": "@2c0f1d/慕容雪.flac"
+    },
+    {
+     "title": "慢冷",
+     "artist": "梁静茹",
+     "album": "我好吗？－太阳如常升起",
+     "duration": 289.6,
+     "file": "@2c0f1d/慢冷.flac"
+    },
+    {
+     "title": "慢慢喜欢你",
+     "artist": "莫文蔚",
+     "album": "我们在中场相遇",
+     "duration": 221.0,
+     "file": "@2c0f1d/慢慢喜欢你.flac"
+    },
+    {
+     "title": "成都",
+     "artist": "赵雷",
+     "album": "成都",
+     "duration": 328.4,
+     "file": "@2c0f1d/成都.flac"
+    },
+    {
+     "title": "我不在乎世界如何荒唐",
+     "artist": "蔡宥绮",
+     "album": "",
+     "duration": 220.1,
+     "file": "@2c0f1d/我不在乎世界如何荒唐 (2024 JJ20世界巡回演唱会青岛站).flac"
+    },
+    {
+     "title": "我不难过",
+     "artist": "孙燕姿",
+     "album": "未完成",
+     "duration": 320.4,
+     "file": "@2c0f1d/我不难过.flac"
+    },
+    {
+     "title": "我也很想他",
+     "artist": "孙燕姿",
+     "album": "流行音乐赏",
+     "duration": 258.2,
+     "file": "@2c0f1d/我也很想他.flac"
+    },
+    {
+     "title": "我什么都没有",
+     "artist": "陈奕迅",
+     "album": "我的快乐时代",
+     "duration": 231.6,
+     "file": "@2c0f1d/我什么都没有.flac"
+    },
+    {
+     "title": "我们的明天",
+     "artist": "鹿晗",
+     "album": "重返20岁 电影原声带",
+     "duration": 232.1,
+     "file": "@2c0f1d/我们的明天.flac"
+    },
+    {
+     "title": "我们的歌",
+     "artist": "王力宏",
+     "album": "改变自己",
+     "duration": 247.8,
+     "file": "@2c0f1d/我们的歌.flac"
+    },
+    {
+     "title": "我好想你 (I Miss You So)",
+     "artist": "苏打绿",
+     "album": "秋：故事",
+     "duration": 329.2,
+     "file": "@2c0f1d/我好想你.flac"
+    },
+    {
+     "title": "我好想你•一 一",
+     "artist": "王菀之",
+     "album": "国乐无双 第4期",
+     "duration": 0.0,
+     "file": "@2c0f1d/我好想你一 一 (Live) - 王菀之.ogg"
+    },
+    {
+     "title": "我對緣分小心翼翼 (劇集《逐玉》主題曲)",
+     "artist": "林俊杰",
+     "album": "我對緣分小心翼翼 (劇集《逐玉》主題曲)",
+     "duration": 282.3,
+     "file": "@2c0f1d/我对缘分小心翼翼.flac"
+    },
+    {
+     "title": "我很愉快",
+     "artist": "孙燕姿",
+     "album": "孙燕姿 No.13 作品：跳舞的梵谷",
+     "duration": 275.6,
+     "file": "@2c0f1d/我很愉快.flac"
+    },
+    {
+     "title": "我怀念的",
+     "artist": "孙燕姿",
+     "album": "逆光",
+     "duration": 289.1,
+     "file": "@2c0f1d/我怀念的.flac"
+    },
+    {
+     "title": "我想念",
+     "artist": "汪苏泷",
+     "album": "我想念",
+     "duration": 224.5,
+     "file": "@2c0f1d/我想念.flac"
+    },
+    {
+     "title": "我想我会",
+     "artist": "尹露浠",
+     "album": "当我飞奔向你",
+     "duration": 235.4,
+     "file": "@2c0f1d/我想我会.flac"
+    },
+    {
+     "title": "我本人",
+     "artist": "张敬轩",
+     "album": "HINSIDEOUT张敬轩演唱会2018",
+     "duration": 254.7,
+     "file": "@2c0f1d/我本人 (Live).flac"
+    },
+    {
+     "title": "我的主题曲",
+     "artist": "江语晨",
+     "album": "晴天娃娃",
+     "duration": 230.3,
+     "file": "@2c0f1d/我的主题曲.flac"
+    },
+    {
+     "title": "我的回忆不是我的",
+     "artist": "海鸣威",
+     "album": "Dance Dance Dance",
+     "duration": 230.1,
+     "file": "@2c0f1d/我的回忆不是我的.flac"
+    },
+    {
+     "title": "我的天",
+     "artist": "张敬轩",
+     "album": "酷爱",
+     "duration": 270.0,
+     "file": "@2c0f1d/我的天.flac"
+    },
+    {
+     "title": "我的宝贝",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 258.6,
+     "file": "@2c0f1d/我的宝贝.flac"
+    },
+    {
+     "title": "我的宣言",
+     "artist": "周柏豪",
+     "album": "8",
+     "duration": 277.5,
+     "file": "@2c0f1d/我的宣言.flac"
+    },
+    {
+     "title": "我的快乐时代",
+     "artist": "陈奕迅",
+     "album": "我的快乐时代",
+     "duration": 216.8,
+     "file": "@2c0f1d/我的快乐时代.flac"
+    },
+    {
+     "title": "我的爱",
+     "artist": "孙燕姿",
+     "album": "Stefanie",
+     "duration": 264.2,
+     "file": "@2c0f1d/我的爱.flac"
+    },
+    {
+     "title": "我的秘密",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "My Secret",
+     "duration": 252.1,
+     "file": "@2c0f1d/我的秘密.flac"
+    },
+    {
+     "title": "我知道",
+     "artist": "BY2",
+     "album": "Twins",
+     "duration": 250.0,
+     "file": "@2c0f1d/我知道.flac"
+    },
+    {
+     "title": "戒不掉",
+     "artist": "欧阳耀莹",
+     "album": "戒不掉（原声版）",
+     "duration": 186.9,
+     "file": "@2c0f1d/戒不掉.flac"
+    },
+    {
+     "title": "房间",
+     "artist": "刘瑞琦",
+     "album": "私房歌",
+     "duration": 265.8,
+     "file": "@2c0f1d/房间.flac"
+    },
+    {
+     "title": "手望",
+     "artist": "王菀之",
+     "album": "张敬轩 是时候...",
+     "duration": 227.3,
+     "file": "@2c0f1d/手望 (守望版).flac"
+    },
+    {
+     "title": "手语",
+     "artist": "周杰伦",
+     "album": "十二新作",
+     "duration": 288.6,
+     "file": "@2c0f1d/手语 - 周杰伦.flac"
+    },
+    {
+     "title": "打回原形",
+     "artist": "陈奕迅",
+     "album": "The Best Moment 精选",
+     "duration": 250.9,
+     "file": "@2c0f1d/打回原形.flac"
+    },
+    {
+     "title": "披星戴月",
+     "artist": "张敬轩",
+     "album": "张敬轩X香港中乐团《盛乐》演唱会",
+     "duration": 315.0,
+     "file": "@2c0f1d/披星戴月 (Live).flac"
+    },
+    {
+     "title": "披星戴月",
+     "artist": "张敬轩",
+     "album": "LOVE 09情歌集",
+     "duration": 243.4,
+     "file": "@2c0f1d/披星戴月.flac"
+    },
+    {
+     "title": "披风",
+     "artist": "陈奕迅",
+     "album": "放 & 披风",
+     "duration": 236.0,
+     "file": "@2c0f1d/披风.flac"
+    },
+    {
+     "title": "抽",
+     "artist": "MC 张天赋",
+     "album": "抽",
+     "duration": 242.8,
+     "file": "@2c0f1d/抽.flac"
+    },
+    {
+     "title": "拆东墙",
+     "artist": "许嵩",
+     "album": "苏格拉没有底",
+     "duration": 259.3,
+     "file": "@2c0f1d/拆东墙.flac"
+    },
+    {
+     "title": "拿走了什么",
+     "artist": "A-Lin",
+     "album": "罪恶感",
+     "duration": 295.2,
+     "file": "@2c0f1d/拿走了什么.flac"
+    },
+    {
+     "title": "挚友",
+     "artist": "A-Lin",
+     "album": "LINK",
+     "duration": 319.0,
+     "file": "@2c0f1d/挚友.flac"
+    },
+    {
+     "title": "掉了",
+     "artist": "林俊杰",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/掉了.mp3"
+    },
+    {
+     "title": "掏空",
+     "artist": "陈奕迅",
+     "album": "婚礼的祝福",
+     "duration": 246.1,
+     "file": "@2c0f1d/掏空.flac"
+    },
+    {
+     "title": "接下来",
+     "artist": "孙燕姿",
+     "album": "未完成",
+     "duration": 214.7,
+     "file": "@2c0f1d/接下来.flac"
+    },
+    {
+     "title": "搜神记",
+     "artist": "容祖儿",
+     "album": "A Time For Us",
+     "duration": 271.7,
+     "file": "@2c0f1d/搜神记.flac"
+    },
+    {
+     "title": "摄氏零度",
+     "artist": "张敬轩",
+     "album": "No. Eleven",
+     "duration": 285.4,
+     "file": "@2c0f1d/摄氏零度.flac"
+    },
+    {
+     "title": "摩天动物园",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "摩天动物园",
+     "duration": 270.7,
+     "file": "@2c0f1d/摩天动物园 - 83738402.flac"
+    },
+    {
+     "title": "擒光",
+     "artist": "孙燕姿",
+     "album": "擒光",
+     "duration": 234.4,
+     "file": "@2c0f1d/擒光.flac"
+    },
+    {
+     "title": "放弃的界限",
+     "artist": "张敬轩",
+     "album": "放弃的界限",
+     "duration": 217.0,
+     "file": "@2c0f1d/放弃的界限.flac"
+    },
+    {
+     "title": "放榜",
+     "artist": "张敬轩",
+     "album": "酷爱",
+     "duration": 223.7,
+     "file": "@2c0f1d/放榜 - 283500.flac"
+    },
+    {
+     "title": "敏感 (Sensitive-AM)",
+     "artist": "鹿晗",
+     "album": "π-volume.4",
+     "duration": 208.7,
+     "file": "@2c0f1d/敏感 (Sensitive-AM).flac"
+    },
+    {
+     "title": "敏感 (Sensitive-PM)",
+     "artist": "鹿晗",
+     "album": "π-volume.4",
+     "duration": 217.7,
+     "file": "@2c0f1d/敏感 (Sensitive-PM).flac"
+    },
+    {
+     "title": "断桥残雪",
+     "artist": "许嵩",
+     "album": "许嵩早期单曲集",
+     "duration": 227.2,
+     "file": "@2c0f1d/断桥残雪.flac"
+    },
+    {
+     "title": "断点",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 268.0,
+     "file": "@2c0f1d/断点.flac"
+    },
+    {
+     "title": "无人知晓的我",
+     "artist": "A-Lin",
+     "album": "A-LIN同名专辑",
+     "duration": 213.2,
+     "file": "@2c0f1d/无人知晓的我.flac"
+    },
+    {
+     "title": "无名的人",
+     "artist": "毛不易",
+     "album": "无名的人",
+     "duration": 282.2,
+     "file": "@2c0f1d/无名的人.flac"
+    },
+    {
+     "title": "无城有爱",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 225.3,
+     "file": "@2c0f1d/无城有爱.flac"
+    },
+    {
+     "title": "无杂质",
+     "artist": "蔡宥绮",
+     "album": "亲爱的陌生人",
+     "duration": 270.0,
+     "file": "@2c0f1d/无杂质.flac"
+    },
+    {
+     "title": "无条件为你",
+     "artist": "梁静茹",
+     "album": "闪亮的星",
+     "duration": 263.8,
+     "file": "@2c0f1d/无条件为你.flac"
+    },
+    {
+     "title": "无能为力",
+     "artist": "张敬轩",
+     "album": "a.m. / p.m.",
+     "duration": 261.5,
+     "file": "@2c0f1d/无能为力.flac"
+    },
+    {
+     "title": "日落",
+     "artist": "孙燕姿",
+     "album": "日落",
+     "duration": 249.8,
+     "file": "@2c0f1d/日落.flac"
+    },
+    {
+     "title": "时代巨轮",
+     "artist": "陈奕迅",
+     "album": "Listen To Eason Chan",
+     "duration": 218.5,
+     "file": "@2c0f1d/时代巨轮.flac"
+    },
+    {
+     "title": "时候不早",
+     "artist": "MC 张天赋",
+     "album": "时候不早",
+     "duration": 220.9,
+     "file": "@2c0f1d/时候不早.flac"
+    },
+    {
+     "title": "时光小偷",
+     "artist": "孙燕姿",
+     "album": "是时候",
+     "duration": 292.1,
+     "file": "@2c0f1d/时光小偷.flac"
+    },
+    {
+     "title": "时差（On call）",
+     "artist": "鹿晗",
+     "album": "Imagination",
+     "duration": 199.5,
+     "file": "@2c0f1d/时差 (On call).flac"
+    },
+    {
+     "title": "明了",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 299.2,
+     "file": "@2c0f1d/明了.flac"
+    },
+    {
+     "title": "明天晴天",
+     "artist": "孙燕姿",
+     "album": "完美的一天",
+     "duration": 232.2,
+     "file": "@2c0f1d/明天晴天.flac"
+    },
+    {
+     "title": "明天的记忆",
+     "artist": "孙燕姿",
+     "album": "是时候",
+     "duration": 226.8,
+     "file": "@2c0f1d/明天的记忆.flac"
+    },
+    {
+     "title": "明日坐标",
+     "artist": "林俊杰/王者荣耀",
+     "album": "明日坐标",
+     "duration": 284.6,
+     "file": "@2c0f1d/明日坐标.flac"
+    },
+    {
+     "title": "明智之举",
+     "artist": "许嵩",
+     "album": "寻宝游戏",
+     "duration": 267.1,
+     "file": "@2c0f1d/明智之举.flac"
+    },
+    {
+     "title": "明知做戏",
+     "artist": "陈奕迅",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/明知做戏 (Live).mp3"
+    },
+    {
+     "title": "星期一天气晴我离开你",
+     "artist": "孙燕姿",
+     "album": "我要的幸福",
+     "duration": 259.8,
+     "file": "@2c0f1d/星期一天气晴我离开你.flac"
+    },
+    {
+     "title": "春娇与志明",
+     "artist": "街道办GDC",
+     "album": "春娇与志明",
+     "duration": 205.0,
+     "file": "@2c0f1d/春娇与志明.flac"
+    },
+    {
+     "title": "春秋",
+     "artist": "张敬轩",
+     "album": "张敬轩X香港中乐团《盛乐》演唱会",
+     "duration": 270.4,
+     "file": "@2c0f1d/春秋 (Live).flac"
+    },
+    {
+     "title": "春风吹",
+     "artist": "方大同",
+     "album": "Soulboy",
+     "duration": 200.6,
+     "file": "@2c0f1d/春风吹.flac"
+    },
+    {
+     "title": "昨夜,早晨",
+     "artist": "张敬轩",
+     "album": "a.m. / p.m.",
+     "duration": 265.4,
+     "file": "@2c0f1d/昨夜,早晨.flac"
+    },
+    {
+     "title": "晚夜微雨问海棠",
+     "artist": "镜予歌",
+     "album": "晚夜微雨问海棠",
+     "duration": 283.0,
+     "file": "@2c0f1d/晚夜微雨问海棠.flac"
+    },
+    {
+     "title": "晚妆",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 217.6,
+     "file": "@2c0f1d/晚妆.flac"
+    },
+    {
+     "title": "晚安",
+     "artist": "刘瑞琦",
+     "album": "晚安，琦",
+     "duration": 237.2,
+     "file": "@2c0f1d/晚安.flac"
+    },
+    {
+     "title": "晚风",
+     "artist": "鹿晗",
+     "album": "晚风",
+     "duration": 185.1,
+     "file": "@2c0f1d/晚风.flac"
+    },
+    {
+     "title": "晴",
+     "artist": "汪苏泷",
+     "album": "传世乐章",
+     "duration": 250.9,
+     "file": "@2c0f1d/晴.flac"
+    },
+    {
+     "title": "晴天娃娃",
+     "artist": "江语晨",
+     "album": "不能说的秘密 电影原声带",
+     "duration": 151.0,
+     "file": "@2c0f1d/晴天娃娃.flac"
+    },
+    {
+     "title": "暂时的记号",
+     "artist": "林俊杰",
+     "album": "幸存者 Drifter",
+     "duration": 253.4,
+     "file": "@2c0f1d/暂时的记号.flac"
+    },
+    {
+     "title": "曝光",
+     "artist": "张敬轩",
+     "album": "张敬轩 是时候...",
+     "duration": 219.4,
+     "file": "@2c0f1d/曝光.flac"
+    },
+    {
+     "title": "最低保障",
+     "artist": "MC 张天赋",
+     "album": "This is MC (Explicit)",
+     "duration": 241.1,
+     "file": "@2c0f1d/最低保障.flac"
+    },
+    {
+     "title": "最佳歌手",
+     "artist": "许嵩",
+     "album": "最佳歌手",
+     "duration": 267.8,
+     "file": "@2c0f1d/最佳歌手.flac"
+    },
+    {
+     "title": "最冷一天",
+     "artist": "陈奕迅",
+     "album": "Reimagine Leslie Cheung",
+     "duration": 263.0,
+     "file": "@2c0f1d/最冷一天.flac"
+    },
+    {
+     "title": "最卑微的愿望",
+     "artist": "张敬轩",
+     "album": "最卑微的愿望",
+     "duration": 245.8,
+     "file": "@2c0f1d/最卑微的愿望.flac"
+    },
+    {
+     "title": "最后一页",
+     "artist": "江语晨",
+     "album": "恋习",
+     "duration": 245.5,
+     "file": "@2c0f1d/最后一页.flac"
+    },
+    {
+     "title": "最后之后",
+     "artist": "孙燕姿",
+     "album": "最后之后",
+     "duration": 263.9,
+     "file": "@2c0f1d/最后之后.flac"
+    },
+    {
+     "title": "最后派对",
+     "artist": "陈奕迅",
+     "album": "Stranger Under My Skin",
+     "duration": 311.6,
+     "file": "@2c0f1d/最后派对.flac"
+    },
+    {
+     "title": "最寂寞的时候",
+     "artist": "卢广仲",
+     "album": "七天",
+     "duration": 274.5,
+     "file": "@2c0f1d/最寂寞的时候.flac"
+    },
+    {
+     "title": "最熟悉的陌生人",
+     "artist": "萧亚轩",
+     "album": "萧亚轩 同名专辑",
+     "duration": 259.4,
+     "file": "@2c0f1d/最熟悉的陌生人.flac"
+    },
+    {
+     "title": "月光",
+     "artist": "胡彦斌",
+     "album": "音乐斌潮",
+     "duration": 272.0,
+     "file": "@2c0f1d/月光.flac"
+    },
+    {
+     "title": "有一种悲伤",
+     "artist": "A-Lin",
+     "album": "有一种悲伤",
+     "duration": 237.0,
+     "file": "@2c0f1d/有一种悲伤.flac"
+    },
+    {
+     "title": "有一首歌",
+     "artist": "张敬轩",
+     "album": "春·夏·秋·冬",
+     "duration": 286.6,
+     "file": "@2c0f1d/有一首歌.flac"
+    },
+    {
+     "title": "有何不可",
+     "artist": "许嵩",
+     "album": "自定义",
+     "duration": 241.8,
+     "file": "@2c0f1d/有何不可.flac"
+    },
+    {
+     "title": "有点甜",
+     "artist": "汪苏泷",
+     "album": "万有引力",
+     "duration": 235.2,
+     "file": "@2c0f1d/有点甜.flac"
+    },
+    {
+     "title": "期待",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 257.7,
+     "file": "@2c0f1d/期待.flac"
+    },
+    {
+     "title": "未来的回忆",
+     "artist": "张敬轩",
+     "album": "Love & Living",
+     "duration": 255.3,
+     "file": "@2c0f1d/未来的回忆.flac"
+    },
+    {
+     "title": "末日",
+     "artist": "王菀之",
+     "album": "Ivana Wong Fragrance of Music with Alex Fung & HKPO Live",
+     "duration": 293.5,
+     "file": "@2c0f1d/末日 (Live).flac"
+    },
+    {
+     "title": "杀手",
+     "artist": "林俊杰",
+     "album": "西界",
+     "duration": 293.9,
+     "file": "@2c0f1d/杀手.flac"
+    },
+    {
+     "title": "来不及",
+     "artist": "刘瑞琦",
+     "album": "晚安，琦",
+     "duration": 258.9,
+     "file": "@2c0f1d/来不及.flac"
+    },
+    {
+     "title": "来自天堂的魔鬼",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "新的心跳",
+     "duration": 245.5,
+     "file": "@2c0f1d/来自天堂的魔鬼.flac"
+    },
+    {
+     "title": "极美",
+     "artist": "孙燕姿",
+     "album": "孙燕姿No. 13作品：跳舞的梵谷",
+     "duration": 211.6,
+     "file": "@2c0f1d/极美.flac"
+    },
+    {
+     "title": "枫叶做的风铃",
+     "artist": "方大同",
+     "album": "危险世界",
+     "duration": 226.2,
+     "file": "@2c0f1d/枫叶做的风铃.flac"
+    },
+    {
+     "title": "某時某刻",
+     "artist": "鹿晗",
+     "album": "Xperience",
+     "duration": 237.7,
+     "file": "@2c0f1d/某时某刻 Catch me when I fall.flac"
+    },
+    {
+     "title": "柠檬草的味道",
+     "artist": "蔡依林",
+     "album": "城堡",
+     "duration": 272.3,
+     "file": "@2c0f1d/柠檬草的味道.flac"
+    },
+    {
+     "title": "样子",
+     "artist": "孙燕姿",
+     "album": "样子 (电视剧《要久久爱》主题曲)",
+     "duration": 246.4,
+     "file": "@2c0f1d/样子.flac"
+    },
+    {
+     "title": "桃花扇",
+     "artist": "汪苏泷",
+     "album": "万有引力",
+     "duration": 257.3,
+     "file": "@2c0f1d/桃花扇.flac"
+    },
+    {
+     "title": "桃花诺",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "上古情歌 电视剧原声带",
+     "duration": 219.8,
+     "file": "@2c0f1d/桃花诺.flac"
+    },
+    {
+     "title": "梦",
+     "artist": "鹿晗",
+     "album": "梦",
+     "duration": 182.9,
+     "file": "@2c0f1d/梦.flac"
+    },
+    {
+     "title": "梦的可能",
+     "artist": "陈奕迅",
+     "album": "准备中",
+     "duration": 251.5,
+     "file": "@2c0f1d/梦的可能.flac"
+    },
+    {
+     "title": "梦蝴蝶",
+     "artist": "方大同",
+     "album": "JTW 西游记 (Black)",
+     "duration": 262.0,
+     "file": "@2c0f1d/梦蝴蝶.flac"
+    },
+    {
+     "title": "樱花树下",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 250.0,
+     "file": "@2c0f1d/樱花树下.flac"
+    },
+    {
+     "title": "歌·颂",
+     "artist": "陈奕迅",
+     "album": "Solidays (2 CD)",
+     "duration": 224.3,
+     "file": "@2c0f1d/歌·颂.flac"
+    },
+    {
+     "title": "歌路",
+     "artist": "刘瑞琦",
+     "album": "早安，琦",
+     "duration": 217.1,
+     "file": "@2c0f1d/歌路.flac"
+    },
+    {
+     "title": "步步",
+     "artist": "五月天",
+     "album": "步步 自选作品辑 the Best of 1999-2013",
+     "duration": 273.7,
+     "file": "@2c0f1d/步步.flac"
+    },
+    {
+     "title": "每个人都会 (song for Cartier [Love Project])",
+     "artist": "方大同",
+     "album": "橙月",
+     "duration": 178.4,
+     "file": "@2c0f1d/每个人都会.flac"
+    },
+    {
+     "title": "比较幸福",
+     "artist": "孙燕姿",
+     "album": "克卜勒",
+     "duration": 276.0,
+     "file": "@2c0f1d/比较幸福.flac"
+    },
+    {
+     "title": "永不失联的爱",
+     "artist": "单依纯",
+     "album": "2020中国好声音 第3期",
+     "duration": 263.5,
+     "file": "@2c0f1d/永不失联的爱 (Live).flac"
+    },
+    {
+     "title": "永久损毁",
+     "artist": "MC 张天赋",
+     "album": "永久损毁",
+     "duration": 232.0,
+     "file": "@2c0f1d/永久损毁.flac"
+    },
+    {
+     "title": "江南",
+     "artist": "林俊杰",
+     "album": "第二天堂",
+     "duration": 267.9,
+     "file": "@2c0f1d/江南.flac"
+    },
+    {
+     "title": "沙龙",
+     "artist": "陈奕迅",
+     "album": "H3M",
+     "duration": 276.0,
+     "file": "@2c0f1d/沙龙.flac"
+    },
+    {
+     "title": "沦陷",
+     "artist": "王靖雯",
+     "album": "沦陷",
+     "duration": 234.9,
+     "file": "@2c0f1d/沦陷.flac"
+    },
+    {
+     "title": "泡沫",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "Xposed",
+     "duration": 258.9,
+     "file": "@2c0f1d/泡沫.flac"
+    },
+    {
+     "title": "洛希极限",
+     "artist": "任然",
+     "album": "洛希极限",
+     "duration": 216.7,
+     "file": "@2c0f1d/洛希极限.flac"
+    },
+    {
+     "title": "浪漫爱",
+     "artist": "江语晨",
+     "album": "晴天娃娃",
+     "duration": 250.5,
+     "file": "@2c0f1d/浪漫爱.flac"
+    },
+    {
+     "title": "海阔天空",
+     "artist": "BEYOND",
+     "album": "乐与怒",
+     "duration": 324.8,
+     "file": "@2c0f1d/海阔天空.flac"
+    },
+    {
+     "title": "淘金小镇",
+     "artist": "周杰伦",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/淘金小镇.mp3"
+    },
+    {
+     "title": "清明雨上",
+     "artist": "许嵩",
+     "album": "自定义",
+     "duration": 219.9,
+     "file": "@2c0f1d/清明雨上.flac"
+    },
+    {
+     "title": "渐渐",
+     "artist": "陈奕迅",
+     "album": "L.O.V.E.",
+     "duration": 278.0,
+     "file": "@2c0f1d/渐渐.flac"
+    },
+    {
+     "title": "温暖的房间",
+     "artist": "刘瑞琦",
+     "album": "温暖的房间",
+     "duration": 211.8,
+     "file": "@2c0f1d/温暖的房间.flac"
+    },
+    {
+     "title": "温馨提示",
+     "artist": "张敬轩",
+     "album": "张敬轩 是时候...",
+     "duration": 262.5,
+     "file": "@2c0f1d/温馨提示.flac"
+    },
+    {
+     "title": "渴",
+     "artist": "孙燕姿",
+     "album": "克卜勒",
+     "duration": 282.0,
+     "file": "@2c0f1d/渴.flac"
+    },
+    {
+     "title": "游离份子",
+     "artist": "陈奕迅",
+     "album": "陈奕迅",
+     "duration": 296.5,
+     "file": "@2c0f1d/游离份子.flac"
+    },
+    {
+     "title": "溯 (Reverse)feat. 马吟吟",
+     "artist": "CORSAK胡梦周",
+     "album": "溯 (Reverse) feat. 马吟吟",
+     "duration": 192.0,
+     "file": "@2c0f1d/溯 (Reverse)(feat. 马吟吟).flac"
+    },
+    {
+     "title": "漂浮群岛",
+     "artist": "孙燕姿",
+     "album": "孙燕姿 No.13 作品：跳舞的梵谷",
+     "duration": 239.0,
+     "file": "@2c0f1d/漂浮群岛.flac"
+    },
+    {
+     "title": "漩涡",
+     "artist": "孙燕姿",
+     "album": "逆光",
+     "duration": 291.4,
+     "file": "@2c0f1d/漩涡.flac"
+    },
+    {
+     "title": "潜水",
+     "artist": "张敬轩",
+     "album": "潜水",
+     "duration": 243.9,
+     "file": "@2c0f1d/潜水.flac"
+    },
+    {
+     "title": "灰色头像",
+     "artist": "许嵩",
+     "album": "寻雾启示",
+     "duration": 289.9,
+     "file": "@2c0f1d/灰色头像.flac"
+    },
+    {
+     "title": "灰色轨迹",
+     "artist": "BEYOND",
+     "album": "Control",
+     "duration": 328.0,
+     "file": "@2c0f1d/灰色轨迹.flac"
+    },
+    {
+     "title": "灵魂相愿",
+     "artist": "张敬轩",
+     "album": "灵魂相愿",
+     "duration": 300.0,
+     "file": "@2c0f1d/灵魂相愿.flac"
+    },
+    {
+     "title": "灵魂相认",
+     "artist": "张敬轩",
+     "album": "HINSIDEOUT张敬轩演唱会2018",
+     "duration": 259.5,
+     "file": "@2c0f1d/灵魂相认 (Live).flac"
+    },
+    {
+     "title": "灵魂相认",
+     "artist": "张敬轩",
+     "album": "Morph",
+     "duration": 268.7,
+     "file": "@2c0f1d/灵魂相认.flac"
+    },
+    {
+     "title": "烟花易冷",
+     "artist": "周杰伦",
+     "album": "跨时代",
+     "duration": 263.4,
+     "file": "@2c0f1d/烟花易冷.flac"
+    },
+    {
+     "title": "热带雨林",
+     "artist": "陈奕迅",
+     "album": "The Easy Ride",
+     "duration": 258.1,
+     "file": "@2c0f1d/热带雨林.flac"
+    },
+    {
+     "title": "爱，禁不起考验",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 268.0,
+     "file": "@2c0f1d/爱,禁不起考验.flac"
+    },
+    {
+     "title": "爱丫爱丫",
+     "artist": "BY2",
+     "album": "16未成年",
+     "duration": 232.0,
+     "file": "@2c0f1d/爱丫爱丫.flac"
+    },
+    {
+     "title": "爱久见人心",
+     "artist": "梁静茹",
+     "album": "中国音乐电视",
+     "duration": 296.6,
+     "file": "@2c0f1d/爱久见人心.flac"
+    },
+    {
+     "title": "爱从零开始",
+     "artist": "孙燕姿",
+     "album": "离开",
+     "duration": 260.6,
+     "file": "@2c0f1d/爱从零开始.flac"
+    },
+    {
+     "title": "爱你A.I.N.Y.2017",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "爱你A.I.N.Y.2017",
+     "duration": 241.0,
+     "file": "@2c0f1d/爱你 A.I.N.Y. 2017.flac"
+    },
+    {
+     "title": "爱在",
+     "artist": "方大同",
+     "album": "未来",
+     "duration": 243.7,
+     "file": "@2c0f1d/爱在.flac"
+    },
+    {
+     "title": "爱在西元前",
+     "artist": "周杰伦",
+     "album": "范特西",
+     "duration": 234.3,
+     "file": "@2c0f1d/爱在西元前.flac"
+    },
+    {
+     "title": "爱得太迟",
+     "artist": "古巨基",
+     "album": "Human 我生",
+     "duration": 231.8,
+     "file": "@2c0f1d/爱得太迟.flac"
+    },
+    {
+     "title": "爱情买卖",
+     "artist": "慕容晓晓",
+     "album": "新绝版-女人心",
+     "duration": 213.4,
+     "file": "@2c0f1d/爱情买卖.flac"
+    },
+    {
+     "title": "爱情字典",
+     "artist": "孙燕姿",
+     "album": "风筝",
+     "duration": 230.6,
+     "file": "@2c0f1d/爱情字典.flac"
+    },
+    {
+     "title": "爱情码头",
+     "artist": "郑源",
+     "album": "包容",
+     "duration": 300.4,
+     "file": "@2c0f1d/爱情码头.flac"
+    },
+    {
+     "title": "爱情讯息",
+     "artist": "郭静",
+     "album": "下一个天亮",
+     "duration": 280.7,
+     "file": "@2c0f1d/爱情讯息.flac"
+    },
+    {
+     "title": "爱情证书",
+     "artist": "孙燕姿",
+     "album": "孙燕姿同名专辑",
+     "duration": 255.3,
+     "file": "@2c0f1d/爱情证书.flac"
+    },
+    {
+     "title": "爱是怀疑",
+     "artist": "陈奕迅",
+     "album": "反正是我",
+     "duration": 269.9,
+     "file": "@2c0f1d/爱是怀疑.flac"
+    },
+    {
+     "title": "爱爱爱",
+     "artist": "方大同",
+     "album": "爱爱爱",
+     "duration": 213.3,
+     "file": "@2c0f1d/爱爱爱.flac"
+    },
+    {
+     "title": "爱琴海",
+     "artist": "周杰伦",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/爱琴海.mp3"
+    },
+    {
+     "title": "爱的主打歌",
+     "artist": "萧亚轩",
+     "album": "爱的主打歌·吻",
+     "duration": 286.1,
+     "file": "@2c0f1d/爱的主打歌.flac"
+    },
+    {
+     "title": "爱的故事上集",
+     "artist": "张敬轩",
+     "album": "轩动心弦演唱会",
+     "duration": 238.2,
+     "file": "@2c0f1d/爱的故事上集(Live).flac"
+    },
+    {
+     "title": "爱，请问怎么走",
+     "artist": "A-Lin",
+     "album": "爱 请问怎么走",
+     "duration": 268.3,
+     "file": "@2c0f1d/爱，请问怎么走.flac"
+    },
+    {
+     "title": "牧马城市",
+     "artist": "毛不易",
+     "album": "老男孩 电视剧原声带",
+     "duration": 258.5,
+     "file": "@2c0f1d/牧马城市.flac"
+    },
+    {
+     "title": "特别的人",
+     "artist": "方大同",
+     "album": "危险世界",
+     "duration": 259.1,
+     "file": "@2c0f1d/特别的人.flac"
+    },
+    {
+     "title": "狐",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 192.4,
+     "file": "@2c0f1d/狐.flac"
+    },
+    {
+     "title": "独照",
+     "artist": "容祖儿",
+     "album": "独照",
+     "duration": 221.4,
+     "file": "@2c0f1d/独照.flac"
+    },
+    {
+     "title": "独舞",
+     "artist": "林俊杰",
+     "album": "和自己对话 From M.E. To Myself",
+     "duration": 215.5,
+     "file": "@2c0f1d/独舞.flac"
+    },
+    {
+     "title": "玩笑",
+     "artist": "刘瑞琦",
+     "album": "私房歌",
+     "duration": 227.9,
+     "file": "@2c0f1d/玩笑.flac"
+    },
+    {
+     "title": "玫瑰花的葬礼",
+     "artist": "许嵩",
+     "album": "V",
+     "duration": 258.9,
+     "file": "@2c0f1d/玫瑰花的葬礼.flac"
+    },
+    {
+     "title": "现在我很幸福",
+     "artist": "A-Lin",
+     "album": "以前，以后",
+     "duration": 238.7,
+     "file": "@2c0f1d/现在我很幸福.flac"
+    },
+    {
+     "title": "生生",
+     "artist": "林俊杰",
+     "album": "新地球",
+     "duration": 258.4,
+     "file": "@2c0f1d/生生.flac"
+    },
+    {
+     "title": "男孩最痛",
+     "artist": "张敬轩",
+     "album": "张敬轩X香港中乐团《盛乐》演唱会",
+     "duration": 293.8,
+     "file": "@2c0f1d/男孩最痛 (Live).flac"
+    },
+    {
+     "title": "画心",
+     "artist": "张靓颖",
+     "album": "画心",
+     "duration": 432.3,
+     "file": "@2c0f1d/画心 - 张靓颖.flac"
+    },
+    {
+     "title": "留低锁匙",
+     "artist": "张敬轩",
+     "album": "Love & Living",
+     "duration": 274.5,
+     "file": "@2c0f1d/留低锁匙.flac"
+    },
+    {
+     "title": "病况",
+     "artist": "张敬轩",
+     "album": "笑忘书",
+     "duration": 223.8,
+     "file": "@2c0f1d/病况.flac"
+    },
+    {
+     "title": "白色风车",
+     "artist": "周杰伦",
+     "album": "依然范特西",
+     "duration": 272.6,
+     "file": "@2c0f1d/白色风车.flac"
+    },
+    {
+     "title": "百万大道",
+     "artist": "MC 张天赋",
+     "album": "百万大道",
+     "duration": 164.4,
+     "file": "@2c0f1d/百万大道.flac"
+    },
+    {
+     "title": "百年树木",
+     "artist": "张敬轩",
+     "album": "百年树木",
+     "duration": 314.4,
+     "file": "@2c0f1d/百年树木.flac"
+    },
+    {
+     "title": "皮影戏",
+     "artist": "周杰伦",
+     "album": "惊叹号",
+     "duration": 209.2,
+     "file": "@2c0f1d/皮影戏.flac"
+    },
+    {
+     "title": "盲婚哑嫁",
+     "artist": "陈奕迅",
+     "album": "盲婚哑嫁",
+     "duration": 223.5,
+     "file": "@2c0f1d/盲婚哑嫁.flac"
+    },
+    {
+     "title": "盲点",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "新的心跳",
+     "duration": 226.8,
+     "file": "@2c0f1d/盲点.flac"
+    },
+    {
+     "title": "相依为命",
+     "artist": "陈小春",
+     "album": "陈小春金碟铁盒珍藏系列",
+     "duration": 237.8,
+     "file": "@2c0f1d/相依为命.flac"
+    },
+    {
+     "title": "真的爱你",
+     "artist": "BEYOND",
+     "album": "BEYOND IV",
+     "duration": 275.3,
+     "file": "@2c0f1d/真的爱你.flac"
+    },
+    {
+     "title": "眼泪成诗",
+     "artist": "孙燕姿",
+     "album": "完美的一天",
+     "duration": 221.3,
+     "file": "@2c0f1d/眼泪成诗.flac"
+    },
+    {
+     "title": "眼泪落下之前",
+     "artist": "汪苏泷",
+     "album": "眼泪落下之前",
+     "duration": 262.2,
+     "file": "@2c0f1d/眼泪落下之前.flac"
+    },
+    {
+     "title": "眼神",
+     "artist": "孙燕姿",
+     "album": "离开",
+     "duration": 210.1,
+     "file": "@2c0f1d/眼神.flac"
+    },
+    {
+     "title": "睡公主",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "睡公主",
+     "duration": 0.0,
+     "file": "@2c0f1d/睡公主 - G.E.M. 邓紫棋.ogg"
+    },
+    {
+     "title": "瞬间的瞬间",
+     "artist": "林俊杰",
+     "album": "瞬间的瞬间",
+     "duration": 300.5,
+     "file": "@2c0f1d/瞬间的瞬间.flac"
+    },
+    {
+     "title": "知足",
+     "artist": "五月天",
+     "album": "步步 自选作品辑 the Best of 1999-2013",
+     "duration": 313.7,
+     "file": "@2c0f1d/知足 (乐团版).flac"
+    },
+    {
+     "title": "石径",
+     "artist": "张敬轩",
+     "album": "No. Eleven",
+     "duration": 282.7,
+     "file": "@2c0f1d/石径.flac"
+    },
+    {
+     "title": "神爱世人",
+     "artist": "邓小巧",
+     "album": "My Story Your Song",
+     "duration": 239.5,
+     "file": "@2c0f1d/神爱世人 (合唱版).flac"
+    },
+    {
+     "title": "离开以后",
+     "artist": "张学友",
+     "album": "过敏世界",
+     "duration": 244.6,
+     "file": "@2c0f1d/离开以后.flac"
+    },
+    {
+     "title": "离开的借口",
+     "artist": "刘瑞琦",
+     "album": "离开的借口",
+     "duration": 282.9,
+     "file": "@2c0f1d/离开的借口.flac"
+    },
+    {
+     "title": "离开的那一些",
+     "artist": "林俊杰",
+     "album": "幸存者 Drifter",
+     "duration": 277.1,
+     "file": "@2c0f1d/离开的那一些.flac"
+    },
+    {
+     "title": "稀客",
+     "artist": "杨千嬅",
+     "album": "Make Up",
+     "duration": 191.9,
+     "file": "@2c0f1d/稀客.flac"
+    },
+    {
+     "title": "稻香",
+     "artist": "周杰伦",
+     "album": "魔杰座",
+     "duration": 223.5,
+     "file": "@2c0f1d/稻香.flac"
+    },
+    {
+     "title": "空手而来",
+     "artist": "张敬轩",
+     "album": "空手而来",
+     "duration": 293.3,
+     "file": "@2c0f1d/空手而来.flac"
+    },
+    {
+     "title": "突然好想你",
+     "artist": "五月天",
+     "album": "后青春期的诗",
+     "duration": 265.9,
+     "file": "@2c0f1d/突然好想你.flac"
+    },
+    {
+     "title": "笑忘书",
+     "artist": "张敬轩",
+     "album": "笑忘书",
+     "duration": 272.0,
+     "file": "@2c0f1d/笑忘书.flac"
+    },
+    {
+     "title": "笔友",
+     "artist": "MC 张天赋",
+     "album": "笔友 (电影《我谈的那场恋爱》主题曲)",
+     "duration": 260.8,
+     "file": "@2c0f1d/笔友.flac"
+    },
+    {
+     "title": "第一天",
+     "artist": "孙燕姿",
+     "album": "完美的一天",
+     "duration": 253.8,
+     "file": "@2c0f1d/第一天.flac"
+    },
+    {
+     "title": "第一首情歌",
+     "artist": "汪苏泷",
+     "album": "汪苏泷原创合集",
+     "duration": 276.3,
+     "file": "@2c0f1d/第一首情歌.flac"
+    },
+    {
+     "title": "第二次爱你",
+     "artist": "张敬轩",
+     "album": "笑忘书",
+     "duration": 227.4,
+     "file": "@2c0f1d/第二次爱你.flac"
+    },
+    {
+     "title": "等",
+     "artist": "郑源",
+     "album": "源情歌",
+     "duration": 229.6,
+     "file": "@2c0f1d/等.flac"
+    },
+    {
+     "title": "等不到你",
+     "artist": "汪苏泷",
+     "album": "弗斯特",
+     "duration": 207.3,
+     "file": "@2c0f1d/等不到你.flac"
+    },
+    {
+     "title": "简单爱",
+     "artist": "周杰伦",
+     "album": "范特西",
+     "duration": 271.0,
+     "file": "@2c0f1d/简单爱.flac"
+    },
+    {
+     "title": "粤语残片",
+     "artist": "陈奕迅",
+     "album": "What's Going On…?",
+     "duration": 272.8,
+     "file": "@2c0f1d/粤语残片.flac"
+    },
+    {
+     "title": "糖不甩",
+     "artist": "薛凯琪",
+     "album": "Electric Angel (2nd Version)",
+     "duration": 227.0,
+     "file": "@2c0f1d/糖不甩.flac"
+    },
+    {
+     "title": "素颜",
+     "artist": "许嵩",
+     "album": "素颜",
+     "duration": 238.5,
+     "file": "@2c0f1d/素颜.flac"
+    },
+    {
+     "title": "红尘客栈",
+     "artist": "周杰伦",
+     "album": "十二新作",
+     "duration": 274.1,
+     "file": "@2c0f1d/红尘客栈.flac"
+    },
+    {
+     "title": "红绿灯",
+     "artist": "郑融",
+     "album": "Live Like 18 新歌+精选",
+     "duration": 237.1,
+     "file": "@2c0f1d/红绿灯.flac"
+    },
+    {
+     "title": "红蔷薇白玫瑰",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "红蔷薇白玫瑰",
+     "duration": 282.9,
+     "file": "@2c0f1d/红蔷薇白玫瑰.flac"
+    },
+    {
+     "title": "红豆",
+     "artist": "方大同",
+     "album": "The Soulboy Collection",
+     "duration": 236.1,
+     "file": "@2c0f1d/红豆.flac"
+    },
+    {
+     "title": "红颜",
+     "artist": "胡彦斌",
+     "album": "音乐混合体",
+     "duration": 221.3,
+     "file": "@2c0f1d/红颜.flac"
+    },
+    {
+     "title": "练习",
+     "artist": "孙燕姿",
+     "album": "风筝",
+     "duration": 258.1,
+     "file": "@2c0f1d/练习.flac"
+    },
+    {
+     "title": "细水长流",
+     "artist": "张敬轩",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/细水长流 (2024Dahlia Blossom澳门演唱会现场).mp3"
+    },
+    {
+     "title": "终于",
+     "artist": "孙燕姿",
+     "album": "同名专辑 (Remastered)",
+     "duration": 270.4,
+     "file": "@2c0f1d/终于 (Remastered).flac"
+    },
+    {
+     "title": "结果",
+     "artist": "张敬轩",
+     "album": "Why Not",
+     "duration": 313.3,
+     "file": "@2c0f1d/结果.flac"
+    },
+    {
+     "title": "给我一个理由忘记",
+     "artist": "A-Lin",
+     "album": "寂寞不痛",
+     "duration": 285.5,
+     "file": "@2c0f1d/给我一个理由忘记.flac"
+    },
+    {
+     "title": "绝",
+     "artist": "张敬轩",
+     "album": "Dahlia II",
+     "duration": 246.7,
+     "file": "@2c0f1d/绝.flac"
+    },
+    {
+     "title": "续集",
+     "artist": "容祖儿",
+     "album": "续集",
+     "duration": 319.1,
+     "file": "@2c0f1d/续集.flac"
+    },
+    {
+     "title": "绯荔榭•少年",
+     "artist": "张敬轩",
+     "album": "绯荔榭•少年",
+     "duration": 230.0,
+     "file": "@2c0f1d/绯荔榭少年.flac"
+    },
+    {
+     "title": "绵绵",
+     "artist": "陈奕迅",
+     "album": "打得火热",
+     "duration": 244.1,
+     "file": "@2c0f1d/绵绵.flac"
+    },
+    {
+     "title": "绿光",
+     "artist": "孙燕姿",
+     "album": "风筝",
+     "duration": 193.9,
+     "file": "@2c0f1d/绿光.flac"
+    },
+    {
+     "title": "缺",
+     "artist": "张敬轩",
+     "album": "缺",
+     "duration": 280.7,
+     "file": "@2c0f1d/缺.flac"
+    },
+    {
+     "title": "美人鱼",
+     "artist": "林俊杰",
+     "album": "第二天堂",
+     "duration": 254.0,
+     "file": "@2c0f1d/美人鱼.flac"
+    },
+    {
+     "title": "老派约会之必要",
+     "artist": "MC 张天赋",
+     "album": "老派约会之必要",
+     "duration": 224.0,
+     "file": "@2c0f1d/老派约会之必要.flac"
+    },
+    {
+     "title": "耿",
+     "artist": "汪苏泷",
+     "album": "耿",
+     "duration": 269.3,
+     "file": "@2c0f1d/耿.flac"
+    },
+    {
+     "title": "自我安慰",
+     "artist": "古巨基",
+     "album": "自我安慰",
+     "duration": 308.6,
+     "file": "@2c0f1d/自我安慰.flac"
+    },
+    {
+     "title": "自爱",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 242.7,
+     "file": "@2c0f1d/自爱.flac"
+    },
+    {
+     "title": "自由不变",
+     "artist": "林俊杰",
+     "album": "西界",
+     "duration": 270.0,
+     "file": "@2c0f1d/自由不变.flac"
+    },
+    {
+     "title": "致爱 Your Song",
+     "artist": "鹿晗",
+     "album": "致爱 Your Song",
+     "duration": 193.4,
+     "file": "@2c0f1d/致爱 Your Song.flac"
+    },
+    {
+     "title": "花千树",
+     "artist": "容祖儿",
+     "album": "年度热爱 2012",
+     "duration": 201.7,
+     "file": "@2c0f1d/花千树.flac"
+    },
+    {
+     "title": "花海",
+     "artist": "MC 张天赋",
+     "album": "花海",
+     "duration": 177.6,
+     "file": "@2c0f1d/花海.flac"
+    },
+    {
+     "title": "苏丽珍",
+     "artist": "方大同",
+     "album": "爱爱爱",
+     "duration": 217.1,
+     "file": "@2c0f1d/苏丽珍.flac"
+    },
+    {
+     "title": "苏州河",
+     "artist": "薛凯琪",
+     "album": "Read Me",
+     "duration": 240.5,
+     "file": "@2c0f1d/苏州河.flac"
+    },
+    {
+     "title": "苦瓜",
+     "artist": "陈奕迅",
+     "album": "Stranger Under My Skin",
+     "duration": 277.8,
+     "file": "@2c0f1d/苦瓜.flac"
+    },
+    {
+     "title": "苦笑",
+     "artist": "汪苏泷",
+     "album": "好安静",
+     "duration": 245.9,
+     "file": "@2c0f1d/苦笑.flac"
+    },
+    {
+     "title": "茉莉",
+     "artist": "汪苏泷",
+     "album": "登陆计划",
+     "duration": 250.9,
+     "file": "@2c0f1d/茉莉.flac"
+    },
+    {
+     "title": "茉莉雨",
+     "artist": "林俊杰",
+     "album": "新地球",
+     "duration": 256.5,
+     "file": "@2c0f1d/茉莉雨.flac"
+    },
+    {
+     "title": "落笔成书",
+     "artist": "单依纯",
+     "album": "音乐缘计划 第9期",
+     "duration": 286.8,
+     "file": "@2c0f1d/落笔成书 (Live).flac"
+    },
+    {
+     "title": "落花流水",
+     "artist": "陈奕迅",
+     "album": "Life Continues",
+     "duration": 237.5,
+     "file": "@2c0f1d/落花流水.flac"
+    },
+    {
+     "title": "葡萄成熟时",
+     "artist": "陈奕迅",
+     "album": "U 87",
+     "duration": 277.0,
+     "file": "@2c0f1d/葡萄成熟时.flac"
+    },
+    {
+     "title": "蜂鸟",
+     "artist": "吴青峰",
+     "album": "我在北京等你 电视剧原声带",
+     "duration": 225.4,
+     "file": "@2c0f1d/蜂鸟.flac"
+    },
+    {
+     "title": "血腥爱情故事",
+     "artist": "张惠妹",
+     "album": "阿密特2",
+     "duration": 262.3,
+     "file": "@2c0f1d/血腥爱情故事.flac"
+    },
+    {
+     "title": "行走的鱼",
+     "artist": "徐佳莹",
+     "album": "联名",
+     "duration": 245.2,
+     "file": "@2c0f1d/行走的鱼.flac"
+    },
+    {
+     "title": "街灯晚餐",
+     "artist": "卫兰",
+     "album": "Imagine",
+     "duration": 312.9,
+     "file": "@2c0f1d/街灯晚餐.flac"
+    },
+    {
+     "title": "街道",
+     "artist": "林俊杰",
+     "album": "JJ陆",
+     "duration": 242.2,
+     "file": "@2c0f1d/街道.flac"
+    },
+    {
+     "title": "衬",
+     "artist": "张敬轩",
+     "album": "No. Eleven",
+     "duration": 220.5,
+     "file": "@2c0f1d/衬.flac"
+    },
+    {
+     "title": "被风吹过的夏天",
+     "artist": "林俊杰",
+     "album": "海蝶夯之唱响世界",
+     "duration": 255.9,
+     "file": "@2c0f1d/被风吹过的夏天.flac"
+    },
+    {
+     "title": "装睡的情人",
+     "artist": "张敬轩",
+     "album": "Senses Inherited (抢先听)",
+     "duration": 272.6,
+     "file": "@2c0f1d/装睡的情人.flac"
+    },
+    {
+     "title": "西界",
+     "artist": "林俊杰",
+     "album": "西界",
+     "duration": 295.0,
+     "file": "@2c0f1d/西界.flac"
+    },
+    {
+     "title": "track 02",
+     "artist": "周杰伦",
+     "album": "太阳之子",
+     "duration": 229.4,
+     "file": "@2c0f1d/西西里.flac"
+    },
+    {
+     "title": "见或不见",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 269.2,
+     "file": "@2c0f1d/见或不见 (Bonus Track).flac"
+    },
+    {
+     "title": "触发（Set it off）",
+     "artist": "鹿晗",
+     "album": "XXVII+",
+     "duration": 189.3,
+     "file": "@2c0f1d/触发（Set it off） (Goldchild Remix).flac"
+    },
+    {
+     "title": "触摸心跳",
+     "artist": "张敬轩",
+     "album": "Hins'First",
+     "duration": 295.0,
+     "file": "@2c0f1d/触摸心跳.flac"
+    },
+    {
+     "title": "认错",
+     "artist": "许嵩",
+     "album": "自定义",
+     "duration": 275.9,
+     "file": "@2c0f1d/认错.flac"
+    },
+    {
+     "title": "记忆棉",
+     "artist": "MC 张天赋",
+     "album": "记忆棉",
+     "duration": 273.4,
+     "file": "@2c0f1d/记忆棉.flac"
+    },
+    {
+     "title": "诗人漫步",
+     "artist": "蔡依林",
+     "album": "MUSE",
+     "duration": 307.9,
+     "file": "@2c0f1d/诗人漫步.flac"
+    },
+    {
+     "title": "诱惑的街",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 318.2,
+     "file": "@2c0f1d/诱惑的街.flac"
+    },
+    {
+     "title": "说爱你",
+     "artist": "蔡依林",
+     "album": "看我72变",
+     "duration": 226.5,
+     "file": "@2c0f1d/说爱你.flac"
+    },
+    {
+     "title": "说谎者",
+     "artist": "MC 张天赋",
+     "album": "说谎者",
+     "duration": 249.1,
+     "file": "@2c0f1d/说谎者.flac"
+    },
+    {
+     "title": "诺言",
+     "artist": "鹿晗",
+     "album": "诺言",
+     "duration": 192.0,
+     "file": "@2c0f1d/诺言.flac"
+    },
+    {
+     "title": "谁稀罕",
+     "artist": "周杰伦",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/谁稀罕.mp3"
+    },
+    {
+     "title": "谁能避开恋爱这事情",
+     "artist": "MC 张天赋/姚绰菲",
+     "album": "谁能避开恋爱这事情",
+     "duration": 262.7,
+     "file": "@2c0f1d/谁能避开恋爱这事情.flac"
+    },
+    {
+     "title": "谢幕",
+     "artist": "林俊杰",
+     "album": "谢幕",
+     "duration": 243.9,
+     "file": "@2c0f1d/谢幕.flac"
+    },
+    {
+     "title": "赛勒斯的爱",
+     "artist": "张敬轩",
+     "album": "赛勒斯的爱",
+     "duration": 249.3,
+     "file": "@2c0f1d/赛勒斯的爱.flac"
+    },
+    {
+     "title": "起点·终站",
+     "artist": "陈奕迅",
+     "album": "准备中",
+     "duration": 250.8,
+     "file": "@2c0f1d/起点·终站.flac"
+    },
+    {
+     "title": "起风了（Live）",
+     "artist": "林俊杰",
+     "album": "歌曲合辑",
+     "duration": 0.0,
+     "file": "@2c0f1d/起风了 (2019圣所2.0世界巡回演唱会青岛站).mp3"
+    },
+    {
+     "title": "趁早",
+     "artist": "张惠妹",
+     "album": "爱的力量 10年情歌最精选",
+     "duration": 321.2,
+     "file": "@2c0f1d/趁早.flac"
+    },
+    {
+     "title": "超快感",
+     "artist": "孙燕姿",
+     "album": "孙燕姿同名专辑",
+     "duration": 219.7,
+     "file": "@2c0f1d/超快感.flac"
+    },
+    {
+     "title": "超错",
+     "artist": "陈奕迅",
+     "album": "Taste The Atmosphere",
+     "duration": 306.6,
+     "file": "@2c0f1d/超错.flac"
+    },
+    {
+     "title": "跨时代",
+     "artist": "周杰伦",
+     "album": "跨时代",
+     "duration": 194.6,
+     "file": "@2c0f1d/跨时代.flac"
+    },
+    {
+     "title": "跳舞的梵谷",
+     "artist": "孙燕姿",
+     "album": "孙燕姿 No.13 作品：跳舞的梵谷",
+     "duration": 188.4,
+     "file": "@2c0f1d/跳舞的梵谷.flac"
+    },
+    {
+     "title": "轨迹",
+     "artist": "周杰伦",
+     "album": "寻找周杰伦",
+     "duration": 326.9,
+     "file": "@2c0f1d/轨迹.flac"
+    },
+    {
+     "title": "轻时光",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 281.1,
+     "file": "@2c0f1d/轻时光 - 张敬轩.flac"
+    },
+    {
+     "title": "边缘回望",
+     "artist": "张敬轩",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/边缘回望 (Live).mp3"
+    },
+    {
+     "title": "过云雨",
+     "artist": "张敬轩",
+     "album": "春·夏·秋·冬",
+     "duration": 183.1,
+     "file": "@2c0f1d/过云雨.flac"
+    },
+    {
+     "title": "过去未来",
+     "artist": "刘瑞琦",
+     "album": "晚安，琦",
+     "duration": 253.1,
+     "file": "@2c0f1d/过去未来.flac"
+    },
+    {
+     "title": "过客别墅",
+     "artist": "张敬轩",
+     "album": "过客别墅",
+     "duration": 272.1,
+     "file": "@2c0f1d/过客别墅.flac"
+    },
+    {
+     "title": "还有什么可以送给你",
+     "artist": "陈奕迅",
+     "album": "H3M",
+     "duration": 269.2,
+     "file": "@2c0f1d/还有什么可以送给你.flac"
+    },
+    {
+     "title": "这个世界",
+     "artist": "孙燕姿",
+     "album": "彩虹金刚",
+     "duration": 209.1,
+     "file": "@2c0f1d/这个世界.flac"
+    },
+    {
+     "title": "远在咫尺",
+     "artist": "陈奕迅",
+     "album": "The Key",
+     "duration": 258.5,
+     "file": "@2c0f1d/远在咫尺.flac"
+    },
+    {
+     "title": "连名带姓",
+     "artist": "张惠妹",
+     "album": "偷故事的人",
+     "duration": 333.5,
+     "file": "@2c0f1d/连名带姓.flac"
+    },
+    {
+     "title": "连续剧",
+     "artist": "容祖儿",
+     "album": "On Call 36小时 电视剧原声带",
+     "duration": 231.8,
+     "file": "@2c0f1d/连续剧.flac"
+    },
+    {
+     "title": "追",
+     "artist": "孙燕姿",
+     "album": "是时候",
+     "duration": 211.1,
+     "file": "@2c0f1d/追.flac"
+    },
+    {
+     "title": "追梦赤子心",
+     "artist": "鹿晗",
+     "album": "追梦赤子心",
+     "duration": 296.5,
+     "file": "@2c0f1d/追梦赤子心.flac"
+    },
+    {
+     "title": "追风筝的孩子",
+     "artist": "张敬轩",
+     "album": "酷爱",
+     "duration": 293.5,
+     "file": "@2c0f1d/追风筝的孩子.flac"
+    },
+    {
+     "title": "退后",
+     "artist": "周杰伦",
+     "album": "依然范特西",
+     "duration": 261.5,
+     "file": "@2c0f1d/退后.flac"
+    },
+    {
+     "title": "逃亡",
+     "artist": "孙燕姿",
+     "album": "风筝",
+     "duration": 286.0,
+     "file": "@2c0f1d/逃亡.flac"
+    },
+    {
+     "title": "逆光",
+     "artist": "孙燕姿",
+     "album": "逆光",
+     "duration": 294.0,
+     "file": "@2c0f1d/逆光.flac"
+    },
+    {
+     "title": "透明",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "摩天动物园",
+     "duration": 217.3,
+     "file": "@2c0f1d/透明.flac"
+    },
+    {
+     "title": "遇见",
+     "artist": "孙燕姿",
+     "album": "The Moment",
+     "duration": 210.6,
+     "file": "@2c0f1d/遇见.flac"
+    },
+    {
+     "title": "遇见神",
+     "artist": "张敬轩",
+     "album": "笑忘书",
+     "duration": 222.6,
+     "file": "@2c0f1d/遇见神.flac"
+    },
+    {
+     "title": "遗失的心跳",
+     "artist": "萧亚轩",
+     "album": "萧亚轩 (我爱我) 心跳100 (影音庆功版)",
+     "duration": 217.0,
+     "file": "@2c0f1d/遗失的心跳.flac"
+    },
+    {
+     "title": "遗憾的温度",
+     "artist": "刘瑞琦",
+     "album": "早安，琦",
+     "duration": 186.2,
+     "file": "@2c0f1d/遗憾的温度.flac"
+    },
+    {
+     "title": "遥吻",
+     "artist": "张敬轩",
+     "album": "酷爱",
+     "duration": 258.0,
+     "file": "@2c0f1d/遥吻.flac"
+    },
+    {
+     "title": "遥远的她",
+     "artist": "张学友",
+     "album": "音乐之旅Live演唱会",
+     "duration": 300.9,
+     "file": "@2c0f1d/遥远的她 (Live).flac"
+    },
+    {
+     "title": "那一夜有没有说",
+     "artist": "陈奕迅",
+     "album": "与我常在",
+     "duration": 200.8,
+     "file": "@2c0f1d/那一夜有没有说？.flac"
+    },
+    {
+     "title": "那么爱你为什么",
+     "artist": "张敬轩",
+     "album": "张敬轩UNPLUGGED第一乐章音乐会",
+     "duration": 265.7,
+     "file": "@2c0f1d/那么爱你为什么.flac"
+    },
+    {
+     "title": "那些让你死去活来的女孩",
+     "artist": "陈奕迅",
+     "album": "",
+     "duration": 261.0,
+     "file": "@2c0f1d/那些让你死去活来的女孩.flac"
+    },
+    {
+     "title": "track 03",
+     "artist": "周杰伦",
+     "album": "太阳之子",
+     "duration": 223.3,
+     "file": "@2c0f1d/那天下雨了.flac"
+    },
+    {
+     "title": "那沙漠里的水",
+     "artist": "方大同",
+     "album": "梦想家 The Dreamer",
+     "duration": 161.0,
+     "file": "@2c0f1d/那沙漠里的水.flac"
+    },
+    {
+     "title": "酝酿",
+     "artist": "陈奕迅",
+     "album": "酝酿",
+     "duration": 269.8,
+     "file": "@2c0f1d/酝酿.flac"
+    },
+    {
+     "title": "酩酊天使",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 265.6,
+     "file": "@2c0f1d/酩酊天使.flac"
+    },
+    {
+     "title": "酷爱 (Live)",
+     "artist": "张敬轩",
+     "album": "Hins Live in Passion 张敬轩演唱会 2014",
+     "duration": 285.9,
+     "file": "@2c0f1d/酷爱 (Live) - 张敬轩 (2014).flac"
+    },
+    {
+     "title": "酷爱 (Live)",
+     "artist": "张敬轩",
+     "album": "张敬轩X香港中乐团《盛乐》演唱会",
+     "duration": 255.6,
+     "file": "@2c0f1d/酷爱 (Live) - 张敬轩 (盛乐).flac"
+    },
+    {
+     "title": "释放",
+     "artist": "张敬轩",
+     "album": "我的梦想我的路",
+     "duration": 232.2,
+     "file": "@2c0f1d/释放.flac"
+    },
+    {
+     "title": "重头开始",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 260.4,
+     "file": "@2c0f1d/重头开始.flac"
+    },
+    {
+     "title": "野孩子",
+     "artist": "杨千嬅",
+     "album": "Miriam",
+     "duration": 221.7,
+     "file": "@2c0f1d/野孩子.flac"
+    },
+    {
+     "title": "钟无艳",
+     "artist": "谢安琪",
+     "album": "3/8(新歌+精选)",
+     "duration": 276.7,
+     "file": "@2c0f1d/钟无艳.flac"
+    },
+    {
+     "title": "银河",
+     "artist": "汪苏泷",
+     "album": "登陆计划",
+     "duration": 300.8,
+     "file": "@2c0f1d/银河.flac"
+    },
+    {
+     "title": "银泰",
+     "artist": "孙燕姿",
+     "album": "克卜勒",
+     "duration": 263.0,
+     "file": "@2c0f1d/银泰.flac"
+    },
+    {
+     "title": "闪耀",
+     "artist": "汪苏泷",
+     "album": "闪耀",
+     "duration": 192.2,
+     "file": "@2c0f1d/闪耀.flac"
+    },
+    {
+     "title": "防不胜防",
+     "artist": "陈奕迅",
+     "album": "The Line-Up",
+     "duration": 265.0,
+     "file": "@2c0f1d/防不胜防.flac"
+    },
+    {
+     "title": "阿猫阿狗",
+     "artist": "陈奕迅",
+     "album": "The Key",
+     "duration": 229.1,
+     "file": "@2c0f1d/阿猫阿狗.flac"
+    },
+    {
+     "title": "陀飞轮",
+     "artist": "陈奕迅",
+     "album": "Time Flies",
+     "duration": 278.1,
+     "file": "@2c0f1d/陀飞轮.flac"
+    },
+    {
+     "title": "隐形人",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 223.9,
+     "file": "@2c0f1d/隐形人.flac"
+    },
+    {
+     "title": "隐形游乐场 (情绪过山车)",
+     "artist": "张敬轩",
+     "album": "隐形游乐场 (情绪过山车)",
+     "duration": 228.4,
+     "file": "@2c0f1d/隐形游乐场 (情绪过山车).flac"
+    },
+    {
+     "title": "隐形游乐场",
+     "artist": "张敬轩",
+     "album": "隐形游乐场",
+     "duration": 233.2,
+     "file": "@2c0f1d/隐形游乐场.flac"
+    },
+    {
+     "title": "隔墙有耳",
+     "artist": "MC 张天赋",
+     "album": "TREBLE",
+     "duration": 221.7,
+     "file": "@2c0f1d/隔墙有耳.flac"
+    },
+    {
+     "title": "隔夜茶",
+     "artist": "张敬轩",
+     "album": "No. Eleven",
+     "duration": 231.0,
+     "file": "@2c0f1d/隔夜茶.flac"
+    },
+    {
+     "title": "雅俗共赏",
+     "artist": "许嵩",
+     "album": "雅俗共赏",
+     "duration": 249.6,
+     "file": "@2c0f1d/雅俗共赏.flac"
+    },
+    {
+     "title": "雨天",
+     "artist": "孙燕姿",
+     "album": "幸福的天空1-有你真好",
+     "duration": 241.9,
+     "file": "@2c0f1d/雨天 - 孙燕姿.flac"
+    },
+    {
+     "title": "雨天",
+     "artist": "汪苏泷",
+     "album": "繁星四月 电视剧原声带",
+     "duration": 274.9,
+     "file": "@2c0f1d/雨天 - 汪苏泷.flac"
+    },
+    {
+     "title": "雨爱",
+     "artist": "杨丞琳",
+     "album": "Rainie & Love…? 雨爱",
+     "duration": 260.5,
+     "file": "@2c0f1d/雨爱.flac"
+    },
+    {
+     "title": "雨还是不停地落下",
+     "artist": "孙燕姿",
+     "album": "克卜勒",
+     "duration": 289.9,
+     "file": "@2c0f1d/雨还是不停地落下.flac"
+    },
+    {
+     "title": "雪地",
+     "artist": "张惠妹",
+     "album": "旅程",
+     "duration": 309.4,
+     "file": "@2c0f1d/雪地.flac"
+    },
+    {
+     "title": "雪花抄",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 238.2,
+     "file": "@2c0f1d/雪花抄.flac"
+    },
+    {
+     "title": "零碎",
+     "artist": "刘瑞琦",
+     "album": "晚安，琦",
+     "duration": 265.8,
+     "file": "@2c0f1d/零碎.flac"
+    },
+    {
+     "title": "需要你",
+     "artist": "孙燕姿",
+     "album": "逆光",
+     "duration": 248.5,
+     "file": "@2c0f1d/需要你.flac"
+    },
+    {
+     "title": "青春告别式",
+     "artist": "张敬轩",
+     "album": "青春告别式",
+     "duration": 257.0,
+     "file": "@2c0f1d/青春告别式.flac"
+    },
+    {
+     "title": "青春常驻",
+     "artist": "张敬轩",
+     "album": "青春常驻",
+     "duration": 254.2,
+     "file": "@2c0f1d/青春常驻.flac"
+    },
+    {
+     "title": "青春留言",
+     "artist": "刘瑞琦",
+     "album": "青春留言",
+     "duration": 214.7,
+     "file": "@2c0f1d/青春留言.flac"
+    },
+    {
+     "title": "青花瓷",
+     "artist": "周杰伦",
+     "album": "我很忙",
+     "duration": 239.3,
+     "file": "@2c0f1d/青花瓷.flac"
+    },
+    {
+     "title": "非常嫌疑犯",
+     "artist": "陈奕迅",
+     "album": "英皇之最 The Best Of EEG 三周年全记录",
+     "duration": 189.3,
+     "file": "@2c0f1d/非常嫌疑犯.flac"
+    },
+    {
+     "title": "预言书",
+     "artist": "张敬轩",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/预言书 (2007酷爱MUSIC NOW音乐会现场) - 张敬轩.ogg"
+    },
+    {
+     "title": "风吹过 (Gone With The Wind)",
+     "artist": "鹿晗",
+     "album": "风吹过",
+     "duration": 189.0,
+     "file": "@2c0f1d/风吹过 (Gone With The Wind).flac"
+    },
+    {
+     "title": "风度",
+     "artist": "汪苏泷",
+     "album": "万有引力",
+     "duration": 224.9,
+     "file": "@2c0f1d/风度.flac"
+    },
+    {
+     "title": "风筝",
+     "artist": "孙燕姿",
+     "album": "风筝",
+     "duration": 276.5,
+     "file": "@2c0f1d/风筝.flac"
+    },
+    {
+     "title": "风衣",
+     "artist": "孙燕姿",
+     "album": "孙燕姿No. 13作品：跳舞的梵谷",
+     "duration": 243.0,
+     "file": "@2c0f1d/风衣.flac"
+    },
+    {
+     "title": "风起了",
+     "artist": "张敬轩",
+     "album": "Vibes",
+     "duration": 265.0,
+     "file": "@2c0f1d/风起了.flac"
+    },
+    {
+     "title": "飘洋过海来看你",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 279.6,
+     "file": "@2c0f1d/飘洋过海来看你.flac"
+    },
+    {
+     "title": "飘着",
+     "artist": "孙燕姿",
+     "album": "逆光",
+     "duration": 249.9,
+     "file": "@2c0f1d/飘着.flac"
+    },
+    {
+     "title": "飞蛾",
+     "artist": "许嵩",
+     "album": "海雷. 情歌情书",
+     "duration": 0.0,
+     "file": "@2c0f1d/飞蛾.mp3"
+    },
+    {
+     "title": "饥饿游戏",
+     "artist": "MC 张天赋",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/饥饿游戏.mp3"
+    },
+    {
+     "title": "骚灵情歌",
+     "artist": "张敬轩",
+     "album": "笑忘书",
+     "duration": 249.3,
+     "file": "@2c0f1d/骚灵情歌.flac"
+    },
+    {
+     "title": "魔法城堡",
+     "artist": "TFBOYS",
+     "album": "魔法城堡",
+     "duration": 257.3,
+     "file": "@2c0f1d/魔法城堡.flac"
+    },
+    {
+     "title": "鲸落",
+     "artist": "张敬轩",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/鲸落 (Live).mp3"
+    },
+    {
+     "title": "麦恩莉",
+     "artist": "方大同",
+     "album": "回到未来",
+     "duration": 288.4,
+     "file": "@2c0f1d/麦恩莉.flac"
+    },
+    {
+     "title": "黄色大门",
+     "artist": "张敬轩",
+     "album": "Dahlia II",
+     "duration": 225.4,
+     "file": "@2c0f1d/黄色大门.flac"
+    },
+    {
+     "title": "黑夜问白天",
+     "artist": "林俊杰",
+     "album": "黑夜问白天",
+     "duration": 292.1,
+     "file": "@2c0f1d/黑夜问白天.flac"
+    },
+    {
+     "title": "黑择明",
+     "artist": "陈奕迅",
+     "album": "What's Going On...? (2nd Edition)",
+     "duration": 274.5,
+     "file": "@2c0f1d/黑择明.flac"
+    },
+    {
+     "title": "黑暗中漫舞",
+     "artist": "陈奕迅",
+     "album": "Shall We Dance? Shall We Talk!",
+     "duration": 195.3,
+     "file": "@2c0f1d/黑暗中漫舞.flac"
+    },
+    {
+     "title": "黑洞",
+     "artist": "陈奕迅",
+     "album": "准备中",
+     "duration": 221.9,
+     "file": "@2c0f1d/黑洞.flac"
+    },
+    {
+     "title": "黑洞里",
+     "artist": "方大同",
+     "album": "橙月",
+     "duration": 213.6,
+     "file": "@2c0f1d/黑洞里.flac"
+    },
+    {
+     "title": "黑玻璃",
+     "artist": "洪嘉豪",
+     "album": "黑玻璃",
+     "duration": 219.4,
+     "file": "@2c0f1d/黑玻璃.flac"
+    },
+    {
+     "title": "黑白",
+     "artist": "方大同",
+     "album": "橙月",
+     "duration": 231.6,
+     "file": "@2c0f1d/黑白.flac"
+    },
+    {
+     "title": "龙卷风",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "龙卷风",
+     "duration": 248.9,
+     "file": "@2c0f1d/龙卷风.flac"
+    },
+    {
+     "title": "龙战骑士",
+     "artist": "周杰伦",
+     "album": "魔杰座",
+     "duration": 271.1,
+     "file": "@2c0f1d/龙战骑士 - 440618.flac"
+    },
+    {
+     "title": "龙舌兰",
+     "artist": "陈奕迅",
+     "album": "龙舌兰",
+     "duration": 285.3,
+     "file": "@2c0f1d/龙舌兰.flac"
+    }
+   ]
+  },
+  {
+   "id": "artist:张敬轩",
+   "name": "张敬轩合集",
+   "desc": "张敬轩 · 134 首 · 在线试听不保存本地",
+   "songs": [
+    {
+     "title": "Deadline",
+     "artist": "张敬轩",
+     "album": "P.S. I Love You",
+     "duration": 222.4,
+     "file": "@2c0f1d/Deadline.flac"
+    },
+    {
+     "title": "Dear U",
+     "artist": "张敬轩",
+     "album": "a.m. / p.m.",
+     "duration": 282.7,
+     "file": "@2c0f1d/Dear U.flac"
+    },
+    {
+     "title": "Do What You Want",
+     "artist": "张敬轩",
+     "album": "Hins Live in Passion 张敬轩演唱会 2014",
+     "duration": 247.4,
+     "file": "@2c0f1d/Do What You Want (Live).flac"
+    },
+    {
+     "title": "Hurt So Bad",
+     "artist": "张敬轩",
+     "album": "Love 07 情歌集",
+     "duration": 267.6,
+     "file": "@2c0f1d/Hurt So Bad.flac"
+    },
+    {
+     "title": "My Way",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 251.0,
+     "file": "@2c0f1d/My Way - 张敬轩 (国语).flac"
+    },
+    {
+     "title": "My Way",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 249.5,
+     "file": "@2c0f1d/My Way - 张敬轩 (粤语).flac"
+    },
+    {
+     "title": "On my way",
+     "artist": "张敬轩",
+     "album": "On my way",
+     "duration": 315.8,
+     "file": "@2c0f1d/On my way.flac"
+    },
+    {
+     "title": "P.S. I Love You",
+     "artist": "张敬轩",
+     "album": "现代爱情故事",
+     "duration": 248.5,
+     "file": "@2c0f1d/P.S. I Love You.flac"
+    },
+    {
+     "title": "Stop The Time",
+     "artist": "张敬轩",
+     "album": "Why Not",
+     "duration": 228.5,
+     "file": "@2c0f1d/Stop The Time.flac"
+    },
+    {
+     "title": "Sweet Escape",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 202.0,
+     "file": "@2c0f1d/Sweet Escape.flac"
+    },
+    {
+     "title": "YES & NO",
+     "artist": "张敬轩",
+     "album": "P.S. I Love You 新歌+精选",
+     "duration": 232.8,
+     "file": "@2c0f1d/YES & NO.flac"
+    },
+    {
+     "title": "YOU",
+     "artist": "张敬轩",
+     "album": "YOU",
+     "duration": 206.4,
+     "file": "@2c0f1d/YOU.flac"
+    },
+    {
+     "title": "下次爱你 (Live)",
+     "artist": "张敬轩",
+     "album": "HINSIDEOUT张敬轩演唱会2018",
+     "duration": 275.8,
+     "file": "@2c0f1d/下次爱你 (Live).flac"
+    },
+    {
+     "title": "不吐不快",
+     "artist": "张敬轩",
+     "album": "张敬轩X香港中乐团《盛乐》演唱会",
+     "duration": 265.8,
+     "file": "@2c0f1d/不吐不快 (Live).flac"
+    },
+    {
+     "title": "不吐不快",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 283.3,
+     "file": "@2c0f1d/不吐不快.flac"
+    },
+    {
+     "title": "不要",
+     "artist": "张敬轩",
+     "album": "春·夏·秋·冬",
+     "duration": 265.3,
+     "file": "@2c0f1d/不要.flac"
+    },
+    {
+     "title": "两座位跑车",
+     "artist": "张敬轩",
+     "album": "笑忘书",
+     "duration": 203.8,
+     "file": "@2c0f1d/两座位跑车.flac"
+    },
+    {
+     "title": "为何他会离开你",
+     "artist": "张敬轩",
+     "album": "903 id Club 张敬轩拉阔变奏厅 Live",
+     "duration": 337.2,
+     "file": "@2c0f1d/为何他会离开你 (Live).flac"
+    },
+    {
+     "title": "云里的月光",
+     "artist": "张敬轩",
+     "album": "春·夏·秋·冬",
+     "duration": 262.0,
+     "file": "@2c0f1d/云里的月光.flac"
+    },
+    {
+     "title": "井",
+     "artist": "张敬轩",
+     "album": "HINSIDEOUT张敬轩演唱会2018",
+     "duration": 305.9,
+     "file": "@2c0f1d/井.flac"
+    },
+    {
+     "title": "他的故事",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 226.2,
+     "file": "@2c0f1d/他的故事.flac"
+    },
+    {
+     "title": "余震",
+     "artist": "张敬轩",
+     "album": "笑忘书",
+     "duration": 225.5,
+     "file": "@2c0f1d/余震.flac"
+    },
+    {
+     "title": "你救哪一个",
+     "artist": "张敬轩",
+     "album": "Vibes",
+     "duration": 217.0,
+     "file": "@2c0f1d/你救哪一个.flac"
+    },
+    {
+     "title": "俏郎君",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 280.8,
+     "file": "@2c0f1d/俏郎君.flac"
+    },
+    {
+     "title": "值得",
+     "artist": "张敬轩",
+     "album": "Pink Dahlia",
+     "duration": 228.2,
+     "file": "@2c0f1d/值得.flac"
+    },
+    {
+     "title": "8. 假以時日 - 張敬軒 Mastered Mix MFiT",
+     "artist": "张敬轩",
+     "album": "Senses Inherited",
+     "duration": 270.0,
+     "file": "@2c0f1d/假以时日.flac"
+    },
+    {
+     "title": "偷故事的人",
+     "artist": "张敬轩",
+     "album": "春·夏·秋·冬",
+     "duration": 221.3,
+     "file": "@2c0f1d/偷故事的人.flac"
+    },
+    {
+     "title": "公园前",
+     "artist": "张敬轩",
+     "album": "a.m. / p.m.",
+     "duration": 272.5,
+     "file": "@2c0f1d/公园前.flac"
+    },
+    {
+     "title": "分手前的雨天",
+     "artist": "张敬轩",
+     "album": "春·夏·秋·冬",
+     "duration": 271.2,
+     "file": "@2c0f1d/分手前的雨天.flac"
+    },
+    {
+     "title": "单打独斗",
+     "artist": "张敬轩",
+     "album": "Love & Living",
+     "duration": 270.4,
+     "file": "@2c0f1d/单打独斗.flac"
+    },
+    {
+     "title": "只是太爱你",
+     "artist": "张敬轩",
+     "album": "P.S. I Love You (2nd Edition)",
+     "duration": 248.8,
+     "file": "@2c0f1d/只是太爱你.flac"
+    },
+    {
+     "title": "叮当可否不要老",
+     "artist": "张敬轩",
+     "album": "Felix",
+     "duration": 200.0,
+     "file": "@2c0f1d/叮当可否不要老.flac"
+    },
+    {
+     "title": "听说爱情回来过",
+     "artist": "张敬轩",
+     "album": "张敬轩UNPLUGGED第一乐章音乐会",
+     "duration": 313.1,
+     "file": "@2c0f1d/听说爱情回来过.flac"
+    },
+    {
+     "title": "吻得太逼真",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 231.0,
+     "file": "@2c0f1d/吻得太逼真.flac"
+    },
+    {
+     "title": "囍帖街",
+     "artist": "张敬轩",
+     "album": "Dahlia II",
+     "duration": 264.0,
+     "file": "@2c0f1d/囍帖街.flac"
+    },
+    {
+     "title": "壮举",
+     "artist": "张敬轩",
+     "album": "P.S. I Love You",
+     "duration": 229.1,
+     "file": "@2c0f1d/壮举.flac"
+    },
+    {
+     "title": "声音",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 289.7,
+     "file": "@2c0f1d/声音.flac"
+    },
+    {
+     "title": "夜机",
+     "artist": "张敬轩",
+     "album": "张敬轩 是时候...",
+     "duration": 256.2,
+     "file": "@2c0f1d/夜机.flac"
+    },
+    {
+     "title": "天才儿童1985",
+     "artist": "张敬轩",
+     "album": "天才儿童1985",
+     "duration": 221.4,
+     "file": "@2c0f1d/天才儿童1985.flac"
+    },
+    {
+     "title": "太远",
+     "artist": "张敬轩",
+     "album": "Hins'First",
+     "duration": 303.9,
+     "file": "@2c0f1d/太远 (Original Version).flac"
+    },
+    {
+     "title": "失恋有奖",
+     "artist": "张敬轩",
+     "album": "Love & Living",
+     "duration": 286.0,
+     "file": "@2c0f1d/失恋有奖.flac"
+    },
+    {
+     "title": "头发乱了",
+     "artist": "张敬轩",
+     "album": "The Magical Teeter Totter 张敬轩‧王菀之 演唱会 2017",
+     "duration": 293.1,
+     "file": "@2c0f1d/头发乱了 (Live).flac"
+    },
+    {
+     "title": "女神",
+     "artist": "张敬轩",
+     "album": "HINSIDEOUT张敬轩演唱会2018",
+     "duration": 288.9,
+     "file": "@2c0f1d/女神 (Live).flac"
+    },
+    {
+     "title": "好时辰",
+     "artist": "张敬轩",
+     "album": "The Whimsical Voyage",
+     "duration": 287.0,
+     "file": "@2c0f1d/好时辰.flac"
+    },
+    {
+     "title": "家园",
+     "artist": "张敬轩",
+     "album": "Morph",
+     "duration": 332.4,
+     "file": "@2c0f1d/家园.flac"
+    },
+    {
+     "title": "寂寞流星群",
+     "artist": "张敬轩",
+     "album": "903 id Club 张敬轩拉阔变奏厅 Live",
+     "duration": 235.3,
+     "file": "@2c0f1d/寂寞流星群 (Live).flac"
+    },
+    {
+     "title": "少女的祈祷",
+     "artist": "张敬轩",
+     "album": "旧歌新唱精选",
+     "duration": 248.4,
+     "file": "@2c0f1d/少女的祈祷.flac"
+    },
+    {
+     "title": "尘埃落定",
+     "artist": "张敬轩",
+     "album": "张敬轩 是时候...",
+     "duration": 261.2,
+     "file": "@2c0f1d/尘埃落定.flac"
+    },
+    {
+     "title": "岁月静好",
+     "artist": "张敬轩",
+     "album": "Senses Inherited (抢先听)",
+     "duration": 279.9,
+     "file": "@2c0f1d/岁月静好.flac"
+    },
+    {
+     "title": "6. 形影不離 - 張敬軒 Mastered Mix MFiT",
+     "artist": "张敬轩",
+     "album": "Senses Inherited",
+     "duration": 350.7,
+     "file": "@2c0f1d/形影不离 - 张敬轩 (MFiT).flac"
+    },
+    {
+     "title": "形影不离",
+     "artist": "张敬轩",
+     "album": "Senses Inherited",
+     "duration": 350.7,
+     "file": "@2c0f1d/形影不离 - 张敬轩 (母带版).flac"
+    },
+    {
+     "title": "怀旧情人",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 213.4,
+     "file": "@2c0f1d/怀旧情人.flac"
+    },
+    {
+     "title": "怎么可",
+     "artist": "张敬轩",
+     "album": "No. Eleven",
+     "duration": 251.0,
+     "file": "@2c0f1d/怎么可.flac"
+    },
+    {
+     "title": "悔过诗",
+     "artist": "张敬轩",
+     "album": "张敬轩X香港中乐团《盛乐》演唱会",
+     "duration": 235.7,
+     "file": "@2c0f1d/悔过诗 (Live).flac"
+    },
+    {
+     "title": "情归何处",
+     "artist": "张敬轩",
+     "album": "张敬轩X香港中乐团《盛乐》演唱会",
+     "duration": 254.9,
+     "file": "@2c0f1d/情归何处 (Live).flac"
+    },
+    {
+     "title": "惜爱",
+     "artist": "张敬轩",
+     "album": "P.S. I Love You (2nd Edition)",
+     "duration": 277.7,
+     "file": "@2c0f1d/惜爱.flac"
+    },
+    {
+     "title": "感情寄生族",
+     "artist": "张敬轩",
+     "album": "感情寄生族",
+     "duration": 291.0,
+     "file": "@2c0f1d/感情寄生族.flac"
+    },
+    {
+     "title": "感情用事",
+     "artist": "张敬轩",
+     "album": "酷爱",
+     "duration": 290.6,
+     "file": "@2c0f1d/感情用事 - 张敬轩.flac"
+    },
+    {
+     "title": "愿望树上",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 204.6,
+     "file": "@2c0f1d/愿望树上.flac"
+    },
+    {
+     "title": "我本人",
+     "artist": "张敬轩",
+     "album": "HINSIDEOUT张敬轩演唱会2018",
+     "duration": 254.7,
+     "file": "@2c0f1d/我本人 (Live).flac"
+    },
+    {
+     "title": "我的天",
+     "artist": "张敬轩",
+     "album": "酷爱",
+     "duration": 270.0,
+     "file": "@2c0f1d/我的天.flac"
+    },
+    {
+     "title": "我的宝贝",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 258.6,
+     "file": "@2c0f1d/我的宝贝.flac"
+    },
+    {
+     "title": "披星戴月",
+     "artist": "张敬轩",
+     "album": "张敬轩X香港中乐团《盛乐》演唱会",
+     "duration": 315.0,
+     "file": "@2c0f1d/披星戴月 (Live).flac"
+    },
+    {
+     "title": "披星戴月",
+     "artist": "张敬轩",
+     "album": "LOVE 09情歌集",
+     "duration": 243.4,
+     "file": "@2c0f1d/披星戴月.flac"
+    },
+    {
+     "title": "摄氏零度",
+     "artist": "张敬轩",
+     "album": "No. Eleven",
+     "duration": 285.4,
+     "file": "@2c0f1d/摄氏零度.flac"
+    },
+    {
+     "title": "放弃的界限",
+     "artist": "张敬轩",
+     "album": "放弃的界限",
+     "duration": 217.0,
+     "file": "@2c0f1d/放弃的界限.flac"
+    },
+    {
+     "title": "放榜",
+     "artist": "张敬轩",
+     "album": "酷爱",
+     "duration": 223.7,
+     "file": "@2c0f1d/放榜 - 283500.flac"
+    },
+    {
+     "title": "断点",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 268.0,
+     "file": "@2c0f1d/断点.flac"
+    },
+    {
+     "title": "无城有爱",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 225.3,
+     "file": "@2c0f1d/无城有爱.flac"
+    },
+    {
+     "title": "无能为力",
+     "artist": "张敬轩",
+     "album": "a.m. / p.m.",
+     "duration": 261.5,
+     "file": "@2c0f1d/无能为力.flac"
+    },
+    {
+     "title": "明了",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 299.2,
+     "file": "@2c0f1d/明了.flac"
+    },
+    {
+     "title": "春秋",
+     "artist": "张敬轩",
+     "album": "张敬轩X香港中乐团《盛乐》演唱会",
+     "duration": 270.4,
+     "file": "@2c0f1d/春秋 (Live).flac"
+    },
+    {
+     "title": "昨夜,早晨",
+     "artist": "张敬轩",
+     "album": "a.m. / p.m.",
+     "duration": 265.4,
+     "file": "@2c0f1d/昨夜,早晨.flac"
+    },
+    {
+     "title": "晚妆",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 217.6,
+     "file": "@2c0f1d/晚妆.flac"
+    },
+    {
+     "title": "曝光",
+     "artist": "张敬轩",
+     "album": "张敬轩 是时候...",
+     "duration": 219.4,
+     "file": "@2c0f1d/曝光.flac"
+    },
+    {
+     "title": "最卑微的愿望",
+     "artist": "张敬轩",
+     "album": "最卑微的愿望",
+     "duration": 245.8,
+     "file": "@2c0f1d/最卑微的愿望.flac"
+    },
+    {
+     "title": "有一首歌",
+     "artist": "张敬轩",
+     "album": "春·夏·秋·冬",
+     "duration": 286.6,
+     "file": "@2c0f1d/有一首歌.flac"
+    },
+    {
+     "title": "期待",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 257.7,
+     "file": "@2c0f1d/期待.flac"
+    },
+    {
+     "title": "未来的回忆",
+     "artist": "张敬轩",
+     "album": "Love & Living",
+     "duration": 255.3,
+     "file": "@2c0f1d/未来的回忆.flac"
+    },
+    {
+     "title": "樱花树下",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 250.0,
+     "file": "@2c0f1d/樱花树下.flac"
+    },
+    {
+     "title": "温馨提示",
+     "artist": "张敬轩",
+     "album": "张敬轩 是时候...",
+     "duration": 262.5,
+     "file": "@2c0f1d/温馨提示.flac"
+    },
+    {
+     "title": "潜水",
+     "artist": "张敬轩",
+     "album": "潜水",
+     "duration": 243.9,
+     "file": "@2c0f1d/潜水.flac"
+    },
+    {
+     "title": "灵魂相愿",
+     "artist": "张敬轩",
+     "album": "灵魂相愿",
+     "duration": 300.0,
+     "file": "@2c0f1d/灵魂相愿.flac"
+    },
+    {
+     "title": "灵魂相认",
+     "artist": "张敬轩",
+     "album": "HINSIDEOUT张敬轩演唱会2018",
+     "duration": 259.5,
+     "file": "@2c0f1d/灵魂相认 (Live).flac"
+    },
+    {
+     "title": "灵魂相认",
+     "artist": "张敬轩",
+     "album": "Morph",
+     "duration": 268.7,
+     "file": "@2c0f1d/灵魂相认.flac"
+    },
+    {
+     "title": "爱，禁不起考验",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 268.0,
+     "file": "@2c0f1d/爱,禁不起考验.flac"
+    },
+    {
+     "title": "爱的故事上集",
+     "artist": "张敬轩",
+     "album": "轩动心弦演唱会",
+     "duration": 238.2,
+     "file": "@2c0f1d/爱的故事上集(Live).flac"
+    },
+    {
+     "title": "狐",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 192.4,
+     "file": "@2c0f1d/狐.flac"
+    },
+    {
+     "title": "男孩最痛",
+     "artist": "张敬轩",
+     "album": "张敬轩X香港中乐团《盛乐》演唱会",
+     "duration": 293.8,
+     "file": "@2c0f1d/男孩最痛 (Live).flac"
+    },
+    {
+     "title": "留低锁匙",
+     "artist": "张敬轩",
+     "album": "Love & Living",
+     "duration": 274.5,
+     "file": "@2c0f1d/留低锁匙.flac"
+    },
+    {
+     "title": "病况",
+     "artist": "张敬轩",
+     "album": "笑忘书",
+     "duration": 223.8,
+     "file": "@2c0f1d/病况.flac"
+    },
+    {
+     "title": "百年树木",
+     "artist": "张敬轩",
+     "album": "百年树木",
+     "duration": 314.4,
+     "file": "@2c0f1d/百年树木.flac"
+    },
+    {
+     "title": "石径",
+     "artist": "张敬轩",
+     "album": "No. Eleven",
+     "duration": 282.7,
+     "file": "@2c0f1d/石径.flac"
+    },
+    {
+     "title": "空手而来",
+     "artist": "张敬轩",
+     "album": "空手而来",
+     "duration": 293.3,
+     "file": "@2c0f1d/空手而来.flac"
+    },
+    {
+     "title": "笑忘书",
+     "artist": "张敬轩",
+     "album": "笑忘书",
+     "duration": 272.0,
+     "file": "@2c0f1d/笑忘书.flac"
+    },
+    {
+     "title": "第二次爱你",
+     "artist": "张敬轩",
+     "album": "笑忘书",
+     "duration": 227.4,
+     "file": "@2c0f1d/第二次爱你.flac"
+    },
+    {
+     "title": "细水长流",
+     "artist": "张敬轩",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/细水长流 (2024Dahlia Blossom澳门演唱会现场).mp3"
+    },
+    {
+     "title": "结果",
+     "artist": "张敬轩",
+     "album": "Why Not",
+     "duration": 313.3,
+     "file": "@2c0f1d/结果.flac"
+    },
+    {
+     "title": "绝",
+     "artist": "张敬轩",
+     "album": "Dahlia II",
+     "duration": 246.7,
+     "file": "@2c0f1d/绝.flac"
+    },
+    {
+     "title": "绯荔榭•少年",
+     "artist": "张敬轩",
+     "album": "绯荔榭•少年",
+     "duration": 230.0,
+     "file": "@2c0f1d/绯荔榭少年.flac"
+    },
+    {
+     "title": "缺",
+     "artist": "张敬轩",
+     "album": "缺",
+     "duration": 280.7,
+     "file": "@2c0f1d/缺.flac"
+    },
+    {
+     "title": "自爱",
+     "artist": "张敬轩",
+     "album": "My Way",
+     "duration": 242.7,
+     "file": "@2c0f1d/自爱.flac"
+    },
+    {
+     "title": "衬",
+     "artist": "张敬轩",
+     "album": "No. Eleven",
+     "duration": 220.5,
+     "file": "@2c0f1d/衬.flac"
+    },
+    {
+     "title": "装睡的情人",
+     "artist": "张敬轩",
+     "album": "Senses Inherited (抢先听)",
+     "duration": 272.6,
+     "file": "@2c0f1d/装睡的情人.flac"
+    },
+    {
+     "title": "见或不见",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 269.2,
+     "file": "@2c0f1d/见或不见 (Bonus Track).flac"
+    },
+    {
+     "title": "触摸心跳",
+     "artist": "张敬轩",
+     "album": "Hins'First",
+     "duration": 295.0,
+     "file": "@2c0f1d/触摸心跳.flac"
+    },
+    {
+     "title": "诱惑的街",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 318.2,
+     "file": "@2c0f1d/诱惑的街.flac"
+    },
+    {
+     "title": "赛勒斯的爱",
+     "artist": "张敬轩",
+     "album": "赛勒斯的爱",
+     "duration": 249.3,
+     "file": "@2c0f1d/赛勒斯的爱.flac"
+    },
+    {
+     "title": "轻时光",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 281.1,
+     "file": "@2c0f1d/轻时光 - 张敬轩.flac"
+    },
+    {
+     "title": "边缘回望",
+     "artist": "张敬轩",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/边缘回望 (Live).mp3"
+    },
+    {
+     "title": "过云雨",
+     "artist": "张敬轩",
+     "album": "春·夏·秋·冬",
+     "duration": 183.1,
+     "file": "@2c0f1d/过云雨.flac"
+    },
+    {
+     "title": "过客别墅",
+     "artist": "张敬轩",
+     "album": "过客别墅",
+     "duration": 272.1,
+     "file": "@2c0f1d/过客别墅.flac"
+    },
+    {
+     "title": "追风筝的孩子",
+     "artist": "张敬轩",
+     "album": "酷爱",
+     "duration": 293.5,
+     "file": "@2c0f1d/追风筝的孩子.flac"
+    },
+    {
+     "title": "遇见神",
+     "artist": "张敬轩",
+     "album": "笑忘书",
+     "duration": 222.6,
+     "file": "@2c0f1d/遇见神.flac"
+    },
+    {
+     "title": "遥吻",
+     "artist": "张敬轩",
+     "album": "酷爱",
+     "duration": 258.0,
+     "file": "@2c0f1d/遥吻.flac"
+    },
+    {
+     "title": "那么爱你为什么",
+     "artist": "张敬轩",
+     "album": "张敬轩UNPLUGGED第一乐章音乐会",
+     "duration": 265.7,
+     "file": "@2c0f1d/那么爱你为什么.flac"
+    },
+    {
+     "title": "酩酊天使",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 265.6,
+     "file": "@2c0f1d/酩酊天使.flac"
+    },
+    {
+     "title": "酷爱 (Live)",
+     "artist": "张敬轩",
+     "album": "Hins Live in Passion 张敬轩演唱会 2014",
+     "duration": 285.9,
+     "file": "@2c0f1d/酷爱 (Live) - 张敬轩 (2014).flac"
+    },
+    {
+     "title": "酷爱 (Live)",
+     "artist": "张敬轩",
+     "album": "张敬轩X香港中乐团《盛乐》演唱会",
+     "duration": 255.6,
+     "file": "@2c0f1d/酷爱 (Live) - 张敬轩 (盛乐).flac"
+    },
+    {
+     "title": "释放",
+     "artist": "张敬轩",
+     "album": "我的梦想我的路",
+     "duration": 232.2,
+     "file": "@2c0f1d/释放.flac"
+    },
+    {
+     "title": "重头开始",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 260.4,
+     "file": "@2c0f1d/重头开始.flac"
+    },
+    {
+     "title": "隐形人",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 223.9,
+     "file": "@2c0f1d/隐形人.flac"
+    },
+    {
+     "title": "隐形游乐场 (情绪过山车)",
+     "artist": "张敬轩",
+     "album": "隐形游乐场 (情绪过山车)",
+     "duration": 228.4,
+     "file": "@2c0f1d/隐形游乐场 (情绪过山车).flac"
+    },
+    {
+     "title": "隐形游乐场",
+     "artist": "张敬轩",
+     "album": "隐形游乐场",
+     "duration": 233.2,
+     "file": "@2c0f1d/隐形游乐场.flac"
+    },
+    {
+     "title": "隔夜茶",
+     "artist": "张敬轩",
+     "album": "No. Eleven",
+     "duration": 231.0,
+     "file": "@2c0f1d/隔夜茶.flac"
+    },
+    {
+     "title": "雪花抄",
+     "artist": "张敬轩",
+     "album": "Urban Emotions",
+     "duration": 238.2,
+     "file": "@2c0f1d/雪花抄.flac"
+    },
+    {
+     "title": "青春告别式",
+     "artist": "张敬轩",
+     "album": "青春告别式",
+     "duration": 257.0,
+     "file": "@2c0f1d/青春告别式.flac"
+    },
+    {
+     "title": "青春常驻",
+     "artist": "张敬轩",
+     "album": "青春常驻",
+     "duration": 254.2,
+     "file": "@2c0f1d/青春常驻.flac"
+    },
+    {
+     "title": "预言书",
+     "artist": "张敬轩",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/预言书 (2007酷爱MUSIC NOW音乐会现场) - 张敬轩.ogg"
+    },
+    {
+     "title": "风起了",
+     "artist": "张敬轩",
+     "album": "Vibes",
+     "duration": 265.0,
+     "file": "@2c0f1d/风起了.flac"
+    },
+    {
+     "title": "飘洋过海来看你",
+     "artist": "张敬轩",
+     "album": "The Brightest Darkness",
+     "duration": 279.6,
+     "file": "@2c0f1d/飘洋过海来看你.flac"
+    },
+    {
+     "title": "骚灵情歌",
+     "artist": "张敬轩",
+     "album": "笑忘书",
+     "duration": 249.3,
+     "file": "@2c0f1d/骚灵情歌.flac"
+    },
+    {
+     "title": "鲸落",
+     "artist": "张敬轩",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/鲸落 (Live).mp3"
+    },
+    {
+     "title": "黄色大门",
+     "artist": "张敬轩",
+     "album": "Dahlia II",
+     "duration": 225.4,
+     "file": "@2c0f1d/黄色大门.flac"
+    }
+   ]
+  },
+  {
+   "id": "artist:孙燕姿",
+   "name": "孙燕姿合集",
+   "desc": "孙燕姿 · 82 首 · 在线试听不保存本地",
+   "songs": [
+    {
+     "title": "180度",
+     "artist": "孙燕姿",
+     "album": "是时候",
+     "duration": 303.7,
+     "file": "@2c0f1d/180度.flac"
+    },
+    {
+     "title": "E-Lover",
+     "artist": "孙燕姿",
+     "album": "孙燕姿同名专辑",
+     "duration": 301.4,
+     "file": "@2c0f1d/E-Lover.flac"
+    },
+    {
+     "title": "Hey Jude",
+     "artist": "孙燕姿",
+     "album": "Start 自选集",
+     "duration": 274.9,
+     "file": "@2c0f1d/Hey Jude.flac"
+    },
+    {
+     "title": "Silent All These Years",
+     "artist": "孙燕姿",
+     "album": "Start 自选集",
+     "duration": 255.2,
+     "file": "@2c0f1d/Silent All These Years.flac"
+    },
+    {
+     "title": "Someone",
+     "artist": "孙燕姿",
+     "album": "Start 自选集",
+     "duration": 205.1,
+     "file": "@2c0f1d/Someone.flac"
+    },
+    {
+     "title": "Sometimes Love Just Ain't Enough",
+     "artist": "孙燕姿",
+     "album": "Start 自选集",
+     "duration": 273.1,
+     "file": "@2c0f1d/Sometimes Love Just Ain't Enough.flac"
+    },
+    {
+     "title": "The moment",
+     "artist": "孙燕姿",
+     "album": "The Moment",
+     "duration": 254.5,
+     "file": "@2c0f1d/The Moment.flac"
+    },
+    {
+     "title": "We Will Get There",
+     "artist": "孙燕姿",
+     "album": "离开",
+     "duration": 249.1,
+     "file": "@2c0f1d/We Will Get There.flac"
+    },
+    {
+     "title": "一样的夏天",
+     "artist": "孙燕姿",
+     "album": "离开",
+     "duration": 238.4,
+     "file": "@2c0f1d/一样的夏天.flac"
+    },
+    {
+     "title": "一起走到",
+     "artist": "孙燕姿",
+     "album": "离开",
+     "duration": 249.2,
+     "file": "@2c0f1d/一起走到.flac"
+    },
+    {
+     "title": "不是真的爱我",
+     "artist": "孙燕姿",
+     "album": "风筝",
+     "duration": 241.3,
+     "file": "@2c0f1d/不是真的爱我.flac"
+    },
+    {
+     "title": "不能和你一起",
+     "artist": "孙燕姿",
+     "album": "The Moment",
+     "duration": 282.0,
+     "file": "@2c0f1d/不能和你一起.flac"
+    },
+    {
+     "title": "世说心语",
+     "artist": "孙燕姿",
+     "album": "是时候",
+     "duration": 222.1,
+     "file": "@2c0f1d/世说心语.flac"
+    },
+    {
+     "title": "了解",
+     "artist": "孙燕姿",
+     "album": "未完成",
+     "duration": 286.6,
+     "file": "@2c0f1d/了解.flac"
+    },
+    {
+     "title": "任性",
+     "artist": "孙燕姿",
+     "album": "风筝",
+     "duration": 229.5,
+     "file": "@2c0f1d/任性.flac"
+    },
+    {
+     "title": "余额",
+     "artist": "孙燕姿",
+     "album": "余额",
+     "duration": 212.9,
+     "file": "@2c0f1d/余额.flac"
+    },
+    {
+     "title": "克卜勒",
+     "artist": "孙燕姿",
+     "album": "克卜勒",
+     "duration": 249.0,
+     "file": "@2c0f1d/克卜勒.flac"
+    },
+    {
+     "title": "关于",
+     "artist": "孙燕姿",
+     "album": "逆光",
+     "duration": 237.2,
+     "file": "@2c0f1d/关于.flac"
+    },
+    {
+     "title": "半句再见",
+     "artist": "孙燕姿",
+     "album": "半句再见",
+     "duration": 242.5,
+     "file": "@2c0f1d/半句再见.flac"
+    },
+    {
+     "title": "原来你什么都不要",
+     "artist": "孙燕姿",
+     "album": "Start 自选集",
+     "duration": 223.0,
+     "file": "@2c0f1d/原来你什么都不要.flac"
+    },
+    {
+     "title": "原点",
+     "artist": "孙燕姿",
+     "album": "双栖动物",
+     "duration": 250.1,
+     "file": "@2c0f1d/原点.flac"
+    },
+    {
+     "title": "同类",
+     "artist": "孙燕姿",
+     "album": "Stefanie",
+     "duration": 212.7,
+     "file": "@2c0f1d/同类.flac"
+    },
+    {
+     "title": "听见",
+     "artist": "孙燕姿",
+     "album": "Stefanie",
+     "duration": 226.2,
+     "file": "@2c0f1d/听见.flac"
+    },
+    {
+     "title": "和平",
+     "artist": "孙燕姿",
+     "album": "孙燕姿同名专辑",
+     "duration": 247.8,
+     "file": "@2c0f1d/和平.flac"
+    },
+    {
+     "title": "在,也不见",
+     "artist": "孙燕姿",
+     "album": "在，也不见",
+     "duration": 233.0,
+     "file": "@2c0f1d/在,也不见.flac"
+    },
+    {
+     "title": "坏天气",
+     "artist": "孙燕姿",
+     "album": "我要的幸福",
+     "duration": 270.9,
+     "file": "@2c0f1d/坏天气.flac"
+    },
+    {
+     "title": "天使的指纹",
+     "artist": "孙燕姿",
+     "album": "克卜勒",
+     "duration": 245.8,
+     "file": "@2c0f1d/天使的指纹.flac"
+    },
+    {
+     "title": "天天年年",
+     "artist": "孙燕姿",
+     "album": "孙燕姿 No.13 作品：跳舞的梵谷",
+     "duration": 236.7,
+     "file": "@2c0f1d/天天年年.flac"
+    },
+    {
+     "title": "天空",
+     "artist": "孙燕姿",
+     "album": "Start 自选集",
+     "duration": 254.5,
+     "file": "@2c0f1d/天空 - 孙燕姿.flac"
+    },
+    {
+     "title": "天越亮，夜越黑",
+     "artist": "孙燕姿",
+     "album": "孙燕姿 No.13 作品：跳舞的梵谷",
+     "duration": 231.9,
+     "file": "@2c0f1d/天越亮，夜越黑.flac"
+    },
+    {
+     "title": "天黑黑",
+     "artist": "孙燕姿",
+     "album": "孙燕姿同名专辑",
+     "duration": 236.2,
+     "file": "@2c0f1d/天黑黑.flac"
+    },
+    {
+     "title": "学会",
+     "artist": "孙燕姿",
+     "album": "未完成",
+     "duration": 258.5,
+     "file": "@2c0f1d/学会.flac"
+    },
+    {
+     "title": "安宁",
+     "artist": "孙燕姿",
+     "album": "逆光",
+     "duration": 198.8,
+     "file": "@2c0f1d/安宁.flac"
+    },
+    {
+     "title": "尚好的青春",
+     "artist": "孙燕姿",
+     "album": "克卜勒",
+     "duration": 265.0,
+     "file": "@2c0f1d/尚好的青春.flac"
+    },
+    {
+     "title": "年轻无极限",
+     "artist": "孙燕姿",
+     "album": "未完成",
+     "duration": 300.7,
+     "file": "@2c0f1d/年轻无极限.flac"
+    },
+    {
+     "title": "开始懂了",
+     "artist": "孙燕姿",
+     "album": "我要的幸福",
+     "duration": 271.5,
+     "file": "@2c0f1d/开始懂了.flac"
+    },
+    {
+     "title": "当冬夜渐暖",
+     "artist": "孙燕姿",
+     "album": "是时候",
+     "duration": 287.9,
+     "file": "@2c0f1d/当冬夜渐暖.flac"
+    },
+    {
+     "title": "很好",
+     "artist": "孙燕姿",
+     "album": "孙燕姿同名专辑",
+     "duration": 266.0,
+     "file": "@2c0f1d/很好.flac"
+    },
+    {
+     "title": "心愿",
+     "artist": "孙燕姿",
+     "album": "完美的一天",
+     "duration": 273.2,
+     "file": "@2c0f1d/心愿.flac"
+    },
+    {
+     "title": "愚人的国度",
+     "artist": "孙燕姿",
+     "album": "是时候",
+     "duration": 248.7,
+     "file": "@2c0f1d/愚人的国度.flac"
+    },
+    {
+     "title": "我不难过",
+     "artist": "孙燕姿",
+     "album": "未完成",
+     "duration": 320.4,
+     "file": "@2c0f1d/我不难过.flac"
+    },
+    {
+     "title": "我也很想他",
+     "artist": "孙燕姿",
+     "album": "流行音乐赏",
+     "duration": 258.2,
+     "file": "@2c0f1d/我也很想他.flac"
+    },
+    {
+     "title": "我很愉快",
+     "artist": "孙燕姿",
+     "album": "孙燕姿 No.13 作品：跳舞的梵谷",
+     "duration": 275.6,
+     "file": "@2c0f1d/我很愉快.flac"
+    },
+    {
+     "title": "我怀念的",
+     "artist": "孙燕姿",
+     "album": "逆光",
+     "duration": 289.1,
+     "file": "@2c0f1d/我怀念的.flac"
+    },
+    {
+     "title": "我的爱",
+     "artist": "孙燕姿",
+     "album": "Stefanie",
+     "duration": 264.2,
+     "file": "@2c0f1d/我的爱.flac"
+    },
+    {
+     "title": "接下来",
+     "artist": "孙燕姿",
+     "album": "未完成",
+     "duration": 214.7,
+     "file": "@2c0f1d/接下来.flac"
+    },
+    {
+     "title": "擒光",
+     "artist": "孙燕姿",
+     "album": "擒光",
+     "duration": 234.4,
+     "file": "@2c0f1d/擒光.flac"
+    },
+    {
+     "title": "日落",
+     "artist": "孙燕姿",
+     "album": "日落",
+     "duration": 249.8,
+     "file": "@2c0f1d/日落.flac"
+    },
+    {
+     "title": "时光小偷",
+     "artist": "孙燕姿",
+     "album": "是时候",
+     "duration": 292.1,
+     "file": "@2c0f1d/时光小偷.flac"
+    },
+    {
+     "title": "明天晴天",
+     "artist": "孙燕姿",
+     "album": "完美的一天",
+     "duration": 232.2,
+     "file": "@2c0f1d/明天晴天.flac"
+    },
+    {
+     "title": "明天的记忆",
+     "artist": "孙燕姿",
+     "album": "是时候",
+     "duration": 226.8,
+     "file": "@2c0f1d/明天的记忆.flac"
+    },
+    {
+     "title": "星期一天气晴我离开你",
+     "artist": "孙燕姿",
+     "album": "我要的幸福",
+     "duration": 259.8,
+     "file": "@2c0f1d/星期一天气晴我离开你.flac"
+    },
+    {
+     "title": "最后之后",
+     "artist": "孙燕姿",
+     "album": "最后之后",
+     "duration": 263.9,
+     "file": "@2c0f1d/最后之后.flac"
+    },
+    {
+     "title": "极美",
+     "artist": "孙燕姿",
+     "album": "孙燕姿No. 13作品：跳舞的梵谷",
+     "duration": 211.6,
+     "file": "@2c0f1d/极美.flac"
+    },
+    {
+     "title": "样子",
+     "artist": "孙燕姿",
+     "album": "样子 (电视剧《要久久爱》主题曲)",
+     "duration": 246.4,
+     "file": "@2c0f1d/样子.flac"
+    },
+    {
+     "title": "比较幸福",
+     "artist": "孙燕姿",
+     "album": "克卜勒",
+     "duration": 276.0,
+     "file": "@2c0f1d/比较幸福.flac"
+    },
+    {
+     "title": "渴",
+     "artist": "孙燕姿",
+     "album": "克卜勒",
+     "duration": 282.0,
+     "file": "@2c0f1d/渴.flac"
+    },
+    {
+     "title": "漂浮群岛",
+     "artist": "孙燕姿",
+     "album": "孙燕姿 No.13 作品：跳舞的梵谷",
+     "duration": 239.0,
+     "file": "@2c0f1d/漂浮群岛.flac"
+    },
+    {
+     "title": "漩涡",
+     "artist": "孙燕姿",
+     "album": "逆光",
+     "duration": 291.4,
+     "file": "@2c0f1d/漩涡.flac"
+    },
+    {
+     "title": "爱从零开始",
+     "artist": "孙燕姿",
+     "album": "离开",
+     "duration": 260.6,
+     "file": "@2c0f1d/爱从零开始.flac"
+    },
+    {
+     "title": "爱情字典",
+     "artist": "孙燕姿",
+     "album": "风筝",
+     "duration": 230.6,
+     "file": "@2c0f1d/爱情字典.flac"
+    },
+    {
+     "title": "爱情证书",
+     "artist": "孙燕姿",
+     "album": "孙燕姿同名专辑",
+     "duration": 255.3,
+     "file": "@2c0f1d/爱情证书.flac"
+    },
+    {
+     "title": "眼泪成诗",
+     "artist": "孙燕姿",
+     "album": "完美的一天",
+     "duration": 221.3,
+     "file": "@2c0f1d/眼泪成诗.flac"
+    },
+    {
+     "title": "眼神",
+     "artist": "孙燕姿",
+     "album": "离开",
+     "duration": 210.1,
+     "file": "@2c0f1d/眼神.flac"
+    },
+    {
+     "title": "第一天",
+     "artist": "孙燕姿",
+     "album": "完美的一天",
+     "duration": 253.8,
+     "file": "@2c0f1d/第一天.flac"
+    },
+    {
+     "title": "练习",
+     "artist": "孙燕姿",
+     "album": "风筝",
+     "duration": 258.1,
+     "file": "@2c0f1d/练习.flac"
+    },
+    {
+     "title": "终于",
+     "artist": "孙燕姿",
+     "album": "同名专辑 (Remastered)",
+     "duration": 270.4,
+     "file": "@2c0f1d/终于 (Remastered).flac"
+    },
+    {
+     "title": "绿光",
+     "artist": "孙燕姿",
+     "album": "风筝",
+     "duration": 193.9,
+     "file": "@2c0f1d/绿光.flac"
+    },
+    {
+     "title": "超快感",
+     "artist": "孙燕姿",
+     "album": "孙燕姿同名专辑",
+     "duration": 219.7,
+     "file": "@2c0f1d/超快感.flac"
+    },
+    {
+     "title": "跳舞的梵谷",
+     "artist": "孙燕姿",
+     "album": "孙燕姿 No.13 作品：跳舞的梵谷",
+     "duration": 188.4,
+     "file": "@2c0f1d/跳舞的梵谷.flac"
+    },
+    {
+     "title": "这个世界",
+     "artist": "孙燕姿",
+     "album": "彩虹金刚",
+     "duration": 209.1,
+     "file": "@2c0f1d/这个世界.flac"
+    },
+    {
+     "title": "追",
+     "artist": "孙燕姿",
+     "album": "是时候",
+     "duration": 211.1,
+     "file": "@2c0f1d/追.flac"
+    },
+    {
+     "title": "逃亡",
+     "artist": "孙燕姿",
+     "album": "风筝",
+     "duration": 286.0,
+     "file": "@2c0f1d/逃亡.flac"
+    },
+    {
+     "title": "逆光",
+     "artist": "孙燕姿",
+     "album": "逆光",
+     "duration": 294.0,
+     "file": "@2c0f1d/逆光.flac"
+    },
+    {
+     "title": "遇见",
+     "artist": "孙燕姿",
+     "album": "The Moment",
+     "duration": 210.6,
+     "file": "@2c0f1d/遇见.flac"
+    },
+    {
+     "title": "银泰",
+     "artist": "孙燕姿",
+     "album": "克卜勒",
+     "duration": 263.0,
+     "file": "@2c0f1d/银泰.flac"
+    },
+    {
+     "title": "雨天",
+     "artist": "孙燕姿",
+     "album": "幸福的天空1-有你真好",
+     "duration": 241.9,
+     "file": "@2c0f1d/雨天 - 孙燕姿.flac"
+    },
+    {
+     "title": "雨还是不停地落下",
+     "artist": "孙燕姿",
+     "album": "克卜勒",
+     "duration": 289.9,
+     "file": "@2c0f1d/雨还是不停地落下.flac"
+    },
+    {
+     "title": "需要你",
+     "artist": "孙燕姿",
+     "album": "逆光",
+     "duration": 248.5,
+     "file": "@2c0f1d/需要你.flac"
+    },
+    {
+     "title": "风筝",
+     "artist": "孙燕姿",
+     "album": "风筝",
+     "duration": 276.5,
+     "file": "@2c0f1d/风筝.flac"
+    },
+    {
+     "title": "风衣",
+     "artist": "孙燕姿",
+     "album": "孙燕姿No. 13作品：跳舞的梵谷",
+     "duration": 243.0,
+     "file": "@2c0f1d/风衣.flac"
+    },
+    {
+     "title": "飘着",
+     "artist": "孙燕姿",
+     "album": "逆光",
+     "duration": 249.9,
+     "file": "@2c0f1d/飘着.flac"
+    }
+   ]
+  },
+  {
+   "id": "artist:陈奕迅",
+   "name": "陈奕迅合集",
+   "desc": "陈奕迅 · 80 首 · 在线试听不保存本地",
+   "songs": [
+    {
+     "title": "Baby Song",
+     "artist": "陈奕迅",
+     "album": "",
+     "duration": 198.5,
+     "file": "@2c0f1d/Baby Song.flac"
+    },
+    {
+     "title": "Katrina",
+     "artist": "陈奕迅",
+     "album": "Live For Today",
+     "duration": 230.8,
+     "file": "@2c0f1d/Katrina.flac"
+    },
+    {
+     "title": "Lonely Christmas",
+     "artist": "陈奕迅",
+     "album": "Eason 4 A Chance & Hits",
+     "duration": 280.2,
+     "file": "@2c0f1d/Lonely Christmas.flac"
+    },
+    {
+     "title": "My Girl",
+     "artist": "陈奕迅",
+     "album": "婚礼的祝福",
+     "duration": 237.9,
+     "file": "@2c0f1d/My Girl.flac"
+    },
+    {
+     "title": "Shall we talk",
+     "artist": "陈奕迅",
+     "album": "Shall We Dance Shall We talk",
+     "duration": 227.9,
+     "file": "@2c0f1d/Shall We Talk.flac"
+    },
+    {
+     "title": "Sleep Alone",
+     "artist": "陈奕迅",
+     "album": "Sleep Alone",
+     "duration": 145.5,
+     "file": "@2c0f1d/Sleep Alone.flac"
+    },
+    {
+     "title": "一切还好",
+     "artist": "陈奕迅",
+     "album": "Great 5000 Secs",
+     "duration": 298.3,
+     "file": "@2c0f1d/一切还好 - 004BlOl21MlUFI.flac"
+    },
+    {
+     "title": "七百年后",
+     "artist": "陈奕迅",
+     "album": "H3M",
+     "duration": 262.4,
+     "file": "@2c0f1d/七百年后.flac"
+    },
+    {
+     "title": "不如不见",
+     "artist": "陈奕迅",
+     "album": "What's Going On...? (Remastered 2019)",
+     "duration": 249.7,
+     "file": "@2c0f1d/不如不见.flac"
+    },
+    {
+     "title": "之外",
+     "artist": "陈奕迅",
+     "album": "C'mon in~",
+     "duration": 239.0,
+     "file": "@2c0f1d/之外.flac"
+    },
+    {
+     "title": "二个人的夜晚",
+     "artist": "陈奕迅",
+     "album": "一滴眼泪",
+     "duration": 294.4,
+     "file": "@2c0f1d/二个人的夜晚.flac"
+    },
+    {
+     "title": "于心有愧",
+     "artist": "陈奕迅",
+     "album": "H3M",
+     "duration": 238.1,
+     "file": "@2c0f1d/于心有愧.flac"
+    },
+    {
+     "title": "人生马拉松",
+     "artist": "陈奕迅",
+     "album": "准备中",
+     "duration": 284.4,
+     "file": "@2c0f1d/人生马拉松.flac"
+    },
+    {
+     "title": "今天只做一件事",
+     "artist": "陈奕迅",
+     "album": "H3M",
+     "duration": 229.9,
+     "file": "@2c0f1d/今天只做一件事 - 487225.flac"
+    },
+    {
+     "title": "今日",
+     "artist": "陈奕迅",
+     "album": "天佑爱人",
+     "duration": 271.2,
+     "file": "@2c0f1d/今日.flac"
+    },
+    {
+     "title": "任我行",
+     "artist": "陈奕迅",
+     "album": "The Key",
+     "duration": 278.6,
+     "file": "@2c0f1d/任我行.flac"
+    },
+    {
+     "title": "伤信",
+     "artist": "陈奕迅",
+     "album": "陈奕迅",
+     "duration": 280.6,
+     "file": "@2c0f1d/伤信.flac"
+    },
+    {
+     "title": "内疚",
+     "artist": "陈奕迅",
+     "album": "",
+     "duration": 240.3,
+     "file": "@2c0f1d/内疚.flac"
+    },
+    {
+     "title": "冲口而出",
+     "artist": "陈奕迅",
+     "album": "The Easy Ride",
+     "duration": 213.1,
+     "file": "@2c0f1d/冲口而出.flac"
+    },
+    {
+     "title": "十面埋伏",
+     "artist": "陈奕迅",
+     "album": "Live For Today",
+     "duration": 232.1,
+     "file": "@2c0f1d/十面埋伏.flac"
+    },
+    {
+     "title": "原来这里没有你",
+     "artist": "陈奕迅",
+     "album": "68'29''",
+     "duration": 314.9,
+     "file": "@2c0f1d/原来这里没有你.flac"
+    },
+    {
+     "title": "反高潮",
+     "artist": "陈奕迅",
+     "album": "我的快乐时代",
+     "duration": 219.6,
+     "file": "@2c0f1d/反高潮.flac"
+    },
+    {
+     "title": "可一可再",
+     "artist": "陈奕迅",
+     "album": "可一可再",
+     "duration": 284.6,
+     "file": "@2c0f1d/可一可再.flac"
+    },
+    {
+     "title": "吹微风",
+     "artist": "陈奕迅",
+     "album": "打得火热",
+     "duration": 219.2,
+     "file": "@2c0f1d/吹微风.flac"
+    },
+    {
+     "title": "告别娑婆",
+     "artist": "陈奕迅",
+     "album": "The Key",
+     "duration": 260.8,
+     "file": "@2c0f1d/告别娑婆.flac"
+    },
+    {
+     "title": "四季",
+     "artist": "陈奕迅",
+     "album": "四季",
+     "duration": 244.8,
+     "file": "@2c0f1d/四季 - 陈奕迅.flac"
+    },
+    {
+     "title": "土星环",
+     "artist": "陈奕迅",
+     "album": "不想放手",
+     "duration": 269.6,
+     "file": "@2c0f1d/土星环.flac"
+    },
+    {
+     "title": "圣诞结",
+     "artist": "陈奕迅",
+     "album": "七",
+     "duration": 282.1,
+     "file": "@2c0f1d/圣诞结.flac"
+    },
+    {
+     "title": "多一点",
+     "artist": "陈奕迅",
+     "album": "新生活",
+     "duration": 241.3,
+     "file": "@2c0f1d/多一点 (Acoustic Version).flac"
+    },
+    {
+     "title": "大个女",
+     "artist": "陈奕迅",
+     "album": "U 87",
+     "duration": 236.5,
+     "file": "@2c0f1d/大个女.flac"
+    },
+    {
+     "title": "天下无双",
+     "artist": "陈奕迅",
+     "album": "我的快乐时代",
+     "duration": 260.7,
+     "file": "@2c0f1d/天下无双.flac"
+    },
+    {
+     "title": "天公地道",
+     "artist": "陈奕迅",
+     "album": "What's Going On...?",
+     "duration": 245.5,
+     "file": "@2c0f1d/天公地道.flac"
+    },
+    {
+     "title": "失忆蝴蝶",
+     "artist": "陈奕迅",
+     "album": "The Key",
+     "duration": 237.6,
+     "file": "@2c0f1d/失忆蝴蝶.flac"
+    },
+    {
+     "title": "好久不见",
+     "artist": "陈奕迅",
+     "album": "认了吧",
+     "duration": 250.5,
+     "file": "@2c0f1d/好久不见.flac"
+    },
+    {
+     "title": "如果这一秒钟你跟我讲你不爱我",
+     "artist": "陈奕迅",
+     "album": "天佑爱人",
+     "duration": 245.7,
+     "file": "@2c0f1d/如果这一秒钟你跟我讲你不爱我.flac"
+    },
+    {
+     "title": "婚礼的祝福",
+     "artist": "陈奕迅",
+     "album": "The 1st Eleven Years 然后呢？",
+     "duration": 261.9,
+     "file": "@2c0f1d/婚礼的祝福.flac"
+    },
+    {
+     "title": "完",
+     "artist": "陈奕迅",
+     "album": "...3mm",
+     "duration": 204.0,
+     "file": "@2c0f1d/完.flac"
+    },
+    {
+     "title": "床头床尾",
+     "artist": "陈奕迅",
+     "album": "The Key",
+     "duration": 244.9,
+     "file": "@2c0f1d/床头床尾.flac"
+    },
+    {
+     "title": "开不了心",
+     "artist": "陈奕迅",
+     "album": "Great 5000 Secs Vol.2",
+     "duration": 279.4,
+     "file": "@2c0f1d/开不了心.flac"
+    },
+    {
+     "title": "心深伤透",
+     "artist": "陈奕迅",
+     "album": "What's Going On...?",
+     "duration": 250.7,
+     "file": "@2c0f1d/心深伤透.flac"
+    },
+    {
+     "title": "心的距离",
+     "artist": "陈奕迅",
+     "album": "上五楼的快活\" 2ND EDITION",
+     "duration": 321.8,
+     "file": "@2c0f1d/心的距离.flac"
+    },
+    {
+     "title": "忘记歌词",
+     "artist": "陈奕迅",
+     "album": "Live For Today",
+     "duration": 213.9,
+     "file": "@2c0f1d/忘记歌词.flac"
+    },
+    {
+     "title": "想听",
+     "artist": "陈奕迅",
+     "album": "Life Continues",
+     "duration": 207.2,
+     "file": "@2c0f1d/想听.flac"
+    },
+    {
+     "title": "我什么都没有",
+     "artist": "陈奕迅",
+     "album": "我的快乐时代",
+     "duration": 231.6,
+     "file": "@2c0f1d/我什么都没有.flac"
+    },
+    {
+     "title": "我的快乐时代",
+     "artist": "陈奕迅",
+     "album": "我的快乐时代",
+     "duration": 216.8,
+     "file": "@2c0f1d/我的快乐时代.flac"
+    },
+    {
+     "title": "打回原形",
+     "artist": "陈奕迅",
+     "album": "The Best Moment 精选",
+     "duration": 250.9,
+     "file": "@2c0f1d/打回原形.flac"
+    },
+    {
+     "title": "披风",
+     "artist": "陈奕迅",
+     "album": "放 & 披风",
+     "duration": 236.0,
+     "file": "@2c0f1d/披风.flac"
+    },
+    {
+     "title": "掏空",
+     "artist": "陈奕迅",
+     "album": "婚礼的祝福",
+     "duration": 246.1,
+     "file": "@2c0f1d/掏空.flac"
+    },
+    {
+     "title": "时代巨轮",
+     "artist": "陈奕迅",
+     "album": "Listen To Eason Chan",
+     "duration": 218.5,
+     "file": "@2c0f1d/时代巨轮.flac"
+    },
+    {
+     "title": "明知做戏",
+     "artist": "陈奕迅",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/明知做戏 (Live).mp3"
+    },
+    {
+     "title": "最冷一天",
+     "artist": "陈奕迅",
+     "album": "Reimagine Leslie Cheung",
+     "duration": 263.0,
+     "file": "@2c0f1d/最冷一天.flac"
+    },
+    {
+     "title": "最后派对",
+     "artist": "陈奕迅",
+     "album": "Stranger Under My Skin",
+     "duration": 311.6,
+     "file": "@2c0f1d/最后派对.flac"
+    },
+    {
+     "title": "梦的可能",
+     "artist": "陈奕迅",
+     "album": "准备中",
+     "duration": 251.5,
+     "file": "@2c0f1d/梦的可能.flac"
+    },
+    {
+     "title": "歌·颂",
+     "artist": "陈奕迅",
+     "album": "Solidays (2 CD)",
+     "duration": 224.3,
+     "file": "@2c0f1d/歌·颂.flac"
+    },
+    {
+     "title": "沙龙",
+     "artist": "陈奕迅",
+     "album": "H3M",
+     "duration": 276.0,
+     "file": "@2c0f1d/沙龙.flac"
+    },
+    {
+     "title": "渐渐",
+     "artist": "陈奕迅",
+     "album": "L.O.V.E.",
+     "duration": 278.0,
+     "file": "@2c0f1d/渐渐.flac"
+    },
+    {
+     "title": "游离份子",
+     "artist": "陈奕迅",
+     "album": "陈奕迅",
+     "duration": 296.5,
+     "file": "@2c0f1d/游离份子.flac"
+    },
+    {
+     "title": "热带雨林",
+     "artist": "陈奕迅",
+     "album": "The Easy Ride",
+     "duration": 258.1,
+     "file": "@2c0f1d/热带雨林.flac"
+    },
+    {
+     "title": "爱是怀疑",
+     "artist": "陈奕迅",
+     "album": "反正是我",
+     "duration": 269.9,
+     "file": "@2c0f1d/爱是怀疑.flac"
+    },
+    {
+     "title": "盲婚哑嫁",
+     "artist": "陈奕迅",
+     "album": "盲婚哑嫁",
+     "duration": 223.5,
+     "file": "@2c0f1d/盲婚哑嫁.flac"
+    },
+    {
+     "title": "粤语残片",
+     "artist": "陈奕迅",
+     "album": "What's Going On…?",
+     "duration": 272.8,
+     "file": "@2c0f1d/粤语残片.flac"
+    },
+    {
+     "title": "绵绵",
+     "artist": "陈奕迅",
+     "album": "打得火热",
+     "duration": 244.1,
+     "file": "@2c0f1d/绵绵.flac"
+    },
+    {
+     "title": "苦瓜",
+     "artist": "陈奕迅",
+     "album": "Stranger Under My Skin",
+     "duration": 277.8,
+     "file": "@2c0f1d/苦瓜.flac"
+    },
+    {
+     "title": "落花流水",
+     "artist": "陈奕迅",
+     "album": "Life Continues",
+     "duration": 237.5,
+     "file": "@2c0f1d/落花流水.flac"
+    },
+    {
+     "title": "葡萄成熟时",
+     "artist": "陈奕迅",
+     "album": "U 87",
+     "duration": 277.0,
+     "file": "@2c0f1d/葡萄成熟时.flac"
+    },
+    {
+     "title": "起点·终站",
+     "artist": "陈奕迅",
+     "album": "准备中",
+     "duration": 250.8,
+     "file": "@2c0f1d/起点·终站.flac"
+    },
+    {
+     "title": "超错",
+     "artist": "陈奕迅",
+     "album": "Taste The Atmosphere",
+     "duration": 306.6,
+     "file": "@2c0f1d/超错.flac"
+    },
+    {
+     "title": "还有什么可以送给你",
+     "artist": "陈奕迅",
+     "album": "H3M",
+     "duration": 269.2,
+     "file": "@2c0f1d/还有什么可以送给你.flac"
+    },
+    {
+     "title": "远在咫尺",
+     "artist": "陈奕迅",
+     "album": "The Key",
+     "duration": 258.5,
+     "file": "@2c0f1d/远在咫尺.flac"
+    },
+    {
+     "title": "那一夜有没有说",
+     "artist": "陈奕迅",
+     "album": "与我常在",
+     "duration": 200.8,
+     "file": "@2c0f1d/那一夜有没有说？.flac"
+    },
+    {
+     "title": "那些让你死去活来的女孩",
+     "artist": "陈奕迅",
+     "album": "",
+     "duration": 261.0,
+     "file": "@2c0f1d/那些让你死去活来的女孩.flac"
+    },
+    {
+     "title": "酝酿",
+     "artist": "陈奕迅",
+     "album": "酝酿",
+     "duration": 269.8,
+     "file": "@2c0f1d/酝酿.flac"
+    },
+    {
+     "title": "防不胜防",
+     "artist": "陈奕迅",
+     "album": "The Line-Up",
+     "duration": 265.0,
+     "file": "@2c0f1d/防不胜防.flac"
+    },
+    {
+     "title": "阿猫阿狗",
+     "artist": "陈奕迅",
+     "album": "The Key",
+     "duration": 229.1,
+     "file": "@2c0f1d/阿猫阿狗.flac"
+    },
+    {
+     "title": "陀飞轮",
+     "artist": "陈奕迅",
+     "album": "Time Flies",
+     "duration": 278.1,
+     "file": "@2c0f1d/陀飞轮.flac"
+    },
+    {
+     "title": "非常嫌疑犯",
+     "artist": "陈奕迅",
+     "album": "英皇之最 The Best Of EEG 三周年全记录",
+     "duration": 189.3,
+     "file": "@2c0f1d/非常嫌疑犯.flac"
+    },
+    {
+     "title": "黑择明",
+     "artist": "陈奕迅",
+     "album": "What's Going On...? (2nd Edition)",
+     "duration": 274.5,
+     "file": "@2c0f1d/黑择明.flac"
+    },
+    {
+     "title": "黑暗中漫舞",
+     "artist": "陈奕迅",
+     "album": "Shall We Dance? Shall We Talk!",
+     "duration": 195.3,
+     "file": "@2c0f1d/黑暗中漫舞.flac"
+    },
+    {
+     "title": "黑洞",
+     "artist": "陈奕迅",
+     "album": "准备中",
+     "duration": 221.9,
+     "file": "@2c0f1d/黑洞.flac"
+    },
+    {
+     "title": "龙舌兰",
+     "artist": "陈奕迅",
+     "album": "龙舌兰",
+     "duration": 285.3,
+     "file": "@2c0f1d/龙舌兰.flac"
+    }
+   ]
+  },
+  {
+   "id": "artist:周杰伦",
+   "name": "周杰伦合集",
+   "desc": "周杰伦 · 30 首 · 在线试听不保存本地",
+   "songs": [
+    {
+     "title": "track 08",
+     "artist": "周杰伦",
+     "album": "太阳之子",
+     "duration": 216.3,
+     "file": "@2c0f1d/I Do.flac"
+    },
+    {
+     "title": "千山万水",
+     "artist": "周杰伦",
+     "album": "北京2008年奥运会歌曲专辑",
+     "duration": 247.7,
+     "file": "@2c0f1d/千山万水 - 003To9qp0jQdhW.flac"
+    },
+    {
+     "title": "发如雪",
+     "artist": "周杰伦",
+     "album": "十一月的萧邦",
+     "duration": 299.2,
+     "file": "@2c0f1d/发如雪.flac"
+    },
+    {
+     "title": "听妈妈的话",
+     "artist": "周杰伦",
+     "album": "依然范特西",
+     "duration": 265.6,
+     "file": "@2c0f1d/听妈妈的话.flac"
+    },
+    {
+     "title": "听见下雨的声音",
+     "artist": "周杰伦",
+     "album": "哎呦，不错哦",
+     "duration": 279.4,
+     "file": "@2c0f1d/听见下雨的声音.flac"
+    },
+    {
+     "title": "夜的第七章",
+     "artist": "周杰伦",
+     "album": "依然范特西",
+     "duration": 228.6,
+     "file": "@2c0f1d/夜的第七章.flac"
+    },
+    {
+     "title": "天涯过客",
+     "artist": "周杰伦",
+     "album": "哎呦，不错哦",
+     "duration": 253.4,
+     "file": "@2c0f1d/天涯过客.flac"
+    },
+    {
+     "title": "太阳之子",
+     "artist": "周杰伦",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/太阳之子.mp3"
+    },
+    {
+     "title": "威廉古堡",
+     "artist": "周杰伦",
+     "album": "范特西",
+     "duration": 236.2,
+     "file": "@2c0f1d/威廉古堡.flac"
+    },
+    {
+     "title": "安静",
+     "artist": "周杰伦",
+     "album": "范特西",
+     "duration": 334.2,
+     "file": "@2c0f1d/安静.flac"
+    },
+    {
+     "title": "开不了口",
+     "artist": "周杰伦",
+     "album": "范特西",
+     "duration": 285.0,
+     "file": "@2c0f1d/开不了口.flac"
+    },
+    {
+     "title": "心雨",
+     "artist": "周杰伦",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/心雨.mp3"
+    },
+    {
+     "title": "手语",
+     "artist": "周杰伦",
+     "album": "十二新作",
+     "duration": 288.6,
+     "file": "@2c0f1d/手语 - 周杰伦.flac"
+    },
+    {
+     "title": "淘金小镇",
+     "artist": "周杰伦",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/淘金小镇.mp3"
+    },
+    {
+     "title": "烟花易冷",
+     "artist": "周杰伦",
+     "album": "跨时代",
+     "duration": 263.4,
+     "file": "@2c0f1d/烟花易冷.flac"
+    },
+    {
+     "title": "爱在西元前",
+     "artist": "周杰伦",
+     "album": "范特西",
+     "duration": 234.3,
+     "file": "@2c0f1d/爱在西元前.flac"
+    },
+    {
+     "title": "爱琴海",
+     "artist": "周杰伦",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/爱琴海.mp3"
+    },
+    {
+     "title": "白色风车",
+     "artist": "周杰伦",
+     "album": "依然范特西",
+     "duration": 272.6,
+     "file": "@2c0f1d/白色风车.flac"
+    },
+    {
+     "title": "皮影戏",
+     "artist": "周杰伦",
+     "album": "惊叹号",
+     "duration": 209.2,
+     "file": "@2c0f1d/皮影戏.flac"
+    },
+    {
+     "title": "稻香",
+     "artist": "周杰伦",
+     "album": "魔杰座",
+     "duration": 223.5,
+     "file": "@2c0f1d/稻香.flac"
+    },
+    {
+     "title": "简单爱",
+     "artist": "周杰伦",
+     "album": "范特西",
+     "duration": 271.0,
+     "file": "@2c0f1d/简单爱.flac"
+    },
+    {
+     "title": "红尘客栈",
+     "artist": "周杰伦",
+     "album": "十二新作",
+     "duration": 274.1,
+     "file": "@2c0f1d/红尘客栈.flac"
+    },
+    {
+     "title": "track 02",
+     "artist": "周杰伦",
+     "album": "太阳之子",
+     "duration": 229.4,
+     "file": "@2c0f1d/西西里.flac"
+    },
+    {
+     "title": "谁稀罕",
+     "artist": "周杰伦",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/谁稀罕.mp3"
+    },
+    {
+     "title": "跨时代",
+     "artist": "周杰伦",
+     "album": "跨时代",
+     "duration": 194.6,
+     "file": "@2c0f1d/跨时代.flac"
+    },
+    {
+     "title": "轨迹",
+     "artist": "周杰伦",
+     "album": "寻找周杰伦",
+     "duration": 326.9,
+     "file": "@2c0f1d/轨迹.flac"
+    },
+    {
+     "title": "退后",
+     "artist": "周杰伦",
+     "album": "依然范特西",
+     "duration": 261.5,
+     "file": "@2c0f1d/退后.flac"
+    },
+    {
+     "title": "track 03",
+     "artist": "周杰伦",
+     "album": "太阳之子",
+     "duration": 223.3,
+     "file": "@2c0f1d/那天下雨了.flac"
+    },
+    {
+     "title": "青花瓷",
+     "artist": "周杰伦",
+     "album": "我很忙",
+     "duration": 239.3,
+     "file": "@2c0f1d/青花瓷.flac"
+    },
+    {
+     "title": "龙战骑士",
+     "artist": "周杰伦",
+     "album": "魔杰座",
+     "duration": 271.1,
+     "file": "@2c0f1d/龙战骑士 - 440618.flac"
+    }
+   ]
+  },
+  {
+   "id": "artist:方大同",
+   "name": "方大同合集",
+   "desc": "方大同 · 29 首 · 在线试听不保存本地",
+   "songs": [
+    {
+     "title": "BB88",
+     "artist": "方大同",
+     "album": "BB88",
+     "duration": 198.7,
+     "file": "@2c0f1d/BB88.flac"
+    },
+    {
+     "title": "Love Song",
+     "artist": "方大同",
+     "album": "未来",
+     "duration": 269.3,
+     "file": "@2c0f1d/Love Song.flac"
+    },
+    {
+     "title": "Nothing's Gonna Change My Love For You",
+     "artist": "方大同",
+     "album": "Timeless",
+     "duration": 209.4,
+     "file": "@2c0f1d/Nothing's Gonna Change My Love For You.flac"
+    },
+    {
+     "title": "Ring Finger",
+     "artist": "方大同",
+     "album": "JTW 西游记 (Black)",
+     "duration": 284.4,
+     "file": "@2c0f1d/Ring Finger.flac"
+    },
+    {
+     "title": "三人游",
+     "artist": "方大同",
+     "album": "橙月",
+     "duration": 237.4,
+     "file": "@2c0f1d/三人游.flac"
+    },
+    {
+     "title": "公园",
+     "artist": "方大同",
+     "album": "未来",
+     "duration": 241.3,
+     "file": "@2c0f1d/公园.flac"
+    },
+    {
+     "title": "关于爱的定义",
+     "artist": "方大同",
+     "album": "回到未来",
+     "duration": 239.1,
+     "file": "@2c0f1d/关于爱的定义.flac"
+    },
+    {
+     "title": "千纸鹤",
+     "artist": "方大同",
+     "album": "千纸鹤",
+     "duration": 246.2,
+     "file": "@2c0f1d/千纸鹤.flac"
+    },
+    {
+     "title": "南音",
+     "artist": "方大同",
+     "album": "Soulboy",
+     "duration": 215.9,
+     "file": "@2c0f1d/南音.flac"
+    },
+    {
+     "title": "听",
+     "artist": "方大同",
+     "album": "听",
+     "duration": 212.3,
+     "file": "@2c0f1d/听.flac"
+    },
+    {
+     "title": "四人游",
+     "artist": "方大同",
+     "album": "爱爱爱",
+     "duration": 228.3,
+     "file": "@2c0f1d/四人游.flac"
+    },
+    {
+     "title": "回留",
+     "artist": "方大同",
+     "album": "梦想家 The Dreamer",
+     "duration": 236.3,
+     "file": "@2c0f1d/回留.flac"
+    },
+    {
+     "title": "因为你",
+     "artist": "方大同",
+     "album": "15",
+     "duration": 224.8,
+     "file": "@2c0f1d/因为你.flac"
+    },
+    {
+     "title": "天气先生",
+     "artist": "方大同",
+     "album": "危险世界",
+     "duration": 271.5,
+     "file": "@2c0f1d/天气先生.flac"
+    },
+    {
+     "title": "好不容易",
+     "artist": "方大同",
+     "album": "15",
+     "duration": 380.0,
+     "file": "@2c0f1d/好不容易.flac"
+    },
+    {
+     "title": "小小虫",
+     "artist": "方大同",
+     "album": "橙月",
+     "duration": 240.1,
+     "file": "@2c0f1d/小小虫.flac"
+    },
+    {
+     "title": "春风吹",
+     "artist": "方大同",
+     "album": "Soulboy",
+     "duration": 200.6,
+     "file": "@2c0f1d/春风吹.flac"
+    },
+    {
+     "title": "枫叶做的风铃",
+     "artist": "方大同",
+     "album": "危险世界",
+     "duration": 226.2,
+     "file": "@2c0f1d/枫叶做的风铃.flac"
+    },
+    {
+     "title": "梦蝴蝶",
+     "artist": "方大同",
+     "album": "JTW 西游记 (Black)",
+     "duration": 262.0,
+     "file": "@2c0f1d/梦蝴蝶.flac"
+    },
+    {
+     "title": "每个人都会 (song for Cartier [Love Project])",
+     "artist": "方大同",
+     "album": "橙月",
+     "duration": 178.4,
+     "file": "@2c0f1d/每个人都会.flac"
+    },
+    {
+     "title": "爱在",
+     "artist": "方大同",
+     "album": "未来",
+     "duration": 243.7,
+     "file": "@2c0f1d/爱在.flac"
+    },
+    {
+     "title": "爱爱爱",
+     "artist": "方大同",
+     "album": "爱爱爱",
+     "duration": 213.3,
+     "file": "@2c0f1d/爱爱爱.flac"
+    },
+    {
+     "title": "特别的人",
+     "artist": "方大同",
+     "album": "危险世界",
+     "duration": 259.1,
+     "file": "@2c0f1d/特别的人.flac"
+    },
+    {
+     "title": "红豆",
+     "artist": "方大同",
+     "album": "The Soulboy Collection",
+     "duration": 236.1,
+     "file": "@2c0f1d/红豆.flac"
+    },
+    {
+     "title": "苏丽珍",
+     "artist": "方大同",
+     "album": "爱爱爱",
+     "duration": 217.1,
+     "file": "@2c0f1d/苏丽珍.flac"
+    },
+    {
+     "title": "那沙漠里的水",
+     "artist": "方大同",
+     "album": "梦想家 The Dreamer",
+     "duration": 161.0,
+     "file": "@2c0f1d/那沙漠里的水.flac"
+    },
+    {
+     "title": "麦恩莉",
+     "artist": "方大同",
+     "album": "回到未来",
+     "duration": 288.4,
+     "file": "@2c0f1d/麦恩莉.flac"
+    },
+    {
+     "title": "黑洞里",
+     "artist": "方大同",
+     "album": "橙月",
+     "duration": 213.6,
+     "file": "@2c0f1d/黑洞里.flac"
+    },
+    {
+     "title": "黑白",
+     "artist": "方大同",
+     "album": "橙月",
+     "duration": 231.6,
+     "file": "@2c0f1d/黑白.flac"
+    }
+   ]
+  },
+  {
+   "id": "artist:鹿晗",
+   "name": "鹿晗合集",
+   "desc": "鹿晗 · 29 首 · 在线试听不保存本地",
+   "songs": [
+    {
+     "title": "1.1",
+     "artist": "鹿晗",
+     "album": "1.1",
+     "duration": 208.9,
+     "file": "@2c0f1d/1.1.flac"
+    },
+    {
+     "title": "Dream All Summer (夏夜)",
+     "artist": "鹿晗",
+     "album": "Dream All Summer (夏夜)",
+     "duration": 182.7,
+     "file": "@2c0f1d/Dream All Summer (夏夜).flac"
+    },
+    {
+     "title": "01 Dream All Summer夏夜（Electropop Remix）",
+     "artist": "鹿晗",
+     "album": "Dream All Summer (夏夜) Remix",
+     "duration": 188.0,
+     "file": "@2c0f1d/Dream All Summer 夏夜 (Electropop Remix).flac"
+    },
+    {
+     "title": "Fool Me Right",
+     "artist": "鹿晗",
+     "album": "Fool Me Right",
+     "duration": 171.5,
+     "file": "@2c0f1d/Fool Me Right.flac"
+    },
+    {
+     "title": "Keep Me Alive",
+     "artist": "鹿晗",
+     "album": "Keep Me Alive",
+     "duration": 184.9,
+     "file": "@2c0f1d/Keep Me Alive - 鹿晗.flac"
+    },
+    {
+     "title": "My Sugar",
+     "artist": "鹿晗",
+     "album": "Seasons",
+     "duration": 170.6,
+     "file": "@2c0f1d/My Sugar.flac"
+    },
+    {
+     "title": "Stars With You",
+     "artist": "鹿晗",
+     "album": "Seasons",
+     "duration": 212.3,
+     "file": "@2c0f1d/Stars With You.flac"
+    },
+    {
+     "title": "一天",
+     "artist": "鹿晗",
+     "album": "一天",
+     "duration": 215.1,
+     "file": "@2c0f1d/一天.flac"
+    },
+    {
+     "title": "体会（Nature）",
+     "artist": "鹿晗",
+     "album": "π-volume.1",
+     "duration": 219.7,
+     "file": "@2c0f1d/体会 (Nature).flac"
+    },
+    {
+     "title": "勋章",
+     "artist": "鹿晗",
+     "album": "勋章",
+     "duration": 215.9,
+     "file": "@2c0f1d/勋章.flac"
+    },
+    {
+     "title": "原色 (True Colour)",
+     "artist": "鹿晗",
+     "album": "π-volume.4",
+     "duration": 228.0,
+     "file": "@2c0f1d/原色 (True Colour).flac"
+    },
+    {
+     "title": "吹吹风",
+     "artist": "鹿晗",
+     "album": "吹吹风",
+     "duration": 175.5,
+     "file": "@2c0f1d/吹吹风.flac"
+    },
+    {
+     "title": "四季",
+     "artist": "鹿晗",
+     "album": "Seasons",
+     "duration": 178.8,
+     "file": "@2c0f1d/四季 - 鹿晗.flac"
+    },
+    {
+     "title": "夜行记（Say it）",
+     "artist": "鹿晗",
+     "album": "XXVII+",
+     "duration": 208.2,
+     "file": "@2c0f1d/夜行记 (Say it) (Mai Remix).flac"
+    },
+    {
+     "title": "夜行记（Say it）",
+     "artist": "鹿晗",
+     "album": "Imagination",
+     "duration": 199.4,
+     "file": "@2c0f1d/夜行记 (Say it).flac"
+    },
+    {
+     "title": "微白城市",
+     "artist": "鹿晗",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/微白城市.mp3"
+    },
+    {
+     "title": "心率",
+     "artist": "鹿晗",
+     "album": "Xxvii+",
+     "duration": 220.1,
+     "file": "@2c0f1d/心率 (Like a dream).flac"
+    },
+    {
+     "title": "我们的明天",
+     "artist": "鹿晗",
+     "album": "重返20岁 电影原声带",
+     "duration": 232.1,
+     "file": "@2c0f1d/我们的明天.flac"
+    },
+    {
+     "title": "敏感 (Sensitive-AM)",
+     "artist": "鹿晗",
+     "album": "π-volume.4",
+     "duration": 208.7,
+     "file": "@2c0f1d/敏感 (Sensitive-AM).flac"
+    },
+    {
+     "title": "敏感 (Sensitive-PM)",
+     "artist": "鹿晗",
+     "album": "π-volume.4",
+     "duration": 217.7,
+     "file": "@2c0f1d/敏感 (Sensitive-PM).flac"
+    },
+    {
+     "title": "时差（On call）",
+     "artist": "鹿晗",
+     "album": "Imagination",
+     "duration": 199.5,
+     "file": "@2c0f1d/时差 (On call).flac"
+    },
+    {
+     "title": "晚风",
+     "artist": "鹿晗",
+     "album": "晚风",
+     "duration": 185.1,
+     "file": "@2c0f1d/晚风.flac"
+    },
+    {
+     "title": "某時某刻",
+     "artist": "鹿晗",
+     "album": "Xperience",
+     "duration": 237.7,
+     "file": "@2c0f1d/某时某刻 Catch me when I fall.flac"
+    },
+    {
+     "title": "梦",
+     "artist": "鹿晗",
+     "album": "梦",
+     "duration": 182.9,
+     "file": "@2c0f1d/梦.flac"
+    },
+    {
+     "title": "致爱 Your Song",
+     "artist": "鹿晗",
+     "album": "致爱 Your Song",
+     "duration": 193.4,
+     "file": "@2c0f1d/致爱 Your Song.flac"
+    },
+    {
+     "title": "触发（Set it off）",
+     "artist": "鹿晗",
+     "album": "XXVII+",
+     "duration": 189.3,
+     "file": "@2c0f1d/触发（Set it off） (Goldchild Remix).flac"
+    },
+    {
+     "title": "诺言",
+     "artist": "鹿晗",
+     "album": "诺言",
+     "duration": 192.0,
+     "file": "@2c0f1d/诺言.flac"
+    },
+    {
+     "title": "追梦赤子心",
+     "artist": "鹿晗",
+     "album": "追梦赤子心",
+     "duration": 296.5,
+     "file": "@2c0f1d/追梦赤子心.flac"
+    },
+    {
+     "title": "风吹过 (Gone With The Wind)",
+     "artist": "鹿晗",
+     "album": "风吹过",
+     "duration": 189.0,
+     "file": "@2c0f1d/风吹过 (Gone With The Wind).flac"
+    }
+   ]
+  },
+  {
+   "id": "artist:林俊杰",
+   "name": "林俊杰合集",
+   "desc": "林俊杰 · 28 首 · 在线试听不保存本地",
+   "songs": [
+    {
+     "title": "Always Online",
+     "artist": "林俊杰",
+     "album": "JJ陆",
+     "duration": 225.0,
+     "file": "@2c0f1d/Always Online.flac"
+    },
+    {
+     "title": "Love U U",
+     "artist": "林俊杰",
+     "album": "学不会",
+     "duration": 219.5,
+     "file": "@2c0f1d/Love U U.flac"
+    },
+    {
+     "title": "Too Bad",
+     "artist": "林俊杰",
+     "album": "和自己对话 From M.E. To Myself",
+     "duration": 260.2,
+     "file": "@2c0f1d/Too Bad.flac"
+    },
+    {
+     "title": "一定会",
+     "artist": "林俊杰",
+     "album": "一定会/After The Rain",
+     "duration": 207.3,
+     "file": "@2c0f1d/一定会.flac"
+    },
+    {
+     "title": "不流泪的机场",
+     "artist": "林俊杰",
+     "album": "西界",
+     "duration": 288.0,
+     "file": "@2c0f1d/不流泪的机场.flac"
+    },
+    {
+     "title": "关键词",
+     "artist": "林俊杰",
+     "album": "和自己对话 From M.E. To Myself",
+     "duration": 210.3,
+     "file": "@2c0f1d/关键词.flac"
+    },
+    {
+     "title": "圣所",
+     "artist": "林俊杰",
+     "album": "伟大的渺小",
+     "duration": 229.5,
+     "file": "@2c0f1d/圣所.flac"
+    },
+    {
+     "title": "就是我",
+     "artist": "林俊杰",
+     "album": "乐行者",
+     "duration": 194.3,
+     "file": "@2c0f1d/就是我.flac"
+    },
+    {
+     "title": "忘记",
+     "artist": "林俊杰",
+     "album": "音乐进化全过程",
+     "duration": 236.7,
+     "file": "@2c0f1d/忘记 (Live).flac"
+    },
+    {
+     "title": "愿与愁",
+     "artist": "林俊杰",
+     "album": "重拾_快乐",
+     "duration": 231.6,
+     "file": "@2c0f1d/愿与愁.flac"
+    },
+    {
+     "title": "我對緣分小心翼翼 (劇集《逐玉》主題曲)",
+     "artist": "林俊杰",
+     "album": "我對緣分小心翼翼 (劇集《逐玉》主題曲)",
+     "duration": 282.3,
+     "file": "@2c0f1d/我对缘分小心翼翼.flac"
+    },
+    {
+     "title": "掉了",
+     "artist": "林俊杰",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/掉了.mp3"
+    },
+    {
+     "title": "暂时的记号",
+     "artist": "林俊杰",
+     "album": "幸存者 Drifter",
+     "duration": 253.4,
+     "file": "@2c0f1d/暂时的记号.flac"
+    },
+    {
+     "title": "杀手",
+     "artist": "林俊杰",
+     "album": "西界",
+     "duration": 293.9,
+     "file": "@2c0f1d/杀手.flac"
+    },
+    {
+     "title": "江南",
+     "artist": "林俊杰",
+     "album": "第二天堂",
+     "duration": 267.9,
+     "file": "@2c0f1d/江南.flac"
+    },
+    {
+     "title": "独舞",
+     "artist": "林俊杰",
+     "album": "和自己对话 From M.E. To Myself",
+     "duration": 215.5,
+     "file": "@2c0f1d/独舞.flac"
+    },
+    {
+     "title": "生生",
+     "artist": "林俊杰",
+     "album": "新地球",
+     "duration": 258.4,
+     "file": "@2c0f1d/生生.flac"
+    },
+    {
+     "title": "瞬间的瞬间",
+     "artist": "林俊杰",
+     "album": "瞬间的瞬间",
+     "duration": 300.5,
+     "file": "@2c0f1d/瞬间的瞬间.flac"
+    },
+    {
+     "title": "离开的那一些",
+     "artist": "林俊杰",
+     "album": "幸存者 Drifter",
+     "duration": 277.1,
+     "file": "@2c0f1d/离开的那一些.flac"
+    },
+    {
+     "title": "美人鱼",
+     "artist": "林俊杰",
+     "album": "第二天堂",
+     "duration": 254.0,
+     "file": "@2c0f1d/美人鱼.flac"
+    },
+    {
+     "title": "自由不变",
+     "artist": "林俊杰",
+     "album": "西界",
+     "duration": 270.0,
+     "file": "@2c0f1d/自由不变.flac"
+    },
+    {
+     "title": "茉莉雨",
+     "artist": "林俊杰",
+     "album": "新地球",
+     "duration": 256.5,
+     "file": "@2c0f1d/茉莉雨.flac"
+    },
+    {
+     "title": "街道",
+     "artist": "林俊杰",
+     "album": "JJ陆",
+     "duration": 242.2,
+     "file": "@2c0f1d/街道.flac"
+    },
+    {
+     "title": "被风吹过的夏天",
+     "artist": "林俊杰",
+     "album": "海蝶夯之唱响世界",
+     "duration": 255.9,
+     "file": "@2c0f1d/被风吹过的夏天.flac"
+    },
+    {
+     "title": "西界",
+     "artist": "林俊杰",
+     "album": "西界",
+     "duration": 295.0,
+     "file": "@2c0f1d/西界.flac"
+    },
+    {
+     "title": "谢幕",
+     "artist": "林俊杰",
+     "album": "谢幕",
+     "duration": 243.9,
+     "file": "@2c0f1d/谢幕.flac"
+    },
+    {
+     "title": "起风了（Live）",
+     "artist": "林俊杰",
+     "album": "歌曲合辑",
+     "duration": 0.0,
+     "file": "@2c0f1d/起风了 (2019圣所2.0世界巡回演唱会青岛站).mp3"
+    },
+    {
+     "title": "黑夜问白天",
+     "artist": "林俊杰",
+     "album": "黑夜问白天",
+     "duration": 292.1,
+     "file": "@2c0f1d/黑夜问白天.flac"
+    }
+   ]
+  },
+  {
+   "id": "artist:G.E.M. 邓紫棋",
+   "name": "G.E.M. 邓紫棋合集",
+   "desc": "G.E.M. 邓紫棋 · 27 首 · 在线试听不保存本地",
+   "songs": [
+    {
+     "title": "Where Did U Go",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "G.E.M.",
+     "duration": 234.8,
+     "file": "@2c0f1d/Where Did U Go.flac"
+    },
+    {
+     "title": "一路逆风",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "新的心跳",
+     "duration": 0.0,
+     "file": "@2c0f1d/一路逆风 - G.E.M. 邓紫棋.ogg"
+    },
+    {
+     "title": "倒数",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "另一个童话",
+     "duration": 229.3,
+     "file": "@2c0f1d/倒数.flac"
+    },
+    {
+     "title": "光年之外",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "光年之外",
+     "duration": 235.5,
+     "file": "@2c0f1d/光年之外.flac"
+    },
+    {
+     "title": "再见",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "新的心跳",
+     "duration": 206.1,
+     "file": "@2c0f1d/再见.flac"
+    },
+    {
+     "title": "写不完的温柔",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "18...",
+     "duration": 238.9,
+     "file": "@2c0f1d/写不完的温柔.flac"
+    },
+    {
+     "title": "冰河时代",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "启示录",
+     "duration": 210.8,
+     "file": "@2c0f1d/冰河时代.flac"
+    },
+    {
+     "title": "另一个童话",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "另一个童话",
+     "duration": 183.4,
+     "file": "@2c0f1d/另一个童话.flac"
+    },
+    {
+     "title": "唯一",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "T.I.M.E.",
+     "duration": 253.7,
+     "file": "@2c0f1d/唯一.flac"
+    },
+    {
+     "title": "喜欢你",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "喜欢你",
+     "duration": 239.0,
+     "file": "@2c0f1d/喜欢你.flac"
+    },
+    {
+     "title": "回忆的沙漏",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "G.E.M.",
+     "duration": 233.5,
+     "file": "@2c0f1d/回忆的沙漏.flac"
+    },
+    {
+     "title": "多远都要在一起",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "多远都要在一起",
+     "duration": 217.7,
+     "file": "@2c0f1d/多远都要在一起.flac"
+    },
+    {
+     "title": "天空没有极限",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "启示录",
+     "duration": 279.7,
+     "file": "@2c0f1d/天空没有极限.flac"
+    },
+    {
+     "title": "好想好想你",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "摩天动物园",
+     "duration": 204.1,
+     "file": "@2c0f1d/好想好想你.flac"
+    },
+    {
+     "title": "存在",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "我是歌手第二季 第2期",
+     "duration": 248.0,
+     "file": "@2c0f1d/存在 (Live).flac"
+    },
+    {
+     "title": "孤独",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "孤独",
+     "duration": 230.8,
+     "file": "@2c0f1d/孤独.flac"
+    },
+    {
+     "title": "我的秘密",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "My Secret",
+     "duration": 252.1,
+     "file": "@2c0f1d/我的秘密.flac"
+    },
+    {
+     "title": "摩天动物园",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "摩天动物园",
+     "duration": 270.7,
+     "file": "@2c0f1d/摩天动物园 - 83738402.flac"
+    },
+    {
+     "title": "来自天堂的魔鬼",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "新的心跳",
+     "duration": 245.5,
+     "file": "@2c0f1d/来自天堂的魔鬼.flac"
+    },
+    {
+     "title": "桃花诺",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "上古情歌 电视剧原声带",
+     "duration": 219.8,
+     "file": "@2c0f1d/桃花诺.flac"
+    },
+    {
+     "title": "泡沫",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "Xposed",
+     "duration": 258.9,
+     "file": "@2c0f1d/泡沫.flac"
+    },
+    {
+     "title": "爱你A.I.N.Y.2017",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "爱你A.I.N.Y.2017",
+     "duration": 241.0,
+     "file": "@2c0f1d/爱你 A.I.N.Y. 2017.flac"
+    },
+    {
+     "title": "盲点",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "新的心跳",
+     "duration": 226.8,
+     "file": "@2c0f1d/盲点.flac"
+    },
+    {
+     "title": "睡公主",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "睡公主",
+     "duration": 0.0,
+     "file": "@2c0f1d/睡公主 - G.E.M. 邓紫棋.ogg"
+    },
+    {
+     "title": "红蔷薇白玫瑰",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "红蔷薇白玫瑰",
+     "duration": 282.9,
+     "file": "@2c0f1d/红蔷薇白玫瑰.flac"
+    },
+    {
+     "title": "透明",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "摩天动物园",
+     "duration": 217.3,
+     "file": "@2c0f1d/透明.flac"
+    },
+    {
+     "title": "龙卷风",
+     "artist": "G.E.M. 邓紫棋",
+     "album": "龙卷风",
+     "duration": 248.9,
+     "file": "@2c0f1d/龙卷风.flac"
+    }
+   ]
+  },
+  {
+   "id": "artist:汪苏泷",
+   "name": "汪苏泷合集",
+   "desc": "汪苏泷 · 27 首 · 在线试听不保存本地",
+   "songs": [
+    {
+     "title": "一笑倾城",
+     "artist": "汪苏泷",
+     "album": "微微一笑很倾城 电视剧原声带",
+     "duration": 231.9,
+     "file": "@2c0f1d/一笑倾城.flac"
+    },
+    {
+     "title": "万有引力",
+     "artist": "汪苏泷",
+     "album": "万有引力",
+     "duration": 245.6,
+     "file": "@2c0f1d/万有引力.flac"
+    },
+    {
+     "title": "三国杀",
+     "artist": "汪苏泷",
+     "album": "汪苏泷原创合集",
+     "duration": 227.7,
+     "file": "@2c0f1d/三国杀.flac"
+    },
+    {
+     "title": "不分手的恋爱",
+     "artist": "汪苏泷",
+     "album": "好安静",
+     "duration": 205.7,
+     "file": "@2c0f1d/不分手的恋爱.flac"
+    },
+    {
+     "title": "像晴天像雨天",
+     "artist": "汪苏泷",
+     "album": "像晴天像雨天 (电视剧《难哄》心动曲)",
+     "duration": 236.6,
+     "file": "@2c0f1d/像晴天像雨天.flac"
+    },
+    {
+     "title": "全城热恋",
+     "artist": "汪苏泷",
+     "album": "21世纪罗曼史",
+     "duration": 254.9,
+     "file": "@2c0f1d/全城热恋.flac"
+    },
+    {
+     "title": "剑魂",
+     "artist": "汪苏泷",
+     "album": "剑魂",
+     "duration": 214.8,
+     "file": "@2c0f1d/剑魂.flac"
+    },
+    {
+     "title": "古怪",
+     "artist": "汪苏泷",
+     "album": "我是唱作人 第2期",
+     "duration": 252.4,
+     "file": "@2c0f1d/古怪 (Live).flac"
+    },
+    {
+     "title": "后会无期",
+     "artist": "汪苏泷",
+     "album": "不良少年",
+     "duration": 211.8,
+     "file": "@2c0f1d/后会无期.flac"
+    },
+    {
+     "title": "小星星",
+     "artist": "汪苏泷",
+     "album": "汪苏泷原创合集",
+     "duration": 196.9,
+     "file": "@2c0f1d/小星星.flac"
+    },
+    {
+     "title": "巴赫旧约",
+     "artist": "汪苏泷",
+     "album": "汪苏泷原创合集",
+     "duration": 227.3,
+     "file": "@2c0f1d/巴赫旧约.flac"
+    },
+    {
+     "title": "年轮",
+     "artist": "汪苏泷",
+     "album": "花千骨 电视剧原声带",
+     "duration": 245.8,
+     "file": "@2c0f1d/年轮.flac"
+    },
+    {
+     "title": "心门",
+     "artist": "汪苏泷",
+     "album": "心门",
+     "duration": 205.0,
+     "file": "@2c0f1d/心门.flac"
+    },
+    {
+     "title": "我想念",
+     "artist": "汪苏泷",
+     "album": "我想念",
+     "duration": 224.5,
+     "file": "@2c0f1d/我想念.flac"
+    },
+    {
+     "title": "晴",
+     "artist": "汪苏泷",
+     "album": "传世乐章",
+     "duration": 250.9,
+     "file": "@2c0f1d/晴.flac"
+    },
+    {
+     "title": "有点甜",
+     "artist": "汪苏泷",
+     "album": "万有引力",
+     "duration": 235.2,
+     "file": "@2c0f1d/有点甜.flac"
+    },
+    {
+     "title": "桃花扇",
+     "artist": "汪苏泷",
+     "album": "万有引力",
+     "duration": 257.3,
+     "file": "@2c0f1d/桃花扇.flac"
+    },
+    {
+     "title": "眼泪落下之前",
+     "artist": "汪苏泷",
+     "album": "眼泪落下之前",
+     "duration": 262.2,
+     "file": "@2c0f1d/眼泪落下之前.flac"
+    },
+    {
+     "title": "第一首情歌",
+     "artist": "汪苏泷",
+     "album": "汪苏泷原创合集",
+     "duration": 276.3,
+     "file": "@2c0f1d/第一首情歌.flac"
+    },
+    {
+     "title": "等不到你",
+     "artist": "汪苏泷",
+     "album": "弗斯特",
+     "duration": 207.3,
+     "file": "@2c0f1d/等不到你.flac"
+    },
+    {
+     "title": "耿",
+     "artist": "汪苏泷",
+     "album": "耿",
+     "duration": 269.3,
+     "file": "@2c0f1d/耿.flac"
+    },
+    {
+     "title": "苦笑",
+     "artist": "汪苏泷",
+     "album": "好安静",
+     "duration": 245.9,
+     "file": "@2c0f1d/苦笑.flac"
+    },
+    {
+     "title": "茉莉",
+     "artist": "汪苏泷",
+     "album": "登陆计划",
+     "duration": 250.9,
+     "file": "@2c0f1d/茉莉.flac"
+    },
+    {
+     "title": "银河",
+     "artist": "汪苏泷",
+     "album": "登陆计划",
+     "duration": 300.8,
+     "file": "@2c0f1d/银河.flac"
+    },
+    {
+     "title": "闪耀",
+     "artist": "汪苏泷",
+     "album": "闪耀",
+     "duration": 192.2,
+     "file": "@2c0f1d/闪耀.flac"
+    },
+    {
+     "title": "雨天",
+     "artist": "汪苏泷",
+     "album": "繁星四月 电视剧原声带",
+     "duration": 274.9,
+     "file": "@2c0f1d/雨天 - 汪苏泷.flac"
+    },
+    {
+     "title": "风度",
+     "artist": "汪苏泷",
+     "album": "万有引力",
+     "duration": 224.9,
+     "file": "@2c0f1d/风度.flac"
+    }
+   ]
+  },
+  {
+   "id": "artist:MC 张天赋",
+   "name": "MC 张天赋合集",
+   "desc": "MC 张天赋 · 23 首 · 在线试听不保存本地",
+   "songs": [
+    {
+     "title": "Frenemy",
+     "artist": "MC 张天赋",
+     "album": "Frenemy",
+     "duration": 235.3,
+     "file": "@2c0f1d/Frenemy.flac"
+    },
+    {
+     "title": "How Many Times",
+     "artist": "MC 张天赋",
+     "album": "Have A Good Time",
+     "duration": 229.1,
+     "file": "@2c0f1d/How Many Times.flac"
+    },
+    {
+     "title": "一百个未老先衰的方法",
+     "artist": "MC 张天赋",
+     "album": "一百个未老先衰的方法",
+     "duration": 253.8,
+     "file": "@2c0f1d/一百个未老先衰的方法.flac"
+    },
+    {
+     "title": "七点半钟的阳光",
+     "artist": "MC 张天赋",
+     "album": "TREBLE",
+     "duration": 251.9,
+     "file": "@2c0f1d/七点半钟的阳光.flac"
+    },
+    {
+     "title": "与我无关",
+     "artist": "MC 张天赋",
+     "album": "与我无关",
+     "duration": 205.8,
+     "file": "@2c0f1d/与我无关.flac"
+    },
+    {
+     "title": "世一",
+     "artist": "MC 张天赋",
+     "album": "世一",
+     "duration": 263.1,
+     "file": "@2c0f1d/世一.flac"
+    },
+    {
+     "title": "乖乖报到",
+     "artist": "MC 张天赋",
+     "album": "This is MC (Explicit)",
+     "duration": 218.4,
+     "file": "@2c0f1d/乖乖报到.flac"
+    },
+    {
+     "title": "反对无效",
+     "artist": "MC 张天赋",
+     "album": "反对无效",
+     "duration": 228.8,
+     "file": "@2c0f1d/反对无效.flac"
+    },
+    {
+     "title": "只限成人入场",
+     "artist": "MC 张天赋",
+     "album": "This is MC (Explicit)",
+     "duration": 203.0,
+     "file": "@2c0f1d/只限成人入场.flac"
+    },
+    {
+     "title": "小心地滑",
+     "artist": "MC 张天赋",
+     "album": "小心地滑",
+     "duration": 239.3,
+     "file": "@2c0f1d/小心地滑.flac"
+    },
+    {
+     "title": "小心碰头",
+     "artist": "MC 张天赋",
+     "album": "小心碰头",
+     "duration": 257.6,
+     "file": "@2c0f1d/小心碰头.flac"
+    },
+    {
+     "title": "抽",
+     "artist": "MC 张天赋",
+     "album": "抽",
+     "duration": 242.8,
+     "file": "@2c0f1d/抽.flac"
+    },
+    {
+     "title": "时候不早",
+     "artist": "MC 张天赋",
+     "album": "时候不早",
+     "duration": 220.9,
+     "file": "@2c0f1d/时候不早.flac"
+    },
+    {
+     "title": "最低保障",
+     "artist": "MC 张天赋",
+     "album": "This is MC (Explicit)",
+     "duration": 241.1,
+     "file": "@2c0f1d/最低保障.flac"
+    },
+    {
+     "title": "永久损毁",
+     "artist": "MC 张天赋",
+     "album": "永久损毁",
+     "duration": 232.0,
+     "file": "@2c0f1d/永久损毁.flac"
+    },
+    {
+     "title": "百万大道",
+     "artist": "MC 张天赋",
+     "album": "百万大道",
+     "duration": 164.4,
+     "file": "@2c0f1d/百万大道.flac"
+    },
+    {
+     "title": "笔友",
+     "artist": "MC 张天赋",
+     "album": "笔友 (电影《我谈的那场恋爱》主题曲)",
+     "duration": 260.8,
+     "file": "@2c0f1d/笔友.flac"
+    },
+    {
+     "title": "老派约会之必要",
+     "artist": "MC 张天赋",
+     "album": "老派约会之必要",
+     "duration": 224.0,
+     "file": "@2c0f1d/老派约会之必要.flac"
+    },
+    {
+     "title": "花海",
+     "artist": "MC 张天赋",
+     "album": "花海",
+     "duration": 177.6,
+     "file": "@2c0f1d/花海.flac"
+    },
+    {
+     "title": "记忆棉",
+     "artist": "MC 张天赋",
+     "album": "记忆棉",
+     "duration": 273.4,
+     "file": "@2c0f1d/记忆棉.flac"
+    },
+    {
+     "title": "说谎者",
+     "artist": "MC 张天赋",
+     "album": "说谎者",
+     "duration": 249.1,
+     "file": "@2c0f1d/说谎者.flac"
+    },
+    {
+     "title": "隔墙有耳",
+     "artist": "MC 张天赋",
+     "album": "TREBLE",
+     "duration": 221.7,
+     "file": "@2c0f1d/隔墙有耳.flac"
+    },
+    {
+     "title": "饥饿游戏",
+     "artist": "MC 张天赋",
+     "album": "",
+     "duration": 0.0,
+     "file": "@2c0f1d/饥饿游戏.mp3"
+    }
+   ]
+  },
+  {
+   "id": "artist:许嵩",
+   "name": "许嵩合集",
+   "desc": "许嵩 · 20 首 · 在线试听不保存本地",
+   "songs": [
+    {
+     "title": "千百度",
+     "artist": "许嵩",
+     "album": "网络情歌十大才子",
+     "duration": 225.7,
+     "file": "@2c0f1d/千百度.flac"
+    },
+    {
+     "title": "半城烟沙",
+     "artist": "许嵩",
+     "album": "半城烟沙",
+     "duration": 292.6,
+     "file": "@2c0f1d/半城烟沙.flac"
+    },
+    {
+     "title": "天龙八部之宿敌",
+     "artist": "许嵩",
+     "album": "天龙八部之宿敌",
+     "duration": 264.3,
+     "file": "@2c0f1d/天龙八部之宿敌.flac"
+    },
+    {
+     "title": "如果当时",
+     "artist": "许嵩",
+     "album": "自定义",
+     "duration": 316.2,
+     "file": "@2c0f1d/如果当时.flac"
+    },
+    {
+     "title": "如约而至",
+     "artist": "许嵩",
+     "album": "寻宝游戏",
+     "duration": 255.7,
+     "file": "@2c0f1d/如约而至.flac"
+    },
+    {
+     "title": "幻听",
+     "artist": "许嵩",
+     "album": "梦游计",
+     "duration": 273.2,
+     "file": "@2c0f1d/幻听.flac"
+    },
+    {
+     "title": "庐州月",
+     "artist": "许嵩",
+     "album": "寻雾启示",
+     "duration": 255.5,
+     "file": "@2c0f1d/庐州月.flac"
+    },
+    {
+     "title": "想象之中",
+     "artist": "许嵩",
+     "album": "苏格拉没有底",
+     "duration": 249.8,
+     "file": "@2c0f1d/想象之中.flac"
+    },
+    {
+     "title": "拆东墙",
+     "artist": "许嵩",
+     "album": "苏格拉没有底",
+     "duration": 259.3,
+     "file": "@2c0f1d/拆东墙.flac"
+    },
+    {
+     "title": "断桥残雪",
+     "artist": "许嵩",
+     "album": "许嵩早期单曲集",
+     "duration": 227.2,
+     "file": "@2c0f1d/断桥残雪.flac"
+    },
+    {
+     "title": "明智之举",
+     "artist": "许嵩",
+     "album": "寻宝游戏",
+     "duration": 267.1,
+     "file": "@2c0f1d/明智之举.flac"
+    },
+    {
+     "title": "最佳歌手",
+     "artist": "许嵩",
+     "album": "最佳歌手",
+     "duration": 267.8,
+     "file": "@2c0f1d/最佳歌手.flac"
+    },
+    {
+     "title": "有何不可",
+     "artist": "许嵩",
+     "album": "自定义",
+     "duration": 241.8,
+     "file": "@2c0f1d/有何不可.flac"
+    },
+    {
+     "title": "清明雨上",
+     "artist": "许嵩",
+     "album": "自定义",
+     "duration": 219.9,
+     "file": "@2c0f1d/清明雨上.flac"
+    },
+    {
+     "title": "灰色头像",
+     "artist": "许嵩",
+     "album": "寻雾启示",
+     "duration": 289.9,
+     "file": "@2c0f1d/灰色头像.flac"
+    },
+    {
+     "title": "玫瑰花的葬礼",
+     "artist": "许嵩",
+     "album": "V",
+     "duration": 258.9,
+     "file": "@2c0f1d/玫瑰花的葬礼.flac"
+    },
+    {
+     "title": "素颜",
+     "artist": "许嵩",
+     "album": "素颜",
+     "duration": 238.5,
+     "file": "@2c0f1d/素颜.flac"
+    },
+    {
+     "title": "认错",
+     "artist": "许嵩",
+     "album": "自定义",
+     "duration": 275.9,
+     "file": "@2c0f1d/认错.flac"
+    },
+    {
+     "title": "雅俗共赏",
+     "artist": "许嵩",
+     "album": "雅俗共赏",
+     "duration": 249.6,
+     "file": "@2c0f1d/雅俗共赏.flac"
+    },
+    {
+     "title": "飞蛾",
+     "artist": "许嵩",
+     "album": "海雷. 情歌情书",
+     "duration": 0.0,
+     "file": "@2c0f1d/飞蛾.mp3"
+    }
+   ]
+  },
+  {
+   "id": "artist:刘瑞琦",
+   "name": "刘瑞琦合集",
+   "desc": "刘瑞琦 · 17 首 · 在线试听不保存本地",
+   "songs": [
+    {
+     "title": "Favorite Song",
+     "artist": "刘瑞琦",
+     "album": "琦遇记",
+     "duration": 303.2,
+     "file": "@2c0f1d/Favorite Song.flac"
+    },
+    {
+     "title": "Mr.J",
+     "artist": "刘瑞琦",
+     "album": "琦遇记",
+     "duration": 229.4,
+     "file": "@2c0f1d/Mr.J.flac"
+    },
+    {
+     "title": "三度和弦",
+     "artist": "刘瑞琦",
+     "album": "早安，琦",
+     "duration": 182.1,
+     "file": "@2c0f1d/三度和弦.flac"
+    },
+    {
+     "title": "临床治疗",
+     "artist": "刘瑞琦",
+     "album": "晚安，琦",
+     "duration": 231.2,
+     "file": "@2c0f1d/临床治疗.flac"
+    },
+    {
+     "title": "圣诞夜的站台",
+     "artist": "刘瑞琦",
+     "album": "圣诞夜的站台",
+     "duration": 219.1,
+     "file": "@2c0f1d/圣诞夜的站台.flac"
+    },
+    {
+     "title": "定格",
+     "artist": "刘瑞琦",
+     "album": "定格",
+     "duration": 221.2,
+     "file": "@2c0f1d/定格.flac"
+    },
+    {
+     "title": "房间",
+     "artist": "刘瑞琦",
+     "album": "私房歌",
+     "duration": 265.8,
+     "file": "@2c0f1d/房间.flac"
+    },
+    {
+     "title": "晚安",
+     "artist": "刘瑞琦",
+     "album": "晚安，琦",
+     "duration": 237.2,
+     "file": "@2c0f1d/晚安.flac"
+    },
+    {
+     "title": "来不及",
+     "artist": "刘瑞琦",
+     "album": "晚安，琦",
+     "duration": 258.9,
+     "file": "@2c0f1d/来不及.flac"
+    },
+    {
+     "title": "歌路",
+     "artist": "刘瑞琦",
+     "album": "早安，琦",
+     "duration": 217.1,
+     "file": "@2c0f1d/歌路.flac"
+    },
+    {
+     "title": "温暖的房间",
+     "artist": "刘瑞琦",
+     "album": "温暖的房间",
+     "duration": 211.8,
+     "file": "@2c0f1d/温暖的房间.flac"
+    },
+    {
+     "title": "玩笑",
+     "artist": "刘瑞琦",
+     "album": "私房歌",
+     "duration": 227.9,
+     "file": "@2c0f1d/玩笑.flac"
+    },
+    {
+     "title": "离开的借口",
+     "artist": "刘瑞琦",
+     "album": "离开的借口",
+     "duration": 282.9,
+     "file": "@2c0f1d/离开的借口.flac"
+    },
+    {
+     "title": "过去未来",
+     "artist": "刘瑞琦",
+     "album": "晚安，琦",
+     "duration": 253.1,
+     "file": "@2c0f1d/过去未来.flac"
+    },
+    {
+     "title": "遗憾的温度",
+     "artist": "刘瑞琦",
+     "album": "早安，琦",
+     "duration": 186.2,
+     "file": "@2c0f1d/遗憾的温度.flac"
+    },
+    {
+     "title": "零碎",
+     "artist": "刘瑞琦",
+     "album": "晚安，琦",
+     "duration": 265.8,
+     "file": "@2c0f1d/零碎.flac"
+    },
+    {
+     "title": "青春留言",
+     "artist": "刘瑞琦",
+     "album": "青春留言",
+     "duration": 214.7,
+     "file": "@2c0f1d/青春留言.flac"
+    }
+   ]
+  },
+  {
+   "id": "artist:A-Lin",
+   "name": "A-Lin合集",
+   "desc": "A-Lin · 10 首 · 在线试听不保存本地",
+   "songs": [
+    {
+     "title": "P.S.我爱你",
+     "artist": "A-Lin",
+     "album": "天生歌姬",
+     "duration": 255.7,
+     "file": "@2c0f1d/P.S.我爱你.flac"
+    },
+    {
+     "title": "天若有情",
+     "artist": "A-Lin",
+     "album": "天若有情",
+     "duration": 257.3,
+     "file": "@2c0f1d/天若有情.flac"
+    },
+    {
+     "title": "幸福了 然后呢",
+     "artist": "A-Lin",
+     "album": "幸福了 然后呢",
+     "duration": 307.7,
+     "file": "@2c0f1d/幸福了 然后呢.flac"
+    },
+    {
+     "title": "拿走了什么",
+     "artist": "A-Lin",
+     "album": "罪恶感",
+     "duration": 295.2,
+     "file": "@2c0f1d/拿走了什么.flac"
+    },
+    {
+     "title": "挚友",
+     "artist": "A-Lin",
+     "album": "LINK",
+     "duration": 319.0,
+     "file": "@2c0f1d/挚友.flac"
+    },
+    {
+     "title": "无人知晓的我",
+     "artist": "A-Lin",
+     "album": "A-LIN同名专辑",
+     "duration": 213.2,
+     "file": "@2c0f1d/无人知晓的我.flac"
+    },
+    {
+     "title": "有一种悲伤",
+     "artist": "A-Lin",
+     "album": "有一种悲伤",
+     "duration": 237.0,
+     "file": "@2c0f1d/有一种悲伤.flac"
+    },
+    {
+     "title": "爱，请问怎么走",
+     "artist": "A-Lin",
+     "album": "爱 请问怎么走",
+     "duration": 268.3,
+     "file": "@2c0f1d/爱，请问怎么走.flac"
+    },
+    {
+     "title": "现在我很幸福",
+     "artist": "A-Lin",
+     "album": "以前，以后",
+     "duration": 238.7,
+     "file": "@2c0f1d/现在我很幸福.flac"
+    },
+    {
+     "title": "给我一个理由忘记",
+     "artist": "A-Lin",
+     "album": "寂寞不痛",
+     "duration": 285.5,
+     "file": "@2c0f1d/给我一个理由忘记.flac"
+    }
+   ]
+  },
+  {
+   "id": "artist:梁静茹",
+   "name": "梁静茹合集",
+   "desc": "梁静茹 · 8 首 · 在线试听不保存本地",
+   "songs": [
+    {
+     "title": "会呼吸的痛",
+     "artist": "梁静茹",
+     "album": "崇拜",
+     "duration": 273.0,
+     "file": "@2c0f1d/会呼吸的痛.flac"
+    },
+    {
+     "title": "勇气",
+     "artist": "梁静茹",
+     "album": "勇气",
+     "duration": 239.3,
+     "file": "@2c0f1d/勇气.flac"
+    },
+    {
+     "title": "天灯",
+     "artist": "梁静茹",
+     "album": "靜茹 & 情歌 別再为他流泪",
+     "duration": 241.3,
+     "file": "@2c0f1d/天灯.flac"
+    },
+    {
+     "title": "小手拉大手",
+     "artist": "梁静茹",
+     "album": "亲亲",
+     "duration": 246.6,
+     "file": "@2c0f1d/小手拉大手.flac"
+    },
+    {
+     "title": "情歌",
+     "artist": "梁静茹",
+     "album": "靜茹 & 情歌 別再为他流泪",
+     "duration": 260.1,
+     "file": "@2c0f1d/情歌.flac"
+    },
+    {
+     "title": "慢冷",
+     "artist": "梁静茹",
+     "album": "我好吗？－太阳如常升起",
+     "duration": 289.6,
+     "file": "@2c0f1d/慢冷.flac"
+    },
+    {
+     "title": "无条件为你",
+     "artist": "梁静茹",
+     "album": "闪亮的星",
+     "duration": 263.8,
+     "file": "@2c0f1d/无条件为你.flac"
+    },
+    {
+     "title": "爱久见人心",
+     "artist": "梁静茹",
+     "album": "中国音乐电视",
+     "duration": 296.6,
+     "file": "@2c0f1d/爱久见人心.flac"
+    }
+   ]
+  }
+ ]
+}
