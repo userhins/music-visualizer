@@ -2,6 +2,7 @@
 // 导入手机本地歌曲 → 解析元数据 → IndexedDB 存储 → 离线播放、歌词、歌单、均衡器
 
 import { parseAudioFile, parseLrc, isAudioFile, isLrcFile, baseName } from './audio-meta.js';
+import { listZipEntries, zipEntryBlob } from './zip.js';
 import {
   openDB, dbGet, dbPut, dbDel, dbGetAll, dbClear, dbBulkPut, dbBulkDel,
 } from './db.js';
@@ -975,7 +976,7 @@ async function processAudio(it, lrcByPath, lrcByBase) {
 
   const dir = path.includes('/') ? path.slice(0, path.lastIndexOf('/') + 1) : '';
   const bn = baseName(path);
-  const lrcFile = lrcByPath.get(dir + bn) || lrcByBase.get(bn);
+  const lrcFile = lrcByPath.get((dir + bn).toLowerCase()) || lrcByBase.get(bn.toLowerCase());
   let lyricRec = null;
   if (lrcFile) {
     try {
@@ -1029,8 +1030,8 @@ async function importFileList(rawItems) {
     if (isAudioFile(it.path)) { audios.push(it); continue; }
     if (isLrcFile(it.path)) {
       const dir = it.path.includes('/') ? it.path.slice(0, it.path.lastIndexOf('/') + 1) : '';
-      const bn = baseName(it.path);
-      lrcByPath.set(dir + bn, it.file);
+      const bn = baseName(it.path).toLowerCase();
+      lrcByPath.set((dir + bn).toLowerCase(), it.file);
       if (!lrcByBase.has(bn)) lrcByBase.set(bn, it.file);
     }
   }
@@ -1138,15 +1139,91 @@ function pickFiles() {
   $('#inp-files').click();
 }
 
+function pickZip() {
+  $('#inp-zip').value = '';
+  $('#inp-zip').click();
+}
+
+// 从 ZIP 压缩包导入（歌曲 + 同名 .lrc 歌词；音频条目建议为「仅存储」不压缩）
+async function importZipFile(file) {
+  if (!file) return;
+  if (state.importing) { toast('正在导入中，请稍候'); return; }
+  if (!/\.zip$/i.test(file.name || '')) { toast('请选择 .zip 压缩包'); return; }
+
+  $('#imp-bar-fill').style.width = '0%';
+  $('#imp-title').textContent = '正在读取压缩包…';
+  $('#imp-detail').textContent = file.name;
+  $('#imp-mask').hidden = false;
+
+  let entries = [];
+  try {
+    entries = await listZipEntries(file);
+  } catch (e) {
+    $('#imp-mask').hidden = true;
+    toast('读取压缩包失败：' + ((e && e.message) || '不是有效的 ZIP 文件'), 3200);
+    return;
+  }
+
+  const prefix = (file.name || 'pack').replace(/\.zip$/i, '') + '/';
+  const items = [];
+  let skippedBig = 0;
+  const totalEntries = entries.length;
+  let idx = 0;
+  for (const en of entries) {
+    idx++;
+    if (idx % 40 === 0) {
+      $('#imp-title').textContent = '正在解包 ' + idx + '/' + totalEntries;
+      $('#imp-detail').textContent = en.name;
+    }
+    if (en.isDir) continue;
+    const rawName = String(en.name || '').replace(/\\/g, '/');
+    const base = rawName.slice(rawName.lastIndexOf('/') + 1);
+    if (!base || base.startsWith('.') || rawName.includes('__MACOSX/')) continue;
+    const path = prefix + rawName;
+    const mkFile = (blob) => new File([blob], base, { type: '', lastModified: en.lastModified || Date.now() });
+
+    if (isLrcFile(path)) {
+      try {
+        const blob = await zipEntryBlob(file, en);
+        items.push({ file: mkFile(blob), path });
+      } catch (e) { /* 单个歌词失败不影响整体 */ }
+      continue;
+    }
+    if (!isAudioFile(path)) continue;
+    if (en.method === 0) {
+      // 仅存储：直接切片引用，不占内存、不额外复制
+      const blob = file.slice(en.dataStart, en.dataStart + en.compSize);
+      items.push({ file: mkFile(blob), path });
+    } else {
+      // 压缩条目：需解压到内存，过大的跳过
+      if (en.size > 300 * 1024 * 1024) { skippedBig++; continue; }
+      try {
+        const blob = await zipEntryBlob(file, en);
+        items.push({ file: mkFile(blob), path });
+      } catch (e) { skippedBig++; }
+    }
+  }
+  $('#imp-mask').hidden = true;
+
+  if (!items.some((it) => isAudioFile(it.path))) {
+    toast('压缩包里没有找到音频文件（支持 flac / mp3 / m4a / wav / ogg / opus）', 3200);
+    return;
+  }
+  if (skippedBig) toast('有 ' + skippedBig + ' 首因压缩包体积限制被跳过，建议用「不压缩」方式打包', 3600);
+  await importFileList(items);
+}
+
 function openImportSheet() {
   openSheet('导入歌曲');
   const body = $('#sheet-body');
   body.innerHTML =
+    '<button class="sheet-item" id="imp-pick-zip" type="button"><span class="si-ico">🗜️</span><span>导入打包文件（.zip，歌曲与歌词一起）</span></button>' +
     '<button class="sheet-item" id="imp-pick-files" type="button"><span class="si-ico">🎵</span><span>选择歌曲文件（可多选）</span></button>' +
     '<button class="sheet-item" id="imp-pick-folder" type="button"><span class="si-ico">📁</span><span>选择整个文件夹（含子目录、同名 .lrc 歌词）</span></button>' +
-    '<div class="sheet-hint" style="padding-top:4px">导入后歌曲会复制到浏览器存储里，离线可播；封面与歌词自动从文件里读取，同名 .lrc 歌词文件放在歌曲旁边即可。</div>';
+    '<div class="sheet-hint" style="padding-top:4px">导入后歌曲会复制到浏览器存储里，离线可播；封面与歌词自动从文件里读取，同名 .lrc 歌词文件放在歌曲旁边即可。ZIP 包可一次导入多首，歌词放在歌曲同一目录、同名即可。</div>';
   body.onclick = (e) => {
-    if (e.target.closest('#imp-pick-files')) { closeSheet(); pickFiles(); }
+    if (e.target.closest('#imp-pick-zip')) { closeSheet(); pickZip(); }
+    else if (e.target.closest('#imp-pick-files')) { closeSheet(); pickFiles(); }
     else if (e.target.closest('#imp-pick-folder')) { closeSheet(); pickFolder(); }
   };
 }
@@ -1312,6 +1389,13 @@ function bindEvents() {
   $('#empty-import-folder').addEventListener('click', pickFolder);
   $('#set-import-files').addEventListener('click', pickFiles);
   $('#set-import-folder').addEventListener('click', pickFolder);
+  if ($('#set-import-zip')) $('#set-import-zip').addEventListener('click', pickZip);
+  if ($('#empty-import-zip')) $('#empty-import-zip').addEventListener('click', pickZip);
+  $('#inp-zip').addEventListener('change', (e) => {
+    const f = (e.target.files || [])[0];
+    e.target.value = '';
+    if (f) importZipFile(f);
+  });
   $('#inp-files').addEventListener('change', (e) => {
     const files = Array.from(e.target.files || []);
     e.target.value = '';

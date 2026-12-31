@@ -58,6 +58,7 @@
         <div class="empty-btns">
           <button id="empty-import-files" class="btn-primary" type="button">选择歌曲文件</button>
           <button id="empty-import-folder" class="btn-ghost" type="button">选择文件夹</button>
+          <button id="empty-import-zip" class="btn-ghost" type="button">导入 ZIP 打包</button>
         </div>
       </div>
     </section>
@@ -100,6 +101,7 @@
         <div class="set-actions">
           <button id="set-import-files" class="btn-primary" type="button">选择歌曲文件</button>
           <button id="set-import-folder" class="btn-ghost" type="button">选择文件夹</button>
+          <button id="set-import-zip" class="btn-ghost" type="button">导入 ZIP 打包</button>
         </div>
         <div class="set-actions">
           <button id="set-export" class="btn-ghost" type="button">导出歌单 JSON</button>
@@ -125,7 +127,7 @@
 
       <div class="set-card">
         <div class="set-title">关于</div>
-        <div class="hint">大杂烩 · 离线音乐（纯前端 PWA）v1.0.0<br>从手机本地读取歌曲，元数据、封面、歌词、歌单都存在浏览器里，不需要电脑，也不需要联网。首次使用建议在 Wi‑Fi 下导入歌曲。</div>
+        <div class="hint">大杂烩 · 离线音乐（纯前端 PWA）v1.1.0<br>从手机本地读取歌曲，元数据、封面、歌词、歌单都存在浏览器里，不需要电脑，也不需要联网。首次使用建议在 Wi‑Fi 下导入歌曲。</div>
         <div class="set-actions"><button id="btn-update-sw" class="btn-ghost" type="button">检查更新</button></div>
       </div>
     </section>
@@ -253,6 +255,7 @@
   <!-- 隐藏文件选择器 -->
   <input id="inp-files" type="file" accept="audio/*,.flac,.mp3,.m4a,.wav,.ogg,.opus,.lrc" multiple hidden>
   <input id="inp-dir" type="file" webkitdirectory multiple hidden>
+  <input id="inp-zip" type="file" accept=".zip,application/zip,application/x-zip-compressed" hidden>
   <audio id="audio" preload="metadata"></audio>
 </div>
 <script type="module" src="app.js"></script>
