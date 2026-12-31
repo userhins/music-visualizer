@@ -101,6 +101,45 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 }
 .list-meta{font-size:11.5px;color:var(--muted);padding:4px 4px 8px;letter-spacing:.3px}
 
+/* ---------- 多选（批量加入歌单） ---------- */
+.lib-meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 6px}
+.lib-meta-row .list-meta{flex:1 1 auto;min-width:0;padding:2px 4px}
+.btn-select{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;
+  font-size:11.5px;font-weight:600;color:var(--sub);background:var(--panel);border:1px solid var(--line);transition:.15s;
+}
+.btn-select svg{display:block;flex:0 0 auto}
+.btn-select:active{background:var(--panel-hover);color:var(--text);transform:scale(.96)}
+#tab-library.selecting .btn-select{display:none}
+.select-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 6px;padding:8px 10px;border-radius:12px;
+  background:rgba(var(--accent-rgb),.14);border:1px solid rgba(var(--accent-rgb),.42);animation:fadeIn .16s ease;
+}
+.select-bar[hidden]{display:none}
+.sel-info{font-size:12.5px;color:var(--sub);white-space:nowrap}
+.sel-info b{color:#fff;font-size:14px;font-weight:700;margin:0 2px;font-variant-numeric:tabular-nums}
+.sel-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.sel-btn{
+  padding:6px 10px;border-radius:9px;font-size:12px;font-weight:600;color:var(--text);
+  background:rgba(255,255,255,.07);border:1px solid var(--line);white-space:nowrap;transition:.15s;
+}
+.sel-btn:active{background:var(--panel-hover);transform:scale(.96)}
+.sel-btn.primary{color:#fff;background:linear-gradient(135deg,var(--accent),#6d8bff);border-color:transparent;box-shadow:0 4px 12px rgba(var(--accent-rgb),.35)}
+.sel-btn:disabled{opacity:.4;pointer-events:none;box-shadow:none}
+.s-check{
+  flex:0 0 22px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  border:1.6px solid rgba(255,255,255,.28);background:rgba(255,255,255,.03);transition:.15s;
+}
+.s-check svg{display:block}
+.s-check.on{background:linear-gradient(135deg,var(--accent),#6d8bff);border-color:transparent;box-shadow:0 0 10px rgba(var(--accent-rgb),.5)}
+.song-row.selected{background:rgba(var(--accent-rgb),.16);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.45)}
+.song-row.selected:active{background:rgba(var(--accent-rgb),.22)}
+@media (max-width:360px){
+  .sel-btn{padding:6px 8px;font-size:11.5px}
+  .sel-info{font-size:11.5px}
+  .sel-acts{gap:4px}
+}
+
 /* ---------- 歌曲行 ---------- */
 .song-list{display:flex;flex-direction:column;gap:2px}
 .song-list.locating .song-row{content-visibility:visible}

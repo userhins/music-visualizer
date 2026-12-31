@@ -166,6 +166,20 @@
 
     <!-- 歌曲列表 -->
     <section class="track-section" id="track-section">
+      <!-- 多选工具条：多选后勾选歌曲，可全选 / 取消全选 / 批量收藏 / 批量加入合集；取消会退出并清空已选 -->
+      <div class="select-bar" id="select-bar" hidden>
+        <button class="sel-toggle" id="sel-toggle" type="button" title="多选歌曲，批量加入合集或收藏">
+          <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><rect x="2.6" y="2.6" width="14.8" height="14.8" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.2 10.2l2.6 2.6 5-5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>多选</span>
+        </button>
+        <div class="sel-panel" id="sel-panel" hidden>
+          <span class="sel-count" id="sel-count">已选 0 首</span>
+          <button class="sel-btn" id="sel-all" type="button" title="全选当前列表；已全选时点击可取消全选">全选</button>
+          <button class="sel-btn" id="sel-like" type="button" disabled title="把已选歌曲加入「我喜欢的」">♥ 收藏</button>
+          <button class="sel-btn primary" id="sel-add" type="button" disabled title="把已选歌曲批量加入自建合集">＋ 加入合集</button>
+          <button class="sel-btn" id="sel-cancel" type="button" title="退出多选并清空所有已选歌曲">取消</button>
+        </div>
+      </div>
       <div class="track-head" id="track-head">
         <div class="th-idx">#</div>
         <div class="th-title">歌曲</div>

@@ -116,7 +116,12 @@ const state = {
   coverPending: new Map(),
   pinyin: null,
   liked: new Set(),          // 我喜欢的音乐（歌曲 id）
+  selectMode: false,         // 曲库多选模式
+  selected: new Set(),       // 多选模式下已勾选的歌曲 id
 };
+
+/* 多选勾选图标 */
+const CHECK_ICON = '<svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M4.6 10.4l3.5 3.5 7.3-7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // ------------------------------------------------------------------ 拼音搜索
 async function loadPinyin() {
@@ -199,16 +204,21 @@ function applyCovers(root) {
 // ------------------------------------------------------------------ 渲染：歌曲行
 function songRowHtml(song, idx, opts = {}) {
   const sub = [song.artist || '未知歌手', song.album].filter(Boolean).join(' · ');
+  const sel = !!opts.selectable;
+  const on = sel && state.selected.has(song.id);
   return (
-    '<div class="song-row' + (opts.playing ? ' playing' : '') + '" data-id="' + esc(song.id) + '">' +
-      '<div class="s-idx">' + (idx + 1) + '</div>' +
+    '<div class="song-row' + (opts.playing ? ' playing' : '') + (on ? ' selected' : '') + '" data-id="' + esc(song.id) + '">' +
+      (sel
+        ? '<div class="s-check' + (on ? ' on' : '') + '">' + (on ? CHECK_ICON : '') + '</div>'
+        : '<div class="s-idx">' + (idx + 1) + '</div>') +
       '<div class="s-cover" data-cid="' + esc(song.id) + '">♪</div>' +
       '<div class="s-main">' +
         '<div class="s-title">' + esc(song.title || song.fileName || '未命名') + '</div>' +
         '<div class="s-sub">' + esc(sub) + '</div>' +
       '</div>' +
       '<div class="s-dur">' + fmtTime(song.duration) + '</div>' +
-      (opts.remove
+      (sel ? ''
+        : opts.remove
         ? '<button class="s-more s-remove" type="button" aria-label="移出歌单">✕</button>'
         : opts.noMore ? ''
         : '<button class="s-more" type="button" aria-label="更多">⋮</button>') +
@@ -224,6 +234,8 @@ function renderLibrary() {
     el.innerHTML = '';
     $('#lib-meta').textContent = '';
     $('#lib-empty').hidden = false;
+    if (state.selectMode) { state.selectMode = false; state.selected.clear(); }
+    updateSelectUI();
     return;
   }
   $('#lib-empty').hidden = true;
@@ -234,12 +246,79 @@ function renderLibrary() {
     ? '找到 ' + list.length + ' 首'
     : '共 ' + all.length + ' 首';
   $('#lib-meta').textContent = head + (list.length > shown.length ? '（显示前 ' + shown.length + ' 首）' : '');
-  el.innerHTML = shown.map((s, i) => songRowHtml(s, i)).join('') +
+  el.classList.toggle('selecting', !!state.selectMode);
+  el.innerHTML = shown.map((s, i) => songRowHtml(s, i, { selectable: state.selectMode })).join('') +
     (list.length > shown.length
       ? '<button class="btn-ghost small" id="lib-more" type="button" style="margin:12px auto 4px;display:block">显示更多（还剩 ' + (list.length - shown.length) + ' 首）</button>'
       : '');
   applyCovers(el);
   syncPlayingRows();
+  updateSelectUI();
+}
+
+// ------------------------------------------------------------------ 曲库多选（批量加入歌单）
+function updateSelectUI() {
+  const bar = $('#select-bar');
+  const tab = $('#tab-library');
+  if (!bar || !tab) return;
+  tab.classList.toggle('selecting', !!state.selectMode);
+  bar.hidden = !state.selectMode;
+  if (!state.selectMode) return;
+  // 清理已不在曲库里的选中项
+  Array.from(state.selected).forEach((id) => { if (!state.byId.has(id)) state.selected.delete(id); });
+  const list = state.libList || [];
+  const n = state.selected.size;
+  const allOn = list.length > 0 && list.every((s) => state.selected.has(s.id));
+  $('#sel-count').textContent = n;
+  const allBtn = $('#sel-all');
+  allBtn.textContent = allOn ? '取消全选' : '全选';
+  allBtn.disabled = list.length === 0;
+  const addBtn = $('#sel-add');
+  addBtn.disabled = n === 0;
+  addBtn.textContent = n ? '加入歌单（' + n + '）' : '加入歌单';
+}
+
+function enterSelectMode() {
+  if (!state.songs.length) { toast('曲库还是空的，先导入歌曲吧'); return; }
+  state.selectMode = true;
+  state.selected.clear();
+  renderLibrary();
+  updateSelectUI();
+  toast('多选模式：点歌曲勾选，可全选后批量加入歌单', 2600);
+}
+
+function exitSelectMode(silent) {
+  const had = state.selected.size;
+  if (!state.selectMode && !had) return;
+  state.selectMode = false;
+  state.selected.clear();
+  renderLibrary();
+  updateSelectUI();
+  if (!silent && had > 0) toast('已取消多选，已选歌曲全部清空');
+}
+
+function toggleSelectSong(id) {
+  if (!state.selectMode || !state.byId.has(id)) return;
+  if (state.selected.has(id)) state.selected.delete(id); else state.selected.add(id);
+  const row = Array.from($$('#song-list .song-row')).find((el) => el.dataset.id === id);
+  if (row) {
+    const on = state.selected.has(id);
+    row.classList.toggle('selected', on);
+    const c = row.querySelector('.s-check');
+    if (c) { c.classList.toggle('on', on); c.innerHTML = on ? CHECK_ICON : ''; }
+  }
+  updateSelectUI();
+}
+
+function toggleSelectAll() {
+  if (!state.selectMode) return;
+  const list = state.libList || [];
+  if (!list.length) return;
+  const allOn = list.every((s) => state.selected.has(s.id));
+  if (allOn) state.selected.clear();
+  else list.forEach((s) => state.selected.add(s.id));
+  renderLibrary();
+  updateSelectUI();
 }
 
 // ------------------------------------------------------------------ 渲染：搜索
@@ -318,6 +397,7 @@ function syncPlayingRows() {
 
 // ------------------------------------------------------------------ 顶部标签 / 滚动悬浮按钮（返回顶部、定位当前播放）
 function activateTab(name) {
+  if (name !== 'library' && state.selectMode) exitSelectMode(true);
   $$('.tab').forEach((el) => el.classList.toggle('active', el.id === 'tab-' + name));
   $$('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
   $('#view').scrollTop = 0;
@@ -808,6 +888,8 @@ function renderEqUI() {
 
 // ------------------------------------------------------------------ 弹窗（底部 sheet）
 function openSheet(title) {
+  clearTimeout(toastTimer);
+  $('#toast').hidden = true;
   $('#sheet-title').textContent = title || '';
   const body = $('#sheet-body');
   body.innerHTML = '';
@@ -939,13 +1021,17 @@ function openQueueSheet() {
 }
 
 // ------------------------------------------------------------------ 歌单操作
-function askPlaylistName(pl, presetSongId) {
+function askPlaylistName(pl, presetSongIds) {
   const isNew = !pl;
   openSheet(isNew ? '新建歌单' : '重命名歌单');
   const body = $('#sheet-body');
+  const preset = presetSongIds == null ? [] : (Array.isArray(presetSongIds) ? presetSongIds.slice() : [presetSongIds]);
   const defName = isNew ? '我的歌单 ' + (state.playlists.length + 1) : (pl.name || '');
   body.innerHTML =
     '<input id="pl-name-inp" class="sheet-input" maxlength="30" placeholder="歌单名称" value="' + esc(defName) + '">' +
+    (isNew && preset.length > 1
+      ? '<div class="sheet-hint" style="padding:0 4px 8px">将同时把已选的 ' + preset.length + ' 首歌加入新歌单</div>'
+      : '') +
     '<div class="sheet-actions"><button class="cancel" id="pl-name-cancel" type="button">取消</button>' +
     '<button class="ok" id="pl-name-ok" type="button">确定</button></div>';
   const inp = $('#pl-name-inp');
@@ -957,26 +1043,39 @@ function askPlaylistName(pl, presetSongId) {
       const rec = {
         id: 'pl_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         name: name,
-        songIds: presetSongId ? [presetSongId] : [],
+        songIds: preset,
         createdAt: Date.now(),
       };
       await dbPut('playlists', rec);
+      await reloadPlaylists();
+      renderPlaylists();
+      closeSheet();
+      if (preset.length > 1) {
+        toast('已新建歌单「' + name + '」并添加 ' + preset.length + ' 首', 2800);
+        exitSelectMode(true);
+      } else {
+        toast('已创建歌单');
+      }
     } else {
       pl.name = name;
       await dbPut('playlists', pl);
+      await reloadPlaylists();
+      renderPlaylists();
+      closeSheet();
+      toast('已重命名');
     }
-    await reloadPlaylists();
-    renderPlaylists();
-    closeSheet();
-    toast(isNew ? '已创建歌单' : '已重命名');
   };
   $('#pl-name-ok').onclick = submit;
   $('#pl-name-cancel').onclick = closeSheet;
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
 }
 
-function openAddToPlaylist(songId) {
-  openSheet('添加到歌单');
+function openAddToPlaylist(songIds) {
+  const raw = Array.isArray(songIds) ? songIds : [songIds];
+  const ids = raw.filter((id) => state.byId.has(id));
+  if (!ids.length) { toast('请先选择要加入歌单的歌曲'); return; }
+  const multi = ids.length > 1;
+  openSheet(multi ? '添加 ' + ids.length + ' 首到歌单' : '添加到歌单');
   const body = $('#sheet-body');
   body.innerHTML =
     '<div class="sheet-list">' +
@@ -988,21 +1087,32 @@ function openAddToPlaylist(songId) {
           )).join('')
         : '<div class="sheet-hint" style="padding:10px 6px">还没有歌单，先新建一个吧。</div>') +
     '</div>' +
-    '<button class="sheet-item" id="add-new-pl" type="button"><span class="si-ico">＋</span><span>新建歌单并添加</span></button>';
+    '<button class="sheet-item" id="add-new-pl" type="button"><span class="si-ico">＋</span><span>' + (multi ? '新建歌单并添加这 ' + ids.length + ' 首' : '新建歌单并添加') + '</span></button>';
   body.onclick = async (e) => {
-    if (e.target.closest('#add-new-pl')) { askPlaylistName(null, songId); return; }
+    if (e.target.closest('#add-new-pl')) { askPlaylistName(null, ids); return; }
     const b = e.target.closest('[data-pid]');
     if (!b) return;
     const pl = state.playlists.find((p) => p.id === b.dataset.pid);
     if (!pl) return;
     pl.songIds = pl.songIds || [];
-    if (pl.songIds.includes(songId)) { closeSheet(); toast('这首歌已在歌单里'); return; }
-    pl.songIds.push(songId);
-    await dbPut('playlists', pl);
+    let added = 0, dup = 0;
+    ids.forEach((id) => {
+      if (pl.songIds.includes(id)) { dup++; return; }
+      pl.songIds.push(id);
+      added++;
+    });
+    if (added) await dbPut('playlists', pl);
     await reloadPlaylists();
     renderPlaylists();
     closeSheet();
-    toast('已添加到「' + pl.name + '」');
+    if (multi) {
+      if (!added) toast('这 ' + ids.length + ' 首都已经在「' + pl.name + '」里了');
+      else toast('已添加 ' + added + ' 首到「' + pl.name + '」' + (dup ? '（' + dup + ' 首原本就在歌单里）' : ''), 2800);
+      exitSelectMode(true);
+    } else {
+      if (!added) toast('这首歌已在歌单里');
+      else toast('已添加到「' + pl.name + '」');
+    }
   };
 }
 
@@ -1169,6 +1279,8 @@ async function clearAllData() {
   await dbClear('kv');
   state.liked.clear();
   saveLiked();
+  state.selectMode = false;
+  state.selected.clear();
   await reloadSongs();
   await reloadPlaylists();
   setMiniVisible(false);
@@ -1602,13 +1714,22 @@ function bindEvents() {
     state.libSort = e.target.value;
     renderLibrary();
   });
+  // 曲库多选：进入 / 全选（取消全选）/ 取消（退出并清空已选）/ 批量加入歌单
+  $('#btn-select').addEventListener('click', enterSelectMode);
+  $('#sel-all').addEventListener('click', toggleSelectAll);
+  $('#sel-cancel').addEventListener('click', () => exitSelectMode(false));
+  $('#sel-add').addEventListener('click', () => {
+    if (!state.selected.size) { toast('请先勾选要加入歌单的歌曲'); return; }
+    openAddToPlaylist(Array.from(state.selected));
+  });
 
   // 曲库列表点击
   $('#song-list').addEventListener('click', (e) => {
     if (e.target.closest('#lib-more')) { state.libLimit += 200; renderLibrary(); return; }
-    const more = e.target.closest('.s-more');
     const row = e.target.closest('.song-row');
     if (!row) return;
+    if (state.selectMode) { toggleSelectSong(row.dataset.id); return; }
+    const more = e.target.closest('.s-more');
     if (more) { openSongMenu(row.dataset.id); return; }
     const list = state.libList || state.songs;
     const i = list.findIndex((s) => s.id === row.dataset.id);

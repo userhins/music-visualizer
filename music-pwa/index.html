@@ -54,7 +54,22 @@
           <option value="duration">按时长</option>
         </select>
       </div>
-      <div id="lib-meta" class="list-meta"></div>
+      <!-- 多选工具条：点「多选」进入，可全选 / 取消全选 / 批量加入歌单；点「取消」退出并清空已选 -->
+      <div id="select-bar" class="select-bar" hidden>
+        <div class="sel-info">已选 <b id="sel-count">0</b> 首</div>
+        <div class="sel-acts">
+          <button id="sel-all" class="sel-btn" type="button">全选</button>
+          <button id="sel-cancel" class="sel-btn" type="button">取消</button>
+          <button id="sel-add" class="sel-btn primary" type="button" disabled>加入歌单</button>
+        </div>
+      </div>
+      <div id="lib-meta-row" class="lib-meta-row">
+        <div id="lib-meta" class="list-meta"></div>
+        <button id="btn-select" class="btn-select" type="button" title="多选歌曲，批量加入歌单" aria-label="多选歌曲">
+          <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><rect x="2.6" y="2.6" width="14.8" height="14.8" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.2 10.2l2.6 2.6 5-5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>多选</span>
+        </button>
+      </div>
       <div id="song-list" class="song-list"></div>
       <div id="lib-empty" class="empty">
         <div class="empty-ico">🎵</div>
@@ -132,7 +147,7 @@
 
       <div class="set-card">
         <div class="set-title">关于</div>
-        <div class="hint">大杂烩 · 离线音乐（纯前端 PWA）v1.2.0<br>从手机本地读取歌曲，元数据、封面、歌词、歌单都存在浏览器里，不需要电脑，也不需要联网。首次使用建议在 Wi‑Fi 下导入歌曲。</div>
+        <div class="hint">大杂烩 · 离线音乐（纯前端 PWA）v1.3.0<br>从手机本地读取歌曲，元数据、封面、歌词、歌单都存在浏览器里，不需要电脑，也不需要联网。首次使用建议在 Wi‑Fi 下导入歌曲。</div>
         <div class="set-actions"><button id="btn-update-sw" class="btn-ghost" type="button">检查更新</button></div>
       </div>
     </section>

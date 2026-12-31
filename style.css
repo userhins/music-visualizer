@@ -203,6 +203,45 @@ button{cursor:pointer;background:none;border:none}
 .t-del:hover{color:#ff8f8f;opacity:1;background:rgba(255,110,110,.16)}
 .list-foot{font-size:calc(11px*var(--fs,1));color:var(--muted);padding:8px 4px 14px;border-top:1px solid var(--line);text-align:center;flex:0 0 auto}
 
+/* ---------- 多选（批量加入合集 / 收藏） ---------- */
+.select-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:38px;padding:6px 10px 2px}
+.select-bar[hidden]{display:none}
+.sel-toggle{
+  display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;
+  font-size:calc(12px*var(--fs,1));font-weight:600;color:var(--sub);background:var(--panel);border:1px solid var(--line);transition:.15s;
+}
+.sel-toggle svg{display:block;flex:0 0 auto}
+.sel-toggle[hidden]{display:none}
+.sel-toggle:hover{color:var(--text);background:var(--panel-hover);border-color:rgba(var(--accent-rgb),.5)}
+.sel-panel{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;padding:4px 8px 4px 12px;border-radius:12px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.38)}
+.sel-panel[hidden]{display:none}
+.sel-count{font-size:calc(12.5px*var(--fs,1));font-weight:600;color:#e8e2ff;margin-right:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sel-btn{
+  height:28px;padding:0 12px;border-radius:9px;font-size:calc(12px*var(--fs,1));font-weight:600;color:var(--text);
+  background:rgba(255,255,255,.07);border:1px solid var(--line);white-space:nowrap;transition:.15s;
+}
+.sel-btn:hover{background:var(--panel-hover)}
+.sel-btn.primary{color:#fff;background:linear-gradient(135deg,var(--accent),#6d8bff);border-color:transparent;box-shadow:0 4px 12px rgba(var(--accent-rgb),.35)}
+.sel-btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.app.online-mode .select-bar,.app.collection-mode .select-bar{display:none}
+.sel-cell{
+  display:grid;place-items:center;width:26px;height:26px;justify-self:center;border-radius:50%;color:#fff;
+  border:1.6px solid rgba(255,255,255,.28);background:rgba(255,255,255,.03);transition:.15s;
+}
+.sel-cell svg{display:block}
+.sel-cell.on{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;box-shadow:0 0 10px rgba(var(--accent-rgb),.5)}
+.track-row.selected{background:rgba(var(--accent-rgb),.15);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.42)}
+.track-row.selected .t-title{color:#e4dcff}
+.track-list.selecting .t-add,.track-list.selecting .t-next,.track-list.selecting .t-like,.track-list.selecting .t-hide,.track-list.selecting .t-del{opacity:.22;pointer-events:none}
+.th-idx.sel-all{display:grid;place-items:center;justify-self:center;cursor:pointer}
+.sel-check{
+  width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  border:1.6px solid rgba(255,255,255,.28);background:rgba(255,255,255,.03);transition:.15s;
+}
+.sel-check svg{display:block}
+.sel-check.on{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent}
+.th-idx.sel-all:hover .sel-check{border-color:rgba(var(--accent-rgb),.85)}
+
 /* ---------- 在线播放结果区 ---------- */
 .online-panel{flex:1;min-height:0;display:flex;flex-direction:column}
 .online-panel[hidden]{display:none}
@@ -904,6 +943,16 @@ button{cursor:pointer;background:none;border:none}
   .track-row .t-next svg{width:18px;height:18px}
   .track-row .t-like{font-size:18px}
   .list-foot{font-size:10.5px;padding:8px 2px 12px;line-height:1.6}
+
+  /* 多选工具条（手机宽度下的桌面版界面）：数量独占一行，按钮自动换行，保证「取消」不被挤出屏幕 */
+  .select-bar{padding:4px 2px 0;min-height:34px}
+  .sel-panel{gap:5px;padding:6px 6px;flex-wrap:wrap;overflow:visible}
+  .sel-count{flex:1 1 100%;margin-right:0;font-size:12px}
+  .sel-btn{flex:1 1 auto;height:28px;padding:0 8px;font-size:11.5px;min-width:0}
+  .sel-toggle{height:28px;padding:0 10px;font-size:11.5px}
+  .track-list.selecting .track-row{grid-template-columns:30px minmax(0,1fr) 36px 32px 32px 32px;gap:4px}
+  .track-list.selecting .track-row > .sel-cell{display:grid}
+  .track-list.selecting .track-row > .idx{display:none}
 
   /* 在线搜索结果：标题+歌手 / 加合集 / 播放 / 插播 */
   .online-bar{height:auto;padding:6px 4px;gap:8px;flex-wrap:wrap}

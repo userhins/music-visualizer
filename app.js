@@ -52,13 +52,15 @@ let previewSeq = 0;               // 合集取链代次：切歌/换歌后丢弃
 let collOpenSeq = 0;              // 合集详情请求代次
 const collRetry = {};             // 合集直链失效自动重取次数：'<合集id>#<序号>' -> n
 let collNameCtx = null;           // 新建/重命名自建合集弹窗上下文 {mode:'create'|'rename', cid}
-let collPickSong = null;          // 「添加到自建合集」弹窗里当前要添加的歌曲
+let collPickSongs = [];           // 「添加到自建合集」弹窗里要添加的歌曲列表（单首或批量）
 let collLocalCid = '';            // 「从本地歌单添加」弹窗对应的自建合集 id
 let collLocalAdded = new Set();   // 本次弹窗里已添加的本地曲目 id
 let collLocalAddedCount = 0;      // 本次弹窗里新加入的歌曲数
 let subtitleOn = false;           // 桌面字幕是否开启（以服务端实际进程状态为准）
 let subtitleWatchTimer = 0;       // 轮询桌面字幕是否被右键关闭
 let subtitleLastSig = '';         // 上一次推送给桌面字幕的状态签名（避免重复请求）
+let selectMode = false;           // 列表多选模式（批量加入合集 / 收藏）
+let selected = new Set();         // 多选模式下已勾选的曲目 id
 
 const audio = $('audio');
 /* 移动端（iOS Safari 等）音频解锁：首次触摸时用一段极短静音数据把 <audio> 标记为「用户允许播放」，
@@ -204,6 +206,105 @@ const NEXT_ICON = `<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="
 /* 移出歌单（圆圈减号）/ 删除本地歌曲（垃圾桶） */
 const HIDE_ICON = `<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="7.1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.4 10h7.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
 const TRASH_ICON = `<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M4.2 6h11.6M8 6V4.3h4V6M5.8 6l.7 8.9c.05.55.5.95 1.05.95h4.9c.55 0 1-.4 1.05-.95L14.2 6M8.5 8.8v4.4M11.5 8.8v4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+/* 多选勾选图标 */
+const CHECK_ICON = `<svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M4.6 10.4l3.5 3.5 7.3-7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+/* ---------- 多选（批量加入合集 / 收藏） ---------- */
+function syncSelectBar() {
+  const bar = $('select-bar');
+  if (!bar) return;
+  bar.hidden = !all.length;
+}
+function updateSelectUI() {
+  const bar = $('select-bar');
+  if (!bar) return;
+  bar.classList.toggle('selecting', selectMode);
+  $('sel-toggle').hidden = selectMode;
+  $('sel-panel').hidden = !selectMode;
+  const box = $('track-list');
+  if (box) box.classList.toggle('selecting', selectMode);
+  const head = $('track-head');
+  const thIdx = head ? head.querySelector('.th-idx') : null;
+  if (!selectMode) {
+    if (thIdx) { thIdx.innerHTML = '#'; thIdx.classList.remove('sel-all'); thIdx.title = ''; }
+    return;
+  }
+  // 清理已不在音乐库里的选中项
+  const valid = new Set(all.map(t => t.id));
+  selected.forEach(id => { if (!valid.has(id)) selected.delete(id); });
+  const list = shown || [];
+  const n = selected.size;
+  const allOn = list.length > 0 && list.every(t => selected.has(t.id));
+  $('sel-count').textContent = '已选 ' + n + ' 首';
+  const allBtn = $('sel-all');
+  allBtn.textContent = allOn ? '取消全选' : '全选';
+  allBtn.disabled = list.length === 0;
+  const likeBtn = $('sel-like');
+  likeBtn.disabled = n === 0;
+  likeBtn.textContent = n ? '♥ 收藏（' + n + '）' : '♥ 收藏';
+  const addBtn = $('sel-add');
+  addBtn.disabled = n === 0;
+  addBtn.textContent = n ? '＋ 加入合集（' + n + '）' : '＋ 加入合集';
+  if (thIdx) {
+    thIdx.innerHTML = `<span class="sel-check${allOn ? ' on' : ''}">${allOn ? CHECK_ICON : ''}</span>`;
+    thIdx.classList.add('sel-all');
+    thIdx.title = allOn ? '取消全选' : '全选当前列表';
+  }
+}
+function enterSelect() {
+  if (!all.length) { toast('音乐库还是空的，先读取本地歌曲吧'); return; }
+  selectMode = true;
+  selected.clear();
+  renderList();
+  updateSelectUI();
+  toast('多选模式：点歌曲勾选，可全选后批量加入合集或收藏', 2600);
+}
+function exitSelect(silent) {
+  const had = selected.size;
+  if (!selectMode && !had) return;
+  selectMode = false;
+  selected.clear();
+  renderList();
+  updateSelectUI();
+  if (!silent && had > 0) toast('已取消多选，已选歌曲全部清空');
+}
+function toggleSelectId(id) {
+  if (!selectMode) return;
+  if (selected.has(id)) selected.delete(id); else selected.add(id);
+  const row = document.querySelector(`.track-row[data-id="${id}"]`);
+  if (row) {
+    const on = selected.has(id);
+    row.classList.toggle('selected', on);
+    const c = row.querySelector('.sel-cell');
+    if (c) { c.classList.toggle('on', on); c.innerHTML = on ? CHECK_ICON : ''; }
+  }
+  updateSelectUI();
+}
+function toggleSelectAll() {
+  if (!selectMode) return;
+  const list = shown || [];
+  if (!list.length) return;
+  const allOn = list.every(t => selected.has(t.id));
+  if (allOn) selected.clear();
+  else list.forEach(t => selected.add(t.id));
+  renderList();
+  updateSelectUI();
+}
+function batchLikeSelected() {
+  if (!selected.size) { toast('请先勾选歌曲'); return; }
+  let added = 0;
+  selected.forEach(id => {
+    if (all.some(t => t.id === id) && !liked.has(id)) { liked.add(id); added++; }
+  });
+  saveLocal();
+  $('nav-count-liked').textContent = liked.size;
+  renderList();
+  updateSelectUI();
+  toast(added ? `已收藏 ${added} 首` : '选中的歌曲都已在「我喜欢的」里');
+}
+function batchAddToCollection() {
+  if (!selected.size) { toast('请先勾选要加入合集的歌曲'); return; }
+  openAddPickMulti(Array.from(selected));
+}
 function renderList() {
   const list = computeShown();
   const head = $('track-head');
@@ -211,6 +312,8 @@ function renderList() {
   if (!all.length) {
     /* 空音乐库：在列表中间显示「读取歌曲」引导（原地读取，不复制文件） */
     if (head) head.style.display = 'none';
+    selectMode = false; selected.clear();
+    syncSelectBar(); updateSelectUI();
     box.classList.add('has-empty');
     box.innerHTML = `
       <div class="empty-state" id="empty-state">
@@ -229,6 +332,7 @@ function renderList() {
     return;
   }
   if (head) head.style.display = '';
+  syncSelectBar();
   if (!list.length) {
     box.classList.add('has-empty');
     const msg = view === 'liked' ? '还没有收藏的歌曲，点歌曲右侧的 ♡ 即可收藏'
@@ -237,18 +341,22 @@ function renderList() {
       : search ? `没有找到与「${esc(search)}」匹配的歌曲` : '这里还没有歌曲';
     box.innerHTML = `<div class="empty-state small"><div class="empty-art">⌕</div><div class="empty-title">${msg}</div><div class="empty-sub">换个关键词，或清空搜索 / 筛选条件再试</div></div>`;
     $('list-foot').textContent = `共 0 首 · 音乐库共 ${all.length} 首`;
+    updateSelectUI();
     return;
   }
   const frag = document.createDocumentFragment();
   list.forEach((t, idx) => {
     const row = document.createElement('div');
-    row.className = 'track-row' + (t.id === currentId ? ' active' : '');
+    const isSel = selectMode && selected.has(t.id);
+    row.className = 'track-row' + (t.id === currentId ? ' active' : '') + (isSel ? ' selected' : '');
     row.dataset.id = t.id;
     const badge = t.ext.toUpperCase();
     const quality = t.bit_depth && t.sample_rate
       ? `${t.bit_depth}bit / ${(t.sample_rate / 1000).toFixed(1)}kHz` : fmtSize(t.size);
     row.innerHTML = `
-      <div class="idx">${String(idx + 1).padStart(2, '0')}</div>
+      ${selectMode
+        ? `<div class="sel-cell${isSel ? ' on' : ''}">${isSel ? CHECK_ICON : ''}</div>`
+        : `<div class="idx">${String(idx + 1).padStart(2, '0')}</div>`}
       <div class="t-main">
         <div class="t-thumb" style="${t.cover ? '' : 'background:' + fallbackStyle(t.title)}">${coverThumb(t)}</div>
         <div style="min-width:0">
@@ -267,6 +375,7 @@ function renderList() {
       <div class="t-hide" data-hide="${t.id}" title="移出歌单（只从歌单隐藏，不删除本地文件，可在 设置 → 已移出歌单 恢复）">${HIDE_ICON}</div>
       <div class="t-del" data-del="${t.id}" title="删除本地歌曲（从读取的文件夹中删除音乐文件）">${TRASH_ICON}</div>`;
     row.onclick = e => {
+      if (selectMode) { toggleSelectId(t.id); return; }
       const addEl = e.target.closest('.t-add');
       if (addEl) {
         openAddPick({title: t.title, artist: t.artist || '', album: t.album || '', duration: t.duration || 0, file: t.file});
@@ -296,6 +405,7 @@ function renderList() {
   box.innerHTML = '';
   box.appendChild(frag);
   $('list-foot').textContent = `共 ${list.length} 首 · 总计 ${fmtSize(list.reduce((s, t) => s + t.size, 0))} · 网页内无损直出，也可一键切到 PotPlayer`;
+  updateSelectUI();
 }
 
 /* ---------- 当前曲目展示 ---------- */
@@ -1536,6 +1646,7 @@ const LOCAL_SEARCH_PLACEHOLDER = '搜索歌名、歌手、专辑… 支持拼音
 const ONLINE_SEARCH_PLACEHOLDER = '搜索网络歌曲：歌名 / 歌手，回车搜索，点结果即听（不下载）';
 
 function setOnlineMode(on) {
+  if (on && selectMode) exitSelect(true);
   onlineMode = !!on;
   $('app').classList.toggle('online-mode', onlineMode);
   // 在线结果区初始带 hidden；切换模式时必须同步显隐，否则在线模式列表区整块空白
@@ -1836,6 +1947,7 @@ function updateMainPanels() {
 async function openCollection(cid, silent) {
   if (!cid) return;
   closeSidebar();   // 移动端：点合集后收起抽屉
+  if (selectMode) { selectMode = false; selected.clear(); updateSelectUI(); }
   const seq = ++collOpenSeq;
   let d;
   try {
@@ -2146,19 +2258,41 @@ async function submitCollName() {
   }
 }
 
-/* --- 「添加到自建合集」弹窗（本地曲目 / 在线搜索结果的 ＋ 按钮都走这里） --- */
-function openAddPick(song) {
-  if (!song || !String(song.title || '').trim()) { toast('这首歌缺少歌名，无法添加'); return; }
-  collPickSong = {
-    title: String(song.title).trim(),
+/* --- 「添加到自建合集」弹窗（本地曲目 / 在线搜索结果的 ＋ 按钮，以及多选批量加入都走这里） --- */
+function pickSongFromTrack(song) {
+  const item = {
+    title: String(song.title || '').trim(),
     artist: song.artist || '',
     album: (song.album && song.album !== 'NULL') ? song.album : '',
     duration: song.duration || 0
   };
-  if (song.file) collPickSong.file = song.file;
-  $('coll-pick-song').innerHTML = `<span class="coll-pick-tag">＋</span><span class="coll-pick-name">${esc(collPickSong.title)}</span><span class="coll-pick-artist">${esc(collPickSong.artist || '未知歌手')}</span>`;
+  if (song.file) item.file = song.file;
+  return item;
+}
+function openAddPick(song) {
+  if (!song || !String(song.title || '').trim()) { toast('这首歌缺少歌名，无法添加'); return; }
+  openAddPickSongs([pickSongFromTrack(song)]);
+}
+function openAddPickMulti(ids) {
+  const songs = (ids || []).map(id => all.find(t => t.id === id)).filter(Boolean);
+  if (!songs.length) { toast('请先勾选要加入合集的歌曲'); return; }
+  openAddPickSongs(songs.map(pickSongFromTrack));
+}
+function openAddPickSongs(items) {
+  items = (items || []).filter(x => x && String(x.title || '').trim());
+  if (!items.length) { toast('选中的歌曲缺少歌名，无法添加'); return; }
+  collPickSongs = items;
+  const multi = items.length > 1;
+  const box = $('coll-pick-song');
+  if (multi) {
+    const names = items.slice(0, 3).map(x => esc(x.title)).join('、') + (items.length > 3 ? ' 等' : '');
+    box.innerHTML = `<span class="coll-pick-tag">＋</span><span class="coll-pick-name">已选 ${items.length} 首歌曲</span><span class="coll-pick-artist">${names}</span>`;
+  } else {
+    const s = items[0];
+    box.innerHTML = `<span class="coll-pick-tag">＋</span><span class="coll-pick-name">${esc(s.title)}</span><span class="coll-pick-artist">${esc(s.artist || '未知歌手')}</span>`;
+  }
   $('coll-pick-newname').value = '';
-  $('coll-pick-msg').textContent = '';
+  $('coll-pick-msg').textContent = multi ? `将批量加入 ${items.length} 首` : '';
   renderCollPickList();
   $('coll-pick-modal').hidden = false;
   setTimeout(() => { try { $('coll-pick-newname').focus(); } catch (e) {} }, 30);
@@ -2181,25 +2315,37 @@ function renderCollPickList() {
 function closeCollPickModal() {
   const m = $('coll-pick-modal');
   if (m) m.hidden = true;
-  collPickSong = null;
+  collPickSongs = [];
 }
 async function addPickToCollection(cid) {
-  if (!collPickSong || !cid) return;
+  if (!collPickSongs.length || !cid) return;
   const msg = $('coll-pick-msg');
-  msg.textContent = '正在添加…';
+  const items = collPickSongs.slice();
+  const total = items.length;
+  let added = 0, dup = 0, last = null, fail = '';
+  msg.textContent = total > 1 ? `正在添加 0/${total}…` : '正在添加…';
   try {
-    const r = await post('/api/collections/songs/add', {id: cid, song: collPickSong});
-    if (!r || r.error) { msg.textContent = (r && r.error) || '添加失败，请重试'; return; }
-    applyCollectionsPayload(r);
-    toast(r.duplicate ? `「${r.name}」里已经有这首歌了` : `已添加到「${r.name}」`);
+    for (let i = 0; i < total; i++) {
+      const r = await post('/api/collections/songs/add', {id: cid, song: items[i]});
+      if (!r || r.error) { fail = (r && r.error) || '添加失败，请重试'; break; }
+      last = r;
+      if (r.duplicate) dup++; else added++;
+      if (total > 1) msg.textContent = `正在添加 ${i + 1}/${total}…`;
+    }
+    if (last) applyCollectionsPayload(last);
+    if (!last) { msg.textContent = fail || '添加失败，请重试'; return; }
+    const name = last.name || '合集';
+    if (total === 1) toast(last.duplicate ? `「${name}」里已经有这首歌了` : `已添加到「${name}」`);
+    else toast(`已添加 ${added} 首到「${name}」` + (dup ? `（${dup} 首原本就在合集里）` : '') + (fail ? ` · ${fail}` : ''), 3400);
     if (view === 'collection' && currentCollection && currentCollection.id === cid) openCollection(cid, true);
     closeCollPickModal();
+    if (selectMode) exitSelect(true);
   } catch (e) {
     msg.textContent = '无法连接本地服务，请确认播放器已启动';
   }
 }
 async function createPickCollection() {
-  if (!collPickSong) return;
+  if (!collPickSongs.length) return;
   const inp = $('coll-pick-newname'), msg = $('coll-pick-msg');
   const name = inp.value.trim();
   if (!name) { msg.textContent = '请输入合集名称'; try { inp.focus(); } catch (e) {} return; }
@@ -2207,13 +2353,28 @@ async function createPickCollection() {
   if (btn.disabled) return;
   btn.disabled = true;
   msg.textContent = '';
+  const items = collPickSongs.slice();
   try {
-    const r = await post('/api/collections/create', {name: name, song: collPickSong});
+    const r = await post('/api/collections/create', {name: name, song: items[0]});
     if (!r || r.error) { msg.textContent = (r && r.error) || '创建失败，请重试'; return; }
-    applyCollectionsPayload(r);
-    toast(`已新建合集「${r.name}」并添加歌曲`);
+    let payload = r;
+    let added = 1, fail = '';
+    if (items.length > 1) {
+      for (let i = 1; i < items.length; i++) {
+        msg.textContent = `正在添加 ${i + 1}/${items.length}…`;
+        const rr = await post('/api/collections/songs/add', {id: r.id, song: items[i]});
+        if (!rr || rr.error) { fail = (rr && rr.error) || '部分歌曲添加失败'; break; }
+        payload = rr;
+        if (!rr.duplicate) added++;
+      }
+    }
+    applyCollectionsPayload(payload);
+    toast(items.length > 1
+      ? `已新建合集「${r.name}」并添加 ${added} 首` + (fail ? ` · ${fail}` : '')
+      : `已新建合集「${r.name}」并添加歌曲`, 3200);
     if (view === 'collection' && currentCollection && currentCollection.id === r.id) openCollection(r.id, true);
     closeCollPickModal();
+    if (selectMode) exitSelect(true);
   } catch (e) {
     msg.textContent = '无法连接本地服务，请确认播放器已启动';
   } finally {
@@ -2916,12 +3077,22 @@ function bind() {
   bindFx();
   document.querySelectorAll('.nav-item').forEach(btn => {
     btn.onclick = () => {
+      if (selectMode) { selectMode = false; selected.clear(); }
       view = btn.dataset.view;
       closeSidebar();
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       btn.classList.add('active');
       renderArtists(); renderList(); updateMainPanels(); renderCollections();
     };
+  });
+  // 列表多选：进入 / 全选（取消全选）/ 收藏 / 加入合集 / 取消（退出并清空已选）
+  $('sel-toggle').onclick = enterSelect;
+  $('sel-cancel').onclick = () => exitSelect(false);
+  $('sel-all').onclick = toggleSelectAll;
+  $('sel-like').onclick = batchLikeSelected;
+  $('sel-add').onclick = batchAddToCollection;
+  $('track-head').addEventListener('click', e => {
+    if (selectMode && e.target.closest('.th-idx')) toggleSelectAll();
   });
   $('search').oninput = e => {
     $('clear-search').style.display = e.target.value.trim() ? 'block' : 'none';
@@ -3637,6 +3808,7 @@ function syncCatalog() {
       // 播放中若当前曲目还在，不重载 audio（其 src 已按文件名定位），只更新高亮/信息
       liked = new Set([...liked].map(remap).filter(x => x !== null));
       recent = recent.map(remap).filter(x => x !== null);
+      if (selectMode) selected = new Set([...selected].map(remap).filter(x => x !== null));
       saveLocal();
       $('nav-count-liked').textContent = liked.size;
       $('nav-count-recent').textContent = recent.length;
