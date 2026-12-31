@@ -2,15 +2,24 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e17">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="大杂烩音乐">
 <title>大杂烩 · Music</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <!-- 浏览器内播放引擎（音频解析与播放都在这里完成，无需 PotPlayer） -->
-<audio id="audio" preload="metadata"></audio>
+<audio id="audio" preload="metadata" playsinline></audio>
 
 <div class="app" id="app">
+  <div class="nav-backdrop" id="nav-backdrop"></div>
   <!-- 左侧导航 -->
   <aside class="sidebar">
     <div class="brand">
@@ -21,6 +30,7 @@
         <div class="brand-name">大杂烩</div>
         <div class="brand-sub">MUSIC COLLECTION</div>
       </div>
+      <button class="sidebar-close" id="sidebar-close" title="收起菜单" aria-label="收起菜单">×</button>
     </div>
 
     <nav class="nav">
@@ -39,13 +49,15 @@
         <span class="dot"></span><span class="engine-text">网页内播放 · 无损直出</span>
       </div>
       <div class="folder-path" id="folder-path" title="音乐库">音乐库</div>
-      <button class="storage-entry" id="btn-storage" title="更改缓存/下载目录，管理原地读取的歌曲文件夹（不复制文件）">⚙ 存储与读取设置</button>
+      <button class="storage-entry" id="btn-storage" title="设置：界面颜色、字体颜色与字号、桌面歌词样式、专辑封面抓取、文件保存路径、一键删除">⚙ 设置</button>
+      <button class="storage-entry lan-entry" id="btn-lan-side" title="手机访问：同一 Wi-Fi 下用手机扫描二维码或输入地址打开手机版">📱 手机访问</button>
     </div>
   </aside>
 
   <!-- 主区域 -->
   <main class="main">
     <header class="topbar">
+      <button class="nav-toggle" id="nav-toggle" title="打开菜单" aria-label="打开菜单">☰</button>
       <div class="src-switch" id="src-switch" title="切换播放来源：自行导入（本地音乐库） / 在线播放（网络搜歌即点即听，不下载不导入）">
         <button class="ss-btn active" data-src="local">♫ 自行导入</button>
         <button class="ss-btn" data-src="online">☁ 在线播放</button>
@@ -96,6 +108,7 @@
           </div>
         </div>
         <button class="btn-ghost" id="btn-open-pot" title="改用 PotPlayer 打开当前歌曲">↗ PotPlayer</button>
+        <button class="btn-ghost btn-lan-btn" id="btn-lan" title="手机访问：同一 Wi-Fi 下用手机扫描二维码或输入地址，打开手机版界面">📱 手机访问</button>
       </div>
     </header>
 
@@ -163,6 +176,8 @@
         <div class="th-add" title="加入自建合集">＋</div>
         <div class="th-next" title="插播下一首">⤭</div>
         <div class="th-like">♥</div>
+        <div class="th-hide" title="移出歌单：只从歌单隐藏，不删除本地文件">移出</div>
+        <div class="th-del" title="删除本地歌曲：从读取的文件夹中删除音乐文件">删除</div>
       </div>
       <div class="track-list" id="track-list"></div>
       <div class="list-foot" id="list-foot"></div>
@@ -400,19 +415,75 @@
   </div>
 </div>
 
-<!-- 存储与读取设置：缓存目录 + 原地读取的引用目录 -->
-<div class="modal-backdrop" id="storage-modal" hidden>
-  <div class="modal storage-modal">
+<!-- 设置：界面外观 / 桌面歌词 / 专辑封面 / 文件保存路径 / 一键删除 -->
+<div class="modal-backdrop" id="settings-modal" hidden>
+  <div class="modal settings-modal">
     <div class="modal-head">
       <div>
-        <div class="modal-title">⚙ 存储与读取设置</div>
-        <div class="modal-sub">读取的歌曲留在原位置不复制；下载与拖拽导入的歌曲保存在缓存目录</div>
+        <div class="modal-title">⚙ 设置</div>
+        <div class="modal-sub">界面颜色与字体、桌面歌词样式、专辑封面、文件保存路径与一键删除，修改后自动保存</div>
       </div>
-      <button class="modal-close" id="storage-close" title="关闭">×</button>
+      <button class="modal-close" id="settings-close" title="关闭">×</button>
     </div>
-    <div class="storage-body">
+    <div class="settings-body">
+      <div class="set-block">
+        <div class="set-block-title">🎨 界面外观 <span class="set-block-sub">修改后立即生效并记住</span></div>
+        <div class="set-row">
+          <span class="set-label">主题配色</span>
+          <div class="set-presets" id="set-presets"></div>
+        </div>
+        <div class="set-row">
+          <span class="set-label">界面颜色</span>
+          <span class="set-inline"><span class="set-cap">背景</span><input type="color" class="set-color" id="set-bg" title="界面背景颜色"><span class="set-hex" id="set-bg-hex">#0b0e17</span></span>
+          <span class="set-inline" style="margin-left:8px"><span class="set-cap">主题色</span><input type="color" class="set-color" id="set-accent" title="主题色（按钮、选中高亮、频谱等）"><span class="set-hex" id="set-accent-hex">#8b6cff</span></span>
+        </div>
+        <div class="set-row">
+          <span class="set-label">字体颜色</span>
+          <span class="set-inline"><input type="color" class="set-color" id="set-text" title="文字颜色"><span class="set-hex" id="set-text-hex">#eef1f8</span></span>
+          <span class="set-label" style="min-width:auto;margin-left:10px">字号</span>
+          <input type="range" class="set-range" id="set-fs" min="85" max="130" step="5" value="100" title="整体字号大小（85%~130%）">
+          <span class="set-val" id="set-fs-val">100%</span>
+        </div>
+        <div class="set-actions">
+          <button class="set-btn" id="set-reset-ui">恢复默认外观</button>
+        </div>
+      </div>
+
+      <div class="set-block">
+        <div class="set-block-title">🖥 桌面歌词 <span class="set-block-sub">点控制栏「幕」或放大页「🖥 桌面歌词」开启悬浮歌词窗，修改实时生效</span></div>
+        <div class="set-row">
+          <span class="set-label">已播放歌词颜色</span>
+          <span class="set-inline"><input type="color" class="set-color" id="set-sub-played" title="已播放（当前句）歌词颜色"><span class="set-hex" id="set-sub-played-hex">#ffffff</span></span>
+          <span class="set-label" style="min-width:auto;margin-left:10px">未播放歌词颜色</span>
+          <span class="set-inline"><input type="color" class="set-color" id="set-sub-next" title="未播放（下一句）歌词颜色"><span class="set-hex" id="set-sub-next-hex">#e8ecfa</span></span>
+        </div>
+        <div class="set-row">
+          <span class="set-label">歌词大小</span>
+          <input type="range" class="set-range" id="set-sub-scale" min="60" max="180" step="5" value="100" title="桌面歌词字号大小（60%~180%，也可以在歌词窗上滚轮缩放）">
+          <span class="set-val" id="set-sub-scale-val">100%</span>
+          <label class="set-switch" style="margin-left:14px" title="锁定后不能用鼠标拖动桌面歌词窗，避免误拖；仍可滚轮缩放或用播放器里的「幕」按钮关闭">
+            <input type="checkbox" id="set-sub-lock"> <span>锁定位置（禁止拖动）</span>
+          </label>
+        </div>
+        <div class="set-tip">桌面歌词窗始终置顶：按住左键拖动位置、滚轮缩放字号、右键单击关闭；锁定位置后不能用鼠标拖动，需要到设置里解锁。</div>
+      </div>
+
+      <div class="set-block">
+        <div class="set-block-title">🖼 专辑封面 <span class="set-block-sub" id="cover-missing">正在统计缺封面歌曲…</span></div>
+        <div class="set-tip" style="margin-top:0">点击下面的按钮，自动联网抓取歌单里所有还没有封面的歌曲（先查网易云音乐，再查 iTunes），抓到的封面自动保存，下次启动直接读取。</div>
+        <div class="set-actions">
+          <button class="set-btn primary" id="cover-fetch-btn">◇ 一键抓取缺失封面</button>
+          <span class="set-block-sub" id="cover-fetch-state"></span>
+        </div>
+        <div class="cover-progress" id="cover-progress" hidden>
+          <div class="cover-progress-text" id="cover-progress-text"></div>
+          <div class="cover-progress-track"><div class="cover-progress-fill" id="cover-progress-fill"></div></div>
+        </div>
+        <div class="cover-result" id="cover-result" hidden></div>
+      </div>
+
       <div class="storage-block">
-        <div class="storage-block-title">缓存 / 下载目录 <span class="storage-count" id="storage-lib-count"></span></div>
+        <div class="storage-block-title">📁 缓存 / 下载目录 <span class="storage-count" id="storage-lib-count"></span></div>
         <div class="storage-lib-row">
           <span class="storage-lib-path" id="storage-lib-path" title=""></span>
           <button class="btn-ghost storage-pick-btn" id="storage-pick-lib">更改目录…</button>
@@ -421,7 +492,7 @@
         <div class="storage-hint">「搜歌下载」保存的歌曲和拖拽进来的歌曲放在这里；默认在 C 盘用户目录，想省 C 盘空间可以改到 D 盘等其它磁盘。</div>
       </div>
       <div class="storage-block">
-        <div class="storage-block-title">读取的歌曲位置 <span class="storage-count" id="storage-ref-count"></span></div>
+        <div class="storage-block-title">📂 读取的歌曲位置 <span class="storage-count" id="storage-ref-count"></span></div>
         <div class="storage-refs" id="storage-refs"></div>
         <div class="storage-ref-actions">
           <button class="btn-ghost" id="storage-add-folder">＋ 读取文件夹</button>
@@ -429,11 +500,81 @@
         </div>
         <div class="storage-hint">这些位置里的歌曲原地读取，不复制、不占额外空间（文件夹会包含子文件夹）；同名 .lrc 歌词放在歌曲旁边即可识别。移除只取消读取，不会删除原文件。</div>
       </div>
+      <div class="storage-block">
+        <div class="storage-block-title">↩ 已移出歌单的歌曲 <span class="storage-count" id="hidden-count"></span></div>
+        <div class="storage-refs" id="hidden-list"><div class="storage-refs-empty">还没有被移出歌单的歌曲。</div></div>
+        <div class="storage-ref-actions" id="hidden-actions" hidden>
+          <button class="btn-ghost" id="hidden-restore-all">全部恢复</button>
+        </div>
+        <div class="storage-hint">在歌单里点「移出」的歌曲会列在这里，只从歌单隐藏、不删除本地文件；点「恢复」可重新加入歌单。想真正删除文件，请在歌单里点「删除」。</div>
+      </div>
+
+      <div class="set-block set-danger">
+        <div class="set-block-title">🗑 一键删除 <span class="set-block-sub">卸载本程序并清理它生成的全部文件</span></div>
+        <div class="set-tip" style="margin-top:0">点击后会先结束正在运行的相关进程（播放器服务、桌面歌词窗、下载任务等），再删除程序本体与全部缓存数据（配置、封面、下载的歌曲、歌词、合集等）。你「读取」的原位置歌曲文件夹不会被删除。</div>
+        <div class="set-actions">
+          <button class="set-btn danger" id="uninstall-btn">🗑 一键删除</button>
+        </div>
+      </div>
     </div>
     <div class="modal-foot">
-      <span class="dl-selected" id="storage-msg"></span>
+      <span class="dl-selected" id="settings-msg"></span>
       <div class="dl-foot-btns">
-        <button class="btn-ghost" id="storage-done">完成</button>
+        <button class="btn-ghost" id="settings-done">完成</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 一键删除确认：列出将删除的目录与不会删除的原位置歌曲文件夹 -->
+<div class="modal-backdrop" id="uninstall-modal" hidden>
+  <div class="modal uninstall-modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">🗑 一键删除（结束进程并清理文件）</div>
+        <div class="modal-sub">确认要删除的内容 · 删除后无法恢复</div>
+      </div>
+      <button class="modal-close" id="uninstall-close" title="关闭">×</button>
+    </div>
+    <div class="uninstall-body">
+      <div class="uninstall-warn">⚠️ 点击「确认删除」后会立即结束正在运行的播放器服务、桌面歌词窗和下载任务，并删除下面勾选的全部文件。此操作无法撤销；你「读取」的原位置音乐文件不会被删除。</div>
+      <div class="uninstall-list" id="uninstall-list"></div>
+      <div class="uninstall-kept" id="uninstall-kept"></div>
+    </div>
+    <div class="modal-foot">
+      <span class="dl-selected" id="uninstall-msg"></span>
+      <div class="dl-foot-btns">
+        <button class="btn-ghost" id="uninstall-cancel">取消</button>
+        <button class="set-btn danger" id="uninstall-confirm">确认删除全部</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 一键删除进度遮罩 -->
+<div class="uninstall-overlay" id="uninstall-overlay" hidden>
+  <div class="uninstall-box">
+    <div class="uninstall-box-title" id="uninstall-overlay-title">正在一键删除…</div>
+    <div class="uninstall-box-msg" id="uninstall-overlay-msg">正在结束相关进程并删除文件，请稍候…</div>
+  </div>
+</div>
+
+<!-- 通用确认弹窗（删除本地歌曲等不可恢复操作） -->
+<div class="modal-backdrop" id="confirm-modal" hidden>
+  <div class="modal confirm-modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="confirm-title">请确认</div>
+        <div class="modal-sub" id="confirm-sub"></div>
+      </div>
+      <button class="modal-close" id="confirm-close" title="关闭">×</button>
+    </div>
+    <div class="confirm-body" id="confirm-body"></div>
+    <div class="modal-foot">
+      <span class="dl-selected" id="confirm-msg"></span>
+      <div class="dl-foot-btns">
+        <button class="btn-ghost" id="confirm-cancel">取消</button>
+        <button class="set-btn danger" id="confirm-ok">确定</button>
       </div>
     </div>
   </div>
@@ -534,6 +675,38 @@
     <div class="modal-foot">
       <span class="dl-selected" id="coll-local-msg">已加入 0 首</span>
       <div class="dl-foot-btns"><button class="btn-ghost" id="coll-local-done">完成</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- 手机访问：同一 Wi-Fi 下扫码或输入地址 -->
+<div class="modal-backdrop" id="lan-modal" hidden>
+  <div class="modal lan-modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">📱 手机访问</div>
+        <div class="modal-sub">手机与电脑连接同一个 Wi-Fi，用手机相机/浏览器扫码，或在手机浏览器输入下面的地址即可打开（手机打开时界面会自动适配屏幕）</div>
+      </div>
+      <button class="modal-close" id="lan-close" title="关闭">×</button>
+    </div>
+    <div class="lan-body">
+      <div class="lan-qr" id="lan-qr"></div>
+      <div class="lan-info">
+        <div class="lan-label">在手机浏览器打开</div>
+        <div class="lan-urls" id="lan-urls"></div>
+        <div class="lan-tip" id="lan-tip"></div>
+        <div class="lan-steps">
+          <div class="lan-step"><b>1</b> 电脑和手机连同一个 Wi-Fi（同一个路由器）</div>
+          <div class="lan-step"><b>2</b> 手机扫码，或把上面的地址输入手机浏览器</div>
+          <div class="lan-step"><b>3</b> 首次打开若 Windows 弹出防火墙提示，请点「允许访问」（专用网络）</div>
+          <div class="lan-step"><b>4</b> 手机浏览器菜单里可「添加到主屏幕」，像 App 一样打开</div>
+        </div>
+        <div class="lan-tip lan-tip-warn">手机端可以听本地歌单和在线搜歌、管理自建合集、使用放大歌词页；删除本地文件、更改目录等涉及电脑文件的操作只能在电脑上进行。想关闭手机访问：在 config.json 里加 "lan": false 后重启程序。</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="dl-selected" id="lan-msg"></span>
+      <div class="dl-foot-btns"><button class="btn-ghost" id="lan-done">关闭</button></div>
     </div>
   </div>
 </div>

@@ -18,6 +18,8 @@ import ctypes
 import subprocess
 import threading
 import shutil
+import socket
+import ipaddress
 import tempfile
 import uuid
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -35,6 +37,10 @@ if BASE not in sys.path:
 import config
 import meta
 import cover_fetch
+try:
+    from qr_mini import qr_svg as _qr_svg   # 纯标准库二维码生成（手机访问弹窗展示扫码地址）
+except Exception:
+    _qr_svg = None
 
 MUSIC_FOLDER = config.MUSIC_FOLDER
 LYRIC_FOLDER = config.LYRIC_FOLDER
@@ -58,6 +64,65 @@ DL_PYTHON = sys.executable          # 搜索/下载 worker 只用标准库，直
 LX_SANDBOX = os.path.join(BASE, 'lx_sandbox.js')
 DL_STATE_PATH = os.path.join(BASE, 'dl_state.json')
 PORT = config.PORT
+LAN_ACCESS = bool(getattr(config, 'LAN_ACCESS', True))   # 是否允许局域网（手机）访问
+
+# 只允许电脑本机调用的接口（手机/局域网访问返回 403）：会操作电脑文件系统、系统进程或外部程序
+LAN_LOCAL_ONLY = frozenset((
+    '/api/shutdown', '/api/uninstall', '/api/uninstall/plan', '/api/tracks/delete', '/api/storage',
+    '/api/play', '/api/open', '/api/control', '/api/library/pick', '/api/library/refs',
+    '/api/library/refs/remove', '/api/lyric/pick', '/api/fx/launch', '/api/fx/setup', '/api/fx/control',
+))
+
+
+def _lan_ips():
+    """本机局域网 IPv4 地址（默认路由网卡优先，过滤回环与链路本地地址）"""
+    ips = []
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            s.connect(('10.255.255.255', 1))
+            ip = s.getsockname()[0]
+        finally:
+            s.close()
+        if ip and not ip.startswith('127.'):
+            ips.append(ip)
+    except Exception:
+        pass
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            ip = info[4][0]
+            if ip not in ips and not ip.startswith('127.'):
+                ips.append(ip)
+    except Exception:
+        pass
+    return [ip for ip in ips if not ip.startswith('169.254.')]
+
+
+def _is_loopback_client(handler):
+    """请求是否来自本机（127.0.0.1 / ::1）"""
+    client = (handler.client_address[0] if handler.client_address else '') or ''
+    try:
+        return ipaddress.ip_address(client.split('%')[0]).is_loopback
+    except ValueError:
+        return client == 'localhost'
+
+
+def lan_payload():
+    """手机访问信息：局域网地址列表 + 首个地址的二维码 SVG（手机扫码直接打开）"""
+    ips = _lan_ips()
+    urls = ['http://%s:%d' % (ip, PORT) for ip in ips]
+    qr = ''
+    if urls and _qr_svg:
+        try:
+            qr = _qr_svg(urls[0])
+        except Exception:
+            qr = ''
+    try:
+        host = socket.gethostname()
+    except Exception:
+        host = ''
+    return {'ok': True, 'enabled': bool(LAN_ACCESS), 'port': PORT, 'ips': ips, 'urls': urls,
+            'qr_svg': qr, 'hostname': host}
 
 for _d in (MUSIC_FOLDER, LYRIC_FOLDER, COVER_DIR):
     try:
@@ -68,6 +133,7 @@ for _d in (MUSIC_FOLDER, LYRIC_FOLDER, COVER_DIR):
 tracks = []
 track_by_id = {}
 track_by_file = {}   # 文件名(小写) -> 曲目，音频按文件名定位，避免 id 排序偏移错位
+track_by_base = {}   # 纯文件名(小写) -> 曲目（不含 @hash/ 引用前缀），合集种子兼容用
 lyrics = {}          # 曲名(小写) -> 歌词文本
 current_id = None
 play_history = []
@@ -81,6 +147,9 @@ dl_jobs = {}         # job_id -> {'proc': Popen, 'job_file': path, 'created': ts
 MAX_DL_JOBS = 8      # 同时进行的下载任务上限（每个任务内部还会并发下载多首）
 KEEP_DL_JOBS = 12    # 保留的历史任务记录数
 _library_sig = None  # 上次扫描时音乐库的轻量指纹，用于发现外部拷入/删除
+# 移出歌单的歌曲清单（保存在数据根目录）：只隐藏不删文件，可随时恢复
+HIDDEN_PATH = os.path.join(os.path.dirname(USER_CONFIG_PATH) or BASE, 'playlist_hidden.json')
+hidden_lock = threading.RLock()
 
 # Windows 媒体键
 VK_MEDIA_NEXT_TRACK = 0xB0
@@ -265,12 +334,15 @@ def _rebind_paths(ts):
 
 
 def load_catalog(force=False):
-    """加载或重建歌单缓存（音乐库 + 引用目录；引用目录只读取原始位置）"""
-    global tracks, track_by_id, track_by_file, lyrics, _library_sig
+    """加载或重建歌单缓存（音乐库 + 引用目录；引用目录只读取原始位置）。
+    缓存始终保存完整扫描结果，再按 playlist_hidden.json 过滤移出歌单的歌曲，
+    这样移出/恢复不需要重扫文件，移动缓存目录后按文件名+大小也能继续匹配。"""
+    global tracks, track_by_id, track_by_file, track_by_base, lyrics, _library_sig
     with catalog_lock:
         inputs = catalog_inputs(force_refs=True)
         roots = [MUSIC_FOLDER] + list(EXTRA_PATHS)
         loaded = False
+        all_tracks = []
         if not force and os.path.exists(CATALOG_PATH):
             try:
                 with open(CATALOG_PATH, 'r', encoding='utf-8') as fp:
@@ -280,8 +352,8 @@ def load_catalog(force=False):
                     cached = data['tracks']
                     if not _rebind_paths(cached):
                         raise ValueError('曲目文件缺失，重新扫描')
-                    tracks = cached
-                    print('已从缓存加载歌单:', len(tracks), '首')
+                    all_tracks = cached
+                    print('已从缓存加载歌单:', len(all_tracks), '首')
                     loaded = True
                 else:
                     raise ValueError('歌单来源或文件变化，重新扫描')
@@ -289,18 +361,23 @@ def load_catalog(force=False):
                 print('缓存失效:', e)
         if not loaded:
             print('正在扫描歌单...')
-            tracks = _scan_library_tracks()
+            all_tracks = _scan_library_tracks()
             try:
                 with open(CATALOG_PATH, 'w', encoding='utf-8') as fp:
                     json.dump({'v': 2, 'roots': roots, 'inputs': inputs,
-                               'updated': time.time(), 'tracks': tracks},
+                               'updated': time.time(), 'tracks': all_tracks},
                               fp, ensure_ascii=False)
             except Exception as e:
                 print('写入歌单缓存失败:', e)
-            print('扫描完成并缓存:', len(tracks), '首（其中引用目录 %d 首）'
-                  % sum(1 for t in tracks if t.get('ref')))
+            print('扫描完成并缓存:', len(all_tracks), '首（其中引用目录 %d 首）'
+                  % sum(1 for t in all_tracks if t.get('ref')))
+        tracks = _apply_hidden(all_tracks)
+        hidden_n = len(all_tracks) - len(tracks)
+        if hidden_n:
+            print('已按「移出歌单」清单隐藏:', hidden_n, '首')
         track_by_id = {t['id']: t for t in tracks}
         track_by_file = {t['file'].lower(): t for t in tracks}
+        track_by_base = {(t.get('name') or os.path.basename(t.get('file') or '')).lower(): t for t in tracks}
         apply_album_covers()      # 先用已抓取并缓存的网络专辑封面回填
         apply_singer_covers()     # 仍无封面的再用歌手图兜底
         enqueue_missing_covers()  # 其余缺封面的交给后台线程首次联网抓取
@@ -347,6 +424,224 @@ def _track_abs(t):
         return None
     alt = os.path.join(MUSIC_FOLDER, t.get('name') or t.get('file', ''))
     return alt if os.path.isfile(alt) else None
+
+
+# ---------------- 歌单歌曲：移出歌单（隐藏，不删文件）/ 恢复 / 删除本地文件 ----------------
+def _track_key(t):
+    """歌单曲目稳定标识：引用曲目按文件绝对路径；音乐库曲目按 文件名+大小（更改缓存目录后仍能匹配）"""
+    if t.get('ref'):
+        p = os.path.normcase(os.path.normpath(os.path.abspath(t.get('path') or '')))
+        return 'p:' + p
+    return 'f:%s|%d' % (str(t.get('file') or t.get('name') or '').lower(), int(t.get('size') or 0))
+
+
+def _read_hidden():
+    with hidden_lock:
+        try:
+            with open(HIDDEN_PATH, 'r', encoding='utf-8') as fp:
+                data = json.load(fp)
+        except Exception:
+            return {}
+        items = data.get('items') if isinstance(data, dict) else None
+        if not isinstance(items, dict):
+            return {}
+        return {str(k): v for k, v in items.items() if isinstance(v, dict)}
+
+
+def _write_hidden(items):
+    with hidden_lock:
+        return _write_json_atomic(HIDDEN_PATH, {'v': 1, 'updated': time.time(), 'items': items})
+
+
+def _apply_hidden(ts):
+    hidden = _read_hidden()
+    if not hidden:
+        return list(ts)
+    return [t for t in ts if _track_key(t) not in hidden]
+
+
+def playlist_hidden_items():
+    items = list(_read_hidden().values())
+    items.sort(key=lambda x: -(float(x.get('at') or 0)))
+    return items
+
+
+def _find_track_by_body(body):
+    if not isinstance(body, dict):
+        return None
+    tid = body.get('id')
+    t = None
+    if tid is not None:
+        try:
+            t = track_by_id.get(int(tid))
+        except (TypeError, ValueError):
+            t = None
+    if t is None:
+        f = str(body.get('file') or '').lower()
+        if f:
+            t = track_by_file.get(f)
+    return t
+
+
+def _sync_all_collection_from_tracks():
+    """让自动合集「我的歌单」跟随当前歌单（移出/恢复/删除歌曲后同步），自建合集原样保留"""
+    global collections_cache, collections_auto_n
+    try:
+        with collections_lock:
+            data = load_collections()
+            if not any(c.get('id') == 'all' for c in (data.get('collections') or [])):
+                return
+            keep = _collections_keep_custom(data)
+            new = {'version': 1, 'updated': time.time(),
+                   'collections': build_collections_from_tracks(tracks) + keep}
+            if _write_collections_locked(new):
+                collections_cache = new
+                collections_auto_n = -1
+    except Exception as e:
+        print('同步「我的歌单」合集失败:', e)
+
+
+def playlist_remove(body):
+    """把一首歌移出歌单（文件保留在磁盘，记录到 playlist_hidden.json，可在设置里恢复）"""
+    t = _find_track_by_body(body)
+    if not t:
+        return {'error': '未找到这首歌（可能已被移出歌单或删除）'}
+    key = _track_key(t)
+    hidden = _read_hidden()
+    hidden[key] = {
+        'key': key,
+        'title': t.get('title') or t.get('name') or '',
+        'artist': t.get('artist') or '',
+        'album': t.get('album') or '',
+        'file': t.get('file') or '',
+        'name': t.get('name') or '',
+        'path': t.get('path') or '',
+        'size': int(t.get('size') or 0),
+        'at': time.time(),
+    }
+    if not _write_hidden(hidden):
+        return {'error': '保存失败：无法写入数据目录（%s）' % HIDDEN_PATH}
+    load_catalog()
+    _sync_all_collection_from_tracks()
+    return {'ok': True, 'key': key, 'title': hidden[key]['title'], 'hidden': len(hidden),
+            'count': len(tracks), 'message': '已移出歌单（文件保留在原位置）'}
+
+
+def playlist_restore(body):
+    """恢复被移出歌单的歌曲：按 key 或全部恢复"""
+    body = body if isinstance(body, dict) else {}
+    hidden = _read_hidden()
+    if body.get('all'):
+        n, hidden = len(hidden), {}
+    else:
+        keys = body.get('keys') if isinstance(body.get('keys'), list) else [body.get('key')]
+        n = 0
+        for k in keys or []:
+            k = str(k or '')
+            if k in hidden:
+                del hidden[k]
+                n += 1
+    if not n:
+        return {'ok': True, 'restored': 0, 'hidden': len(hidden), 'count': len(tracks)}
+    if not _write_hidden(hidden):
+        return {'error': '保存失败：无法写入数据目录（%s）' % HIDDEN_PATH}
+    load_catalog()
+    _sync_all_collection_from_tracks()
+    return {'ok': True, 'restored': n, 'hidden': len(hidden), 'count': len(tracks)}
+
+
+def _delete_scope_ok(t, p):
+    """删除本地歌曲的安全范围：只允许音乐库内的曲目、或位于已读取文件夹/单曲引用里的文件"""
+    try:
+        if os.path.splitext(p)[1].lower() not in meta.AUDIO_EXTS:
+            return False
+    except Exception:
+        return False
+    if not t.get('ref'):
+        lib = os.path.normcase(os.path.abspath(MUSIC_FOLDER))
+        return os.path.normcase(os.path.dirname(os.path.abspath(p))) == lib
+    try:
+        np_ = os.path.normcase(os.path.abspath(p))
+    except Exception:
+        return False
+    for r in list(EXTRA_PATHS) + [t.get('ref') or '']:
+        if not r:
+            continue
+        try:
+            if os.path.isdir(r) and _is_within(p, r):
+                return True
+            if os.path.isfile(r) and os.path.normcase(os.path.abspath(r)) == np_:
+                return True
+        except OSError:
+            pass
+    return False
+
+
+def delete_local_track(body):
+    """删除本地歌曲文件（从读取的文件夹 / 音乐库中删除），并从歌单与自动合集移除。
+    可选 collection_id：同时把这首歌从该自建合集里移除。"""
+    global EXTRA_PATHS
+    t = _find_track_by_body(body)
+    if not t:
+        return {'error': '未找到这首歌（可能已被移出歌单或删除）'}
+    p = _track_abs(t)
+    if not p or not os.path.isfile(p):
+        return {'error': '本地文件不存在或已被移动，无需再删除'}
+    if not _delete_scope_ok(t, p):
+        return {'error': '出于安全考虑，只能删除音乐库或已读取文件夹里的歌曲文件'}
+    title = t.get('title') or t.get('name') or ''
+    key = _track_key(t)
+    last_err = None
+    for _i in range(6):
+        try:
+            os.remove(p)
+            last_err = None
+            break
+        except FileNotFoundError:
+            last_err = None
+            break
+        except PermissionError as e:
+            last_err = e
+            time.sleep(0.15)
+        except OSError as e:
+            return {'error': '删除文件失败：%s' % e}
+    if last_err is not None:
+        return {'error': '文件正在被占用（可能正在播放），请先暂停或切换到其它歌曲后再试'}
+    # 单曲引用：文件被删后引用已失效，顺手从读取位置里移除
+    removed_ref = False
+    ref = t.get('ref') or ''
+    if ref:
+        try:
+            if os.path.normcase(os.path.abspath(ref)) == os.path.normcase(os.path.abspath(p)):
+                before = len(EXTRA_PATHS)
+                EXTRA_PATHS = [r for r in EXTRA_PATHS
+                               if os.path.normcase(os.path.abspath(r)) != os.path.normcase(os.path.abspath(ref))]
+                if len(EXTRA_PATHS) != before:
+                    removed_ref = True
+                    _invalidate_ref_stamp()
+                    _save_user_storage()
+        except Exception:
+            pass
+    # 已隐藏列表里同一首歌的记录也清掉（文件已不存在）
+    hidden = _read_hidden()
+    if key in hidden:
+        hidden.pop(key, None)
+        _write_hidden(hidden)
+    try:
+        load_catalog(force=True)
+    except Exception as e:
+        return {'error': '文件已删除，但刷新歌单失败：%s' % e}
+    _sync_all_collection_from_tracks()
+    coll_removed = False
+    cid = str(body.get('collection_id') or '')
+    if cid:
+        rc = remove_song_from_collection(cid, song={
+            'title': title, 'artist': t.get('artist') or '', 'album': t.get('album') or '',
+            'duration': t.get('duration') or 0, 'file': t.get('file') or ''})
+        coll_removed = bool(rc.get('ok'))
+    return {'ok': True, 'title': title, 'path': p, 'name': os.path.basename(p),
+            'count': len(tracks), 'hidden': len(_read_hidden()),
+            'removed_ref': removed_ref, 'collection_removed': coll_removed}
 
 
 def _cover_kind(t):
@@ -503,44 +798,47 @@ def _set_track_cover_file(key, fn):
         cover_rev += 1
 
 
-def _fetch_one_cover(key):
-    """抓取一首本地曲目的封面：成功写 covers/album_<hash>.<ext>，没搜到记 miss"""
+def _fetch_one_cover(key, force=False):
+    """抓取一首本地曲目的封面：成功写 covers/album_<hash>.<ext>，没搜到记 miss。
+    返回 ok 成功(含本来就有缓存) / miss 没搜到 / net 网络异常 / skip 无歌名或曲目不存在 / err 写盘失败"""
     global cover_fetched
     t = track_by_file.get(key)
     if not t:
-        return
+        return 'skip'
     h = hashlib.md5(key.encode('utf-8')).hexdigest()[:12]
     fn = _album_cover_file(t)
     if fn:
         _set_track_cover_file(key, fn)
-        return
+        return 'ok'
     title = (t.get('title') or '').strip()
     artist = (t.get('artist') or '').strip()
     if not title:
-        return
+        return 'skip'
     try:
         got = cover_fetch.find_cover(title, artist, t.get('album') or '', t.get('duration') or 0)
     except cover_fetch.CoverNetError:
-        return      # 网络异常：不记失败，下次启动 / 重扫再试
+        return 'net'      # 网络异常：不记失败，下次启动 / 重扫再试
     if not got:
         _record_cover_miss('miss', h)
-        return
+        return 'miss'
     ext = got.get('ext') if got.get('ext') in ('jpg', 'png') else 'jpg'
     fn = 'album_%s.%s' % (h, ext)
-    tmp = os.path.join(COVER_DIR, fn + '.tmp')
+    tmp = os.path.join(COVER_DIR, fn + '.tmp.%d' % threading.get_ident())
     try:
+        os.makedirs(COVER_DIR, exist_ok=True)
         with open(tmp, 'wb') as fp:
             fp.write(got['bytes'])
         os.replace(tmp, os.path.join(COVER_DIR, fn))
     except OSError as e:
         print('写入封面缓存失败:', e)
-        return
+        return 'err'
     with cover_state_lock:
         (_cover_state().get('miss') or {}).pop(h, None)
     _save_cover_state()
     _set_track_cover_file(key, fn)
     cover_fetched += 1
     print('封面已缓存: %s - %s -> %s（%s, %dKB）' % (title, artist, fn, got.get('provider'), len(got['bytes']) // 1024))
+    return 'ok'
 
 
 def _cover_worker():
@@ -591,16 +889,113 @@ def enqueue_missing_covers():
         print('后台抓取专辑封面: %d 首待处理' % added)
 
 
+# ---------- 一键抓取缺失封面：手动任务，顺序抓取全部缺封面歌曲并统计「抓到 / 未找到」 ----------
+cover_task_lock = threading.Lock()
+cover_task = {'running': False, 'total': 0, 'done': 0, 'ok': 0, 'miss': 0, 'failed': 0,
+              'current': '', 'started': 0.0, 'finished': 0.0, 'message': ''}
+
+
+def missing_cover_keys():
+    """当前仍缺封面（无内嵌封面、无网络专辑封面缓存）且有歌名的曲目 file（小写）列表"""
+    out, seen = [], set()
+    for t in list(tracks):
+        if _cover_kind(t) in ('embed', 'album'):
+            continue
+        key = (t.get('file') or '').lower()
+        if not key or key in seen or not (t.get('title') or '').strip():
+            continue
+        seen.add(key)
+        out.append(key)
+    return out
+
+
+def _cover_task_worker(keys):
+    try:
+        for i, key in enumerate(keys):
+            with cover_task_lock:
+                if not cover_task['running']:
+                    break
+                t = track_by_file.get(key)
+                cover_task['current'] = (t.get('title') or '') if t else ''
+            # 自动后台线程可能正好在抓同一首：等它结束再判断（已抓到则直接算成功）
+            for _ in range(75):
+                with cover_cond:
+                    cur = cover_current[0]
+                if cur != key:
+                    break
+                time.sleep(0.2)
+            t = track_by_file.get(key)
+            if t and _cover_kind(t) == 'album':
+                res = 'ok'
+            else:
+                res = _fetch_one_cover(key, force=True)
+            with cover_task_lock:
+                cover_task['done'] = i + 1
+                cover_task['current'] = ''
+                if res == 'ok':
+                    cover_task['ok'] += 1
+                elif res == 'net':
+                    cover_task['failed'] += 1
+                else:
+                    cover_task['miss'] += 1
+            time.sleep(0.12)
+    except Exception as e:
+        with cover_task_lock:
+            cover_task['message'] = 'error: %s' % e
+    finally:
+        with cover_task_lock:
+            cover_task['running'] = False
+            cover_task['current'] = ''
+            cover_task['finished'] = time.time()
+            if not cover_task.get('message') or cover_task.get('message') == 'running':
+                cover_task['message'] = 'done'
+        with cover_cond:
+            for k in keys:
+                cover_queued.discard(k)
+
+
+def start_cover_fetch():
+    """一键抓取缺失封面：忽略失败冷却，顺序重试所有没封面的歌；返回任务初始状态"""
+    with cover_task_lock:
+        if cover_task['running']:
+            return dict(cover_task, started_now=False)
+        keys = missing_cover_keys()
+        if not keys:
+            return {'running': False, 'total': 0, 'done': 0, 'ok': 0, 'miss': 0, 'failed': 0,
+                    'current': '', 'started': 0.0, 'finished': 0.0,
+                    'message': '所有歌曲都已有封面', 'started_now': False}
+        key_set = set(keys)
+        with cover_cond:
+            # 从自动队列里摘掉这些歌交给手动任务，并占用 queued 防止自动线程重复入队
+            keep = deque(k for k in cover_queue if k not in key_set)
+            cover_queue.clear()
+            cover_queue.extend(keep)
+            for k in keys:
+                cover_queued.add(k)
+        cover_task.update({'running': True, 'total': len(keys), 'done': 0, 'ok': 0, 'miss': 0,
+                           'failed': 0, 'current': '', 'started': time.time(), 'finished': 0.0,
+                           'message': 'running'})
+        init = dict(cover_task)
+    threading.Thread(target=_cover_task_worker, args=(keys,), name='cover-task', daemon=True).start()
+    return dict(init, started_now=True)
+
+
 def cover_status():
-    """前端轮询：还有多少首在抓、以及已缓存的专辑封面映射（file -> /covers/album_*）"""
+    """前端轮询：自动抓取队列剩余数、缺封面数量、一键抓取任务进度、已缓存的专辑封面映射"""
     with cover_cond:
         pending = len(cover_queue) + (1 if cover_current[0] else 0)
     covers = {}
+    missing = 0
     for t in tracks:
-        if _cover_kind(t) == 'album':
+        kind = _cover_kind(t)
+        if kind == 'album':
             covers[t.get('file') or ''] = t.get('cover') or ''
+        elif kind != 'embed' and (t.get('title') or '').strip():
+            missing += 1
+    with cover_task_lock:
+        task = dict(cover_task)
     return {'pending': pending, 'rev': cover_rev, 'fetched': cover_fetched,
-            'total': len(tracks), 'covers': covers}
+            'total': len(tracks), 'missing': missing, 'task': task, 'covers': covers}
 
 
 def online_cover(title, artist, album=''):
@@ -2437,11 +2832,23 @@ def _ensure_collections_synced():
                 _write_collections_locked(data)
 
 
+def _track_by_song_file(f):
+    """合集条目 file 找本地曲目：先精确匹配（库内为文件名、引用目录为 @hash/文件名），
+    再按纯文件名兜底（合集种子可能来自另一台电脑 / 读取位置变过）"""
+    f = (f or '').strip()
+    if not f:
+        return None
+    t = track_by_file.get(f.lower())
+    if t is not None:
+        return t
+    base = os.path.basename(f.replace('\\', '/')).lower()
+    return track_by_base.get(base) if base else None
+
+
 def _collection_cover(songs):
     """合集封面：取前几首歌里第一个有封面的本地曲目（没有就留空，前端用渐变字块）"""
     for s in (songs or [])[:15]:
-        f = s.get('file') or ''
-        t = track_by_file.get(f.lower()) if f else None
+        t = _track_by_song_file(s.get('file') or '')
         if t and t.get('cover'):
             return t['cover']
     return ''
@@ -2478,10 +2885,11 @@ def collection_detail(cid):
                 'album': _clean_album(s.get('album')),
                 'duration': float(s.get('duration') or 0),
             }
-            f = s.get('file') or ''
+            f = (s.get('file') or '').strip()
+            t = _track_by_song_file(f) if f else None
             if f:
-                item['file'] = f      # 前端据此判断本机是否有这首歌的本地文件（有则直接读本地，没有则在线试听）
-            t = track_by_file.get(f.lower()) if f else None
+                # 命中本地曲目时用当前曲目真正的 file（种子/旧数据的前缀可能与本机不一致），保证前端能直接本地播放
+                item['file'] = (t.get('file') if t else '') or f
             if t and t.get('cover'):
                 item['cover'] = t['cover']
             songs.append(item)
@@ -2987,6 +3395,7 @@ def subtitle_update(body):
         snap = dict(subtitle_state)
     snap['ok'] = True
     snap['enabled'] = subtitle_proc_alive()
+    snap['settings'] = subtitle_cfg_public()
     return snap
 
 
@@ -2995,7 +3404,401 @@ def subtitle_snapshot():
         snap = dict(subtitle_state)
     snap['ok'] = True
     snap['enabled'] = subtitle_proc_alive()
+    snap['settings'] = subtitle_cfg_public()
     return snap
+
+
+# ---------------- 设置：界面主题 / 字体 / 桌面歌词 / 一键删除 ----------------
+DEFAULT_UI = {'preset': 'violet', 'bg': '#0b0e17', 'bg2': '#111626', 'accent': '#8b6cff',
+              'accent2': '#ff6e9c', 'text': '#eef1f8', 'font_scale': 1.0}
+UI_COLOR_FIELDS = ('bg', 'bg2', 'accent', 'accent2', 'text')
+UI_FONT_MIN, UI_FONT_MAX = 0.85, 1.3
+
+
+def _norm_hex_color(value, default=None):
+    """规范化颜色为 #rrggbb（接受 #rgb / #rrggbb），非法返回 default"""
+    v = str(value or '').strip()
+    if re.fullmatch(r'#[0-9a-fA-F]{6}', v):
+        return v.lower()
+    if re.fullmatch(r'#[0-9a-fA-F]{3}', v):
+        return ('#' + ''.join(c * 2 for c in v[1:])).lower()
+    return default
+
+
+def ui_settings_public():
+    raw = config.load_user_config().get('ui')
+    out = dict(DEFAULT_UI)
+    if isinstance(raw, dict):
+        for k in UI_COLOR_FIELDS:
+            c = _norm_hex_color(raw.get(k), '')
+            if c:
+                out[k] = c
+        try:
+            fs = float(raw.get('font_scale'))
+            out['font_scale'] = round(min(UI_FONT_MAX, max(UI_FONT_MIN, fs)), 3)
+        except (TypeError, ValueError):
+            pass
+        if isinstance(raw.get('preset'), str) and raw.get('preset').strip():
+            out['preset'] = raw['preset'].strip()[:20]
+    return out
+
+
+def update_ui_settings(patch):
+    if not isinstance(patch, dict):
+        return ui_settings_public()
+    out = ui_settings_public()
+    for k in UI_COLOR_FIELDS:
+        if k in patch:
+            c = _norm_hex_color(patch.get(k), '')
+            if c:
+                out[k] = c
+    if isinstance(patch.get('preset'), str) and patch.get('preset').strip():
+        out['preset'] = patch['preset'].strip()[:20]
+    if 'font_scale' in patch:
+        try:
+            out['font_scale'] = round(min(UI_FONT_MAX, max(UI_FONT_MIN, float(patch.get('font_scale')))), 3)
+        except (TypeError, ValueError):
+            pass
+    try:
+        config.save_user_config({'ui': out})
+    except Exception as e:
+        print('保存界面设置失败:', e)
+    return out
+
+
+# 桌面歌词（subtitle_overlay.py）显示配置：与字幕窗共用数据目录的 subtitle.json（x / y / scale 由字幕窗写入）
+SUBTITLE_CFG_PATH = os.path.join(os.path.dirname(USER_CONFIG_PATH) or BASE, 'subtitle.json')
+DEFAULT_SUBTITLE = {'played_color': '#ffffff', 'next_color': '#e8ecfa', 'scale': 1.0, 'locked': False}
+SUBTITLE_SCALE_MIN, SUBTITLE_SCALE_MAX = 0.6, 1.8
+subtitle_cfg_lock = threading.RLock()
+_subtitle_cfg_cache = {'sig': None, 'data': {}}
+
+
+def _read_subtitle_file():
+    try:
+        st = os.stat(SUBTITLE_CFG_PATH)
+        sig = (st.st_mtime_ns, st.st_size)
+    except OSError:
+        return {}
+    with subtitle_cfg_lock:
+        if _subtitle_cfg_cache['sig'] == sig:
+            return dict(_subtitle_cfg_cache['data'])
+        try:
+            with open(SUBTITLE_CFG_PATH, 'r', encoding='utf-8') as fp:
+                d = json.load(fp)
+            if not isinstance(d, dict):
+                d = {}
+        except Exception:
+            d = {}
+        _subtitle_cfg_cache['sig'] = sig
+        _subtitle_cfg_cache['data'] = d
+        return dict(d)
+
+
+def subtitle_cfg_public():
+    raw = _read_subtitle_file()
+    out = dict(DEFAULT_SUBTITLE)
+    pc = _norm_hex_color(raw.get('played_color'), '')
+    if pc:
+        out['played_color'] = pc
+    nc = _norm_hex_color(raw.get('next_color'), '')
+    if nc:
+        out['next_color'] = nc
+    try:
+        out['scale'] = round(min(SUBTITLE_SCALE_MAX, max(SUBTITLE_SCALE_MIN, float(raw.get('scale')))), 3)
+    except (TypeError, ValueError):
+        pass
+    out['locked'] = bool(raw.get('locked'))
+    return out
+
+
+def update_subtitle_cfg(patch):
+    with subtitle_cfg_lock:
+        raw = dict(_read_subtitle_file())
+        if isinstance(patch, dict):
+            for k in ('played_color', 'next_color'):
+                if k in patch:
+                    c = _norm_hex_color(patch.get(k), '')
+                    if c:
+                        raw[k] = c
+            if 'scale' in patch:
+                try:
+                    raw['scale'] = round(min(SUBTITLE_SCALE_MAX, max(SUBTITLE_SCALE_MIN,
+                                                              float(patch.get('scale')))), 3)
+                except (TypeError, ValueError):
+                    pass
+            if 'locked' in patch:
+                raw['locked'] = bool(patch.get('locked'))
+        try:
+            os.makedirs(os.path.dirname(SUBTITLE_CFG_PATH) or '.', exist_ok=True)
+            tmp = SUBTITLE_CFG_PATH + '.tmp.%d' % os.getpid()
+            with open(tmp, 'w', encoding='utf-8') as fp:
+                json.dump(raw, fp, ensure_ascii=False)
+            os.replace(tmp, SUBTITLE_CFG_PATH)
+            _subtitle_cfg_cache['sig'] = None
+            _subtitle_cfg_cache['data'] = {}
+        except Exception as e:
+            print('保存桌面歌词设置失败:', e)
+    return subtitle_cfg_public()
+
+
+def settings_payload():
+    return {'ok': True, 'ui': ui_settings_public(), 'subtitle': subtitle_cfg_public(),
+            'defaults': {'ui': dict(DEFAULT_UI), 'subtitle': dict(DEFAULT_SUBTITLE)}}
+
+
+def apply_settings_post(body):
+    if not isinstance(body, dict):
+        body = {}
+    if isinstance(body.get('ui'), dict):
+        update_ui_settings(body['ui'])
+    if isinstance(body.get('subtitle'), dict):
+        update_subtitle_cfg(body['subtitle'])
+    return settings_payload()
+
+
+# ---------------- 一键删除：结束相关进程并清理程序生成的全部文件 ----------------
+class _PE32W(ctypes.Structure):
+    _fields_ = [
+        ('dwSize', ctypes.c_ulong), ('cntUsage', ctypes.c_ulong), ('th32ProcessID', ctypes.c_ulong),
+        ('th32DefaultHeapID', ctypes.c_void_p), ('th32ModuleID', ctypes.c_ulong),
+        ('cntThreads', ctypes.c_ulong), ('th32ParentProcessID', ctypes.c_ulong),
+        ('pcPriClassBase', ctypes.c_long), ('dwFlags', ctypes.c_ulong),
+        ('szExeFile', ctypes.c_wchar * 260),
+    ]
+
+
+def _proc_image_path(pid):
+    try:
+        k32 = ctypes.windll.kernel32
+        h = k32.OpenProcess(0x1000, False, int(pid))   # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h:
+            return ''
+        try:
+            buf = ctypes.create_unicode_buffer(1024)
+            size = ctypes.c_ulong(1024)
+            if k32.QueryFullProcessImageNameW(h, 0, buf, ctypes.byref(size)):
+                return buf.value
+            return ''
+        finally:
+            k32.CloseHandle(h)
+    except Exception:
+        return ''
+
+
+def _list_process_images():
+    """列出系统所有进程 (pid, 可执行文件完整路径)"""
+    out = []
+    if os.name != 'nt':
+        return out
+    try:
+        k32 = ctypes.windll.kernel32
+        snap = k32.CreateToolhelp32Snapshot(0x2, 0)   # TH32CS_SNAPPROCESS
+        if not snap or snap == -1:
+            return out
+        try:
+            pe = _PE32W()
+            pe.dwSize = ctypes.sizeof(_PE32W)
+            ok = k32.Process32FirstW(snap, ctypes.byref(pe))
+            while ok:
+                pid = int(pe.th32ProcessID)
+                if pid:
+                    out.append((pid, _proc_image_path(pid)))
+                ok = k32.Process32NextW(snap, ctypes.byref(pe))
+        finally:
+            k32.CloseHandle(snap)
+    except Exception:
+        pass
+    return out
+
+
+def _kill_pids(pids):
+    for pid in pids:
+        try:
+            k32 = ctypes.windll.kernel32
+            h = k32.OpenProcess(0x0001, False, int(pid))   # PROCESS_TERMINATE
+            if h:
+                try:
+                    k32.TerminateProcess(h, 1)
+                finally:
+                    k32.CloseHandle(h)
+        except Exception:
+            pass
+
+
+def _path_norm(p):
+    return os.path.normcase(os.path.normpath(p)) if p else ''
+
+
+def _path_within(path, root):
+    if not path or not root:
+        return False
+    p = _path_norm(path)
+    r = _path_norm(root)
+    return p == r or p.startswith(r.rstrip('\\/') + os.sep)
+
+
+def _safe_delete_root(p):
+    """防止误删磁盘根目录 / 用户主目录 / 桌面文档等个人目录 / 源码仓库"""
+    if not p:
+        return False
+    rp = os.path.abspath(p)
+    if os.path.dirname(rp) == rp:
+        return False
+    home = os.path.abspath(os.path.expanduser('~'))
+    if _path_norm(rp) == _path_norm(home):
+        return False
+    for sub in ('Desktop', 'Documents', 'Downloads', 'Pictures', 'Videos', 'Music', 'AppData',
+                '桌面', '文档', '下载', '图片', '音乐'):
+        if _path_norm(rp) == _path_norm(os.path.join(home, sub)):
+            return False
+    if os.path.isdir(os.path.join(rp, '.git')):
+        return False
+    return True
+
+
+def _uninstall_targets():
+    """计算一键删除目标：数据根目录、程序目录（便携版）、外部自定义缓存目录、启动器 exe。
+    「读取」的歌曲原位置（EXTRA_PATHS）绝不删除。"""
+    data_root = os.path.abspath(os.path.dirname(USER_CONFIG_PATH) or BASE)
+    base = os.path.abspath(BASE)
+    items, kept = [], []
+    if os.path.isdir(data_root) and _safe_delete_root(data_root):
+        label = ('程序与数据目录（程序本体、配置、缓存歌曲、封面缓存）'
+                 if os.path.normcase(data_root) == os.path.normcase(base)
+                 else '程序数据目录（配置、缓存歌曲、歌词、封面缓存、合集、下载记录）')
+        items.append({'id': 'main', 'path': data_root, 'label': label, 'required': True, 'external': False})
+    elif os.path.isdir(data_root):
+        kept.append({'label': '程序数据目录（位于受保护位置，未纳入删除）', 'path': data_root})
+    if os.path.normcase(base) != os.path.normcase(data_root) and not _path_within(base, data_root) \
+            and os.path.isdir(base) and _safe_delete_root(base):
+        items.append({'id': 'base', 'path': base, 'label': '程序文件目录', 'required': True, 'external': False})
+    if MUSIC_FOLDER and os.path.isdir(MUSIC_FOLDER):
+        mf = os.path.abspath(MUSIC_FOLDER)
+        covered = any(_path_within(mf, it['path']) for it in items)
+        if not covered:
+            refs_inside = any(_path_within(r, mf) or _path_within(mf, r) for r in EXTRA_PATHS)
+            if _safe_delete_root(mf) and not refs_inside:
+                items.append({'id': 'music', 'path': mf, 'external': True, 'required': False,
+                              'label': '自定义缓存 / 下载目录（下载的歌曲、歌词、歌手图）'})
+            else:
+                kept.append({'label': '缓存 / 下载目录（含可能不属于本程序的歌曲，已保留）', 'path': mf})
+    exe = os.environ.get('DHH_EXE_PATH') or ''
+    if exe and os.path.isfile(exe) and not any(_path_within(exe, it['path']) for it in items):
+        items.append({'id': 'exe', 'path': os.path.abspath(exe), 'external': True, 'required': False,
+                      'label': '启动器程序（大杂烩音乐播放器 exe 本身）'})
+    for r in EXTRA_PATHS:
+        kept.append({'label': '原地读取的歌曲位置（不会删除）', 'path': r})
+    mode = 'single' if (_path_within(base, data_root) and os.path.normcase(base) != os.path.normcase(data_root)) else (
+        'portable' if os.path.normcase(base) == os.path.normcase(data_root) else 'custom')
+    return {'ok': True, 'mode': mode, 'items': items, 'kept': kept}
+
+
+def uninstall_plan():
+    plan = _uninstall_targets()
+    roots = [it['path'] for it in plan['items']]
+    me = os.getpid()
+    n = 0
+    for pid, img in _list_process_images():
+        if pid != me and img and any(_path_within(img, r) for r in roots):
+            n += 1
+    plan['processes'] = n
+    return plan
+
+
+def _prepare_uninstall(ids):
+    plan = _uninstall_targets()
+    by_id = {it['id']: it for it in plan['items']}
+    if ids is None:
+        ids = list(by_id.keys())
+    if not isinstance(ids, list):
+        return {'error': '参数格式不正确'}
+    chosen = []
+    for it in plan['items']:
+        if it['required']:
+            chosen.append(it['path'])
+    for i in ids:
+        it = by_id.get(str(i))
+        if it and it['path'] not in chosen:
+            chosen.append(it['path'])
+    chosen = [p for p in chosen if os.path.exists(p)]
+    if not chosen:
+        return {'error': '没有可删除的文件'}
+    return {'paths': chosen}
+
+
+def _spawn_cleanup(paths):
+    """用 PowerShell 延迟清理：等服务退出后循环尝试删除（最多约 30 秒，处理文件占用）"""
+    if os.name != 'nt':
+        return
+    def q(t):
+        return "'" + str(t).replace("'", "''") + "'"
+    arr = ','.join(q(t) for t in paths)
+    ps = (
+        "Start-Sleep -Milliseconds 700;"
+        "$targets = @(%s);"
+        "for ($i = 0; $i -lt 60; $i++) {"
+        "  $left = 0;"
+        "  foreach ($t in $targets) {"
+        "    if (Test-Path -LiteralPath $t) {"
+        "      try { Remove-Item -LiteralPath $t -Recurse -Force -ErrorAction Stop } catch { }"
+        "      if (Test-Path -LiteralPath $t) { $left++ }"
+        "    }"
+        "  }"
+        "  if ($left -eq 0) { break }"
+        "  Start-Sleep -Milliseconds 500"
+        "}"
+    ) % arr
+    enc = base64.b64encode(ps.encode('utf-16le')).decode('ascii')
+    sysroot = os.environ.get('SystemRoot', r'C:\Windows')
+    ps_exe = os.path.join(sysroot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe')
+    if not os.path.isfile(ps_exe):
+        ps_exe = 'powershell.exe'
+    # 注意：不能用 DETACHED_PROCESS（PowerShell 5.1 无控制台时会立刻静默退出、什么都不执行），
+    # CREATE_NO_WINDOW 已经不会再弹出窗口
+    flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0) | getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0)
+    subprocess.Popen(
+        [ps_exe, '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+         '-EncodedCommand', enc],
+        cwd=sysroot, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        creationflags=flags, close_fds=True)
+
+
+def _run_uninstall(paths):
+    """一键删除：稍等响应发完 → 结束相关进程 → 启动延迟清理脚本 → 关闭服务退出"""
+    time.sleep(0.5)
+    me = os.getpid()
+    try:
+        subtitle_stop()
+    except Exception:
+        pass
+    try:
+        roots = list(paths)
+        pids = []
+        for pid, img in _list_process_images():
+            if pid == me or not img:
+                continue
+            if any(_path_within(img, r) for r in roots):
+                pids.append(pid)
+        if pids:
+            _kill_pids(pids)
+    except Exception as e:
+        print('结束相关进程失败:', e)
+    try:
+        safe = os.path.dirname(os.path.abspath(paths[0])) if paths else ''
+        if safe and os.path.isdir(safe):
+            os.chdir(safe)   # 离开待删目录，释放工作目录句柄
+    except Exception:
+        pass
+    try:
+        _spawn_cleanup(paths)
+    except Exception as e:
+        print('启动清理脚本失败:', e)
+    try:
+        shutdown_server()
+    except Exception:
+        pass
+    threading.Timer(1.2, lambda: os._exit(0)).start()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -3091,6 +3894,17 @@ class Handler(BaseHTTPRequestHandler):
             return self._file(os.path.join(BASE, 'style.css'), 'text/css; charset=utf-8')
         if path == '/fx.js':
             return self._file(os.path.join(BASE, 'fx.js'), 'application/javascript; charset=utf-8')
+        if path == '/manifest.webmanifest':
+            return self._file(os.path.join(BASE, 'manifest.webmanifest'), 'application/manifest+json; charset=utf-8')
+        if path == '/favicon.ico':
+            return self._file(os.path.join(BASE, 'icons', 'icon-192.png'), 'image/png')
+        if path.startswith('/icons/'):
+            name = os.path.basename(path)
+            if not re.fullmatch(r'[A-Za-z0-9_.-]+\.(png|svg|ico)', name):
+                return self._send({'error': 'not found'}, code=404)
+            ctype = 'image/png' if name.lower().endswith('.png') else (
+                'image/svg+xml' if name.lower().endswith('.svg') else 'image/x-icon')
+            return self._file(os.path.join(BASE, 'icons', name), ctype)
         if path.startswith('/covers/'):
             name = os.path.basename(path)
             ctype = 'image/png' if name.lower().endswith('.png') else 'image/jpeg'
@@ -3154,6 +3968,12 @@ class Handler(BaseHTTPRequestHandler):
                                'has_manual': bool(t and _find_manual_lyric(t))})
         if path == '/api/storage':
             return self._send(storage_info())
+        if path == '/api/settings':
+            return self._send(settings_payload())
+        if path == '/api/playlist/hidden':
+            return self._send({'items': playlist_hidden_items(), 'count': len(tracks)})
+        if path == '/api/uninstall/plan':
+            return self._send(uninstall_plan())
         if path == '/api/lyric/search':
             try:
                 res = search_online_lyrics(qs.get('title', [''])[0], qs.get('artist', [''])[0],
@@ -3192,6 +4012,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(read_dl_status())
         if path == '/api/dl/sources':
             return self._send(list_sources(force=('refresh' in qs)))
+        if path == '/api/lan':
+            return self._send(lan_payload())
         if path == '/api/collections':
             return self._send(collections_summary())
         if path == '/api/collections/detail':
@@ -3276,6 +4098,20 @@ class Handler(BaseHTTPRequestHandler):
         qs = parse_qs(u.query)
         if path == '/api/import':
             return self._handle_import(qs)
+        if path in LAN_LOCAL_ONLY and not _is_loopback_client(self):
+            # 手机/局域网访问：只开放听歌、搜索、合集等日常功能，涉及电脑文件/进程的操作只能在电脑本机做
+            length = int(self.headers.get('Content-Length', 0) or 0)
+            if length:
+                try:
+                    left = length
+                    while left > 0:
+                        chunk = self.rfile.read(min(65536, left))
+                        if not chunk:
+                            break
+                        left -= len(chunk)
+                except Exception:
+                    pass
+            return self._send({'error': '这个操作只能在电脑本机进行（手机端暂不支持）'}, code=403)
         length = int(self.headers.get('Content-Length', 0))
         body = {}
         if length:
@@ -3348,10 +4184,30 @@ class Handler(BaseHTTPRequestHandler):
             if not ok:
                 return self._send({'error': info}, code=400)
             return self._send(dict({'ok': True}, **info))
+        if path == '/api/settings':
+            return self._send(apply_settings_post(body))
+        if path == '/api/playlist/remove':
+            return self._send(playlist_remove(body))
+        if path == '/api/playlist/restore':
+            return self._send(playlist_restore(body))
+        if path == '/api/tracks/delete':
+            return self._send(delete_local_track(body))
+        if path == '/api/covers/fetch':
+            return self._send(start_cover_fetch())
+        if path == '/api/uninstall':
+            if not _is_loopback_client(self):
+                return self._send({'error': 'forbidden'}, code=403)
+            if not body.get('confirm'):
+                return self._send({'error': '缺少确认（confirm）'}, code=400)
+            res = _prepare_uninstall(body.get('ids'))
+            if res.get('error'):
+                return self._send(res, code=400)
+            paths = res['paths']
+            threading.Thread(target=_run_uninstall, args=(paths,), daemon=True).start()
+            return self._send({'ok': True, 'paths': paths, 'count': len(paths)})
         if path == '/api/shutdown':
             # 只允许本机调用：启动器升级单文件版时先让旧服务优雅退出，再替换程序目录
-            client = self.client_address[0] if self.client_address else ''
-            if client not in ('127.0.0.1', '::1', 'localhost'):
+            if not _is_loopback_client(self):
                 return self._send({'error': 'forbidden'}, code=403)
             self._send({'ok': True, 'pid': os.getpid()})
             threading.Thread(target=shutdown_server, daemon=True).start()
@@ -3590,7 +4446,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 CODE_FILES = ('server.py', 'config.py', 'meta.py', 'cover_fetch.py', 'dl_worker.py', 'fx_setup.py',
-              'subtitle_overlay.py',
+              'subtitle_overlay.py', 'qr_mini.py',
               'index.html', 'app.js', 'style.css', 'fx.js', 'lx_sandbox.js', 'pinyin_map.json')
 
 SERVER = None   # 当前 HTTP 服务实例（供 /api/shutdown 优雅退出）
@@ -3660,11 +4516,15 @@ def main():
     else:
         print('PotPlayer 已就绪:', POTPLAYER)
     print('音源目录:', SOURCE_DIR, '· Node:', NODE_EXE)
-    server = ThreadingHTTPServer(('127.0.0.1', PORT), Handler)
+    listen_host = '0.0.0.0' if LAN_ACCESS else '127.0.0.1'
+    server = ThreadingHTTPServer((listen_host, PORT), Handler)
     SERVER = server
     print('=' * 56)
     print('  大杂烩 · 可视化音乐播放界面')
     print('  打开: http://127.0.0.1:%d' % PORT)
+    if LAN_ACCESS:
+        for _ip in _lan_ips():
+            print('  手机访问（同一 Wi-Fi）: http://%s:%d' % (_ip, PORT))
     print('  音乐库: %s (%d 首)' % (MUSIC_FOLDER, len(tracks)))
     print('  按 Ctrl+C 停止服务')
     print('=' * 56)

@@ -163,6 +163,10 @@ def _find_node():
 
 NODE_EXE = _find_node()
 PORT = int(os.environ.get('DHH_PORT') or CFG.get('port') or 8765)
+# 局域网访问：允许同一 Wi-Fi 下的手机/平板通过本机 IP 打开界面（默认开启；
+# 便携版 config.json 写 "lan": false，或环境变量 DHH_LAN=0 可关闭，仅允许本机访问）
+LAN_ACCESS = (os.environ.get('DHH_LAN', '').strip().lower() not in ('0', 'false', 'no', 'off')
+              and CFG.get('lan', True) is not False)
 
 # FxSound：系统级音效增强，官方支持命令行调参（--status / --power / --preset / --set_effect / --set_band_gain ...）
 # 便携包优先使用包内 FxSound；若目标电脑尚未安装虚拟音频驱动，需先运行包内官方安装器。

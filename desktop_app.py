@@ -28,7 +28,7 @@ PORT = int(os.environ.get('DHH_PORT') or '8765')
 URL = 'http://127.0.0.1:%d' % PORT
 NO_WINDOW = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
 CODE_FILES = ('server.py', 'config.py', 'meta.py', 'cover_fetch.py', 'dl_worker.py', 'fx_setup.py',
-              'subtitle_overlay.py', 'index.html', 'app.js', 'style.css', 'fx.js', 'lx_sandbox.js', 'pinyin_map.json')
+              'subtitle_overlay.py', 'qr_mini.py', 'index.html', 'app.js', 'style.css', 'fx.js', 'lx_sandbox.js', 'pinyin_map.json')
 
 
 def payload_digest():
@@ -484,6 +484,8 @@ def main():
             env['DHH_PORT'] = str(PORT)
             if DATA_ROOT:
                 env['DHH_DATA_DIR'] = DATA_ROOT
+            if getattr(sys, 'frozen', False):
+                env['DHH_EXE_PATH'] = sys.executable   # 供页面「一键删除」时把启动器 exe 一并清理
             server_proc = subprocess.Popen(
                 [py, server_py], cwd=BASE, env=env,
                 creationflags=NO_WINDOW, close_fds=True)

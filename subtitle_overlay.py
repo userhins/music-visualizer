@@ -266,6 +266,22 @@ def argb(r, g, b, a=255):
     return ((a & 0xFF) << 24) | ((r & 0xFF) << 16) | ((g & 0xFF) << 8) | (b & 0xFF)
 
 
+def hex_to_rgb(value):
+    """'#rrggbb' / '#rgb' -> (r, g, b)，非法返回 None"""
+    v = str(value or '').strip()
+    if len(v) == 7 and v[0] == '#':
+        try:
+            return int(v[1:3], 16), int(v[3:5], 16), int(v[5:7], 16)
+        except ValueError:
+            return None
+    if len(v) == 4 and v[0] == '#':
+        try:
+            return int(v[1] * 2, 16), int(v[2] * 2, 16), int(v[3] * 2, 16)
+        except ValueError:
+            return None
+    return None
+
+
 class GdiPlus:
     """GDI+ 启动与字体/字符串格式句柄"""
 
@@ -391,6 +407,9 @@ class SubtitleOverlay:
         self.drag_win = (0, 0)
         self._wndproc = WNDPROC(self._proc)
         self.last_error = ''
+        self.played_color = (255, 255, 255)   # 已播放（当前句）歌词颜色
+        self.next_color = (232, 236, 250)     # 未播放（下一句）歌词颜色
+        self.locked = False                   # 锁定位置：锁定后不能用鼠标拖动
         self._load_config()
         self._compute_size()
         self._place_default()
@@ -402,6 +421,13 @@ class SubtitleOverlay:
                 cfg = json.load(fp)
             if isinstance(cfg, dict):
                 self.scale = min(1.8, max(0.6, float(cfg.get('scale') or 1.0)))
+                pc = hex_to_rgb(cfg.get('played_color'))
+                if pc:
+                    self.played_color = pc
+                nc = hex_to_rgb(cfg.get('next_color'))
+                if nc:
+                    self.next_color = nc
+                self.locked = bool(cfg.get('locked'))
                 if cfg.get('x') is not None and cfg.get('y') is not None:
                     self.x, self.y = int(cfg['x']), int(cfg['y'])
                     self._placed = True
@@ -411,14 +437,71 @@ class SubtitleOverlay:
         self._placed = False
 
     def save_config(self):
+        """保存位置 / 字号；保留字幕窗里不在本类管理范围内的其它字段（如播放器写入的颜色、锁定）"""
         try:
             os.makedirs(self.data_dir, exist_ok=True)
-            tmp = self.cfg_path + '.tmp'
+            data = {}
+            try:
+                with open(self.cfg_path, 'r', encoding='utf-8') as fp:
+                    old = json.load(fp)
+                if isinstance(old, dict):
+                    data = old
+            except Exception:
+                pass
+            data.update({'x': int(self.x), 'y': int(self.y), 'scale': round(self.scale, 3)})
+            tmp = self.cfg_path + '.tmp.%d' % os.getpid()
             with open(tmp, 'w', encoding='utf-8') as fp:
-                json.dump({'x': int(self.x), 'y': int(self.y), 'scale': round(self.scale, 3)}, fp)
+                json.dump(data, fp)
             os.replace(tmp, self.cfg_path)
         except Exception:
             pass
+
+    def _clamp_visible(self):
+        """确保窗口仍在虚拟屏幕范围内（换了显示器/分辨率也不会跑丢）"""
+        vx = user32.GetSystemMetrics(76)
+        vy = user32.GetSystemMetrics(77)
+        vw = user32.GetSystemMetrics(78)
+        vh = user32.GetSystemMetrics(79)
+        if vw > 0 and vh > 0:
+            self.x = min(max(self.x, vx - self.w + 120), vx + vw - 120)
+            self.y = min(max(self.y, vy), vy + vh - 40)
+
+    def apply_settings(self, cfg):
+        """同步播放器设置弹窗里改的桌面歌词配置：已播放/未播放颜色、大小（scale）、是否锁定位置"""
+        if not isinstance(cfg, dict):
+            return
+        changed = False
+        pc = hex_to_rgb(cfg.get('played_color'))
+        if pc and pc != self.played_color:
+            self.played_color = pc
+            changed = True
+        nc = hex_to_rgb(cfg.get('next_color'))
+        if nc and nc != self.next_color:
+            self.next_color = nc
+            changed = True
+        lock = bool(cfg.get('locked'))
+        if lock != self.locked:
+            self.locked = lock
+            changed = True
+        try:
+            sc = float(cfg.get('scale'))
+        except (TypeError, ValueError):
+            sc = self.scale
+        sc = min(1.8, max(0.6, round(sc, 2)))
+        if abs(sc - self.scale) > 1e-4:
+            cx = self.x + self.w // 2
+            cy = self.y + self.h // 2
+            self.scale = sc
+            self._compute_size()
+            self.x = cx - self.w // 2
+            self.y = cy - self.h // 2
+            self._clamp_visible()
+            if self.hwnd:
+                user32.SetWindowPos(self.hwnd, HWND_TOPMOST, self.x, self.y, self.w, self.h, SWP_NOACTIVATE)
+            self.save_config()
+            changed = True
+        if changed and self.hwnd:
+            user32.PostMessageW(self.hwnd, WM_APP_REFRESH, 0, 0)
 
     # ---------- 几何 ----------
     def _work_area(self):
@@ -450,13 +533,7 @@ class SubtitleOverlay:
             self.y = int(t + ah - self.h - max(46, int(ah * 0.07)))
             return
         # 已保存位置：确保窗口仍落在虚拟屏幕范围内（换了显示器/分辨率也不会跑丢）
-        vx = user32.GetSystemMetrics(76)
-        vy = user32.GetSystemMetrics(77)
-        vw = user32.GetSystemMetrics(78)
-        vh = user32.GetSystemMetrics(79)
-        if vw > 0 and vh > 0:
-            self.x = min(max(self.x, vx - self.w + 120), vx + vw - 120)
-            self.y = min(max(self.y, vy), vy + vh - 40)
+        self._clamp_visible()
 
     # ---------- 绘制 ----------
     def _build_lines(self):
@@ -536,11 +613,11 @@ class SubtitleOverlay:
             gdiplus.GdipDeleteBrush(hbrush)
 
             rect = RectF(self.pad_x, self.pad_y + (self.main_h - ms * 1.36) / 2.0, inner_w, ms * 1.36)
-            self.gp.draw_path_text(gfx, mt, ms, True, rect, fmt, (255, 255, 255), alpha=alpha)
+            self.gp.draw_path_text(gfx, mt, ms, True, rect, fmt, self.played_color, alpha=alpha)
             if sub:
                 rect2 = RectF(self.pad_x, self.pad_y + self.main_h + (self.sub_h - ss * 1.36) / 2.0,
                               inner_w, ss * 1.36)
-                self.gp.draw_path_text(gfx, st, ss, False, rect2, fmt, (232, 236, 250), alpha=alpha * 0.92)
+                self.gp.draw_path_text(gfx, st, ss, False, rect2, fmt, self.next_color, alpha=alpha * 0.92)
 
             if gfx:
                 gdiplus.GdipDeleteGraphics(gfx)
@@ -592,6 +669,8 @@ class SubtitleOverlay:
     def _proc(self, hwnd, msg, wparam, lparam):
         try:
             if msg == WM_LBUTTONDOWN:
+                if self.locked:
+                    return 0        # 已锁定位置：不能拖动（可在播放器「设置 → 桌面歌词」里解锁）
                 self.dragging = True
                 pt = POINT()
                 user32.GetCursorPos(ctypes.byref(pt))
@@ -666,6 +745,7 @@ class SubtitleOverlay:
         started = time.time()
         fail = 0
         last_sig = None
+        last_csig = None
         while not stop_evt.is_set():
             try:
                 with urllib.request.urlopen(url, timeout=0.9) as resp:
@@ -677,6 +757,13 @@ class SubtitleOverlay:
                         user32.PostMessageW(self.hwnd, WM_DESTROY, 0, 0)
                     stop_evt.set()
                     break
+                cfg = st.get('settings')
+                if isinstance(cfg, dict):
+                    csig = (cfg.get('played_color'), cfg.get('next_color'), cfg.get('scale'),
+                            bool(cfg.get('locked')))
+                    if csig != last_csig:
+                        last_csig = csig
+                        self.apply_settings(cfg)
                 sig = (bool(st.get('playing')), st.get('title') or '', st.get('artist') or '',
                        st.get('line') or '', st.get('next') or '')
                 if sig != last_sig:
