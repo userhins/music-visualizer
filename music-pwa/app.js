@@ -3,8 +3,9 @@
 
 import { parseAudioFile, parseLrc, isAudioFile, isLrcFile, baseName } from './audio-meta.js';
 import { listZipEntries, zipEntryBlob } from './zip.js';
+import { toSimplified } from './t2s.js';
 import {
-  openDB, dbGet, dbPut, dbDel, dbGetAll, dbClear, dbBulkPut, dbBulkDel,
+  openDB, dbGet, dbPut, dbDel, dbGetAll, dbClear, dbBulkPut, dbBulkDel, kvGet, kvSet,
 } from './db.js';
 
 // ------------------------------------------------------------------ 工具
@@ -118,6 +119,11 @@ const state = {
   liked: new Set(),          // 我喜欢的音乐（歌曲 id）
   selectMode: false,         // 曲库多选模式
   selected: new Set(),       // 多选模式下已勾选的歌曲 id
+  coverAuto: true,           // 联网（非流量）时自动抓取缺失封面
+  coverBusy: false,          // 正在抓取封面
+  coverCancel: false,        // 用户点了停止
+  coverFailed: new Set(),    // 已尝试但没找到封面的歌曲 id（避免每次启动重复请求）
+  coverAutoDone: false,      // 本次打开是否已触发过自动抓取
 };
 
 /* 多选勾选图标 */
@@ -199,6 +205,206 @@ function applyCovers(root) {
       el.innerHTML = '<img alt="" loading="lazy" src="' + url + '">';
     });
   });
+}
+
+// ------------------------------------------------------------------ 联网抓取缺失封面
+// 思路：只抓没有内嵌封面的歌；用 iTunes Search API（支持 CORS）按歌名+歌手匹配，
+// 繁简归一化 + 时长比对挑出最像的结果，取 600px 封面存进 IndexedDB，之后离线可读。
+// 网络判断：navigator.connection.type === 'cellular' 或 saveData 视为个人流量，
+// 自动抓取会跳过；手动抓取时弹窗确认是否消耗流量。
+
+function netInfo() {
+  const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const online = navigator.onLine !== false;
+  const type = (c && c.type) || '';
+  const effective = (c && c.effectiveType) || '';
+  const saveData = !!(c && c.saveData);
+  const cellular = type === 'cellular' || (!type && /^(2g|3g|4g)$/.test(effective));
+  const wifi = type === 'wifi' || type === 'ethernet';
+  return { online, type, cellular, wifi, saveData };
+}
+
+function coverNorm(s) {
+  return toSimplified(String(s || '')).toLowerCase()
+    .replace(/[\s\-_/\\.,，。、;；:：!！?？'"`~()（）\[\]【】{}<>|·•]+/g, '');
+}
+
+function coverPinyin(s) {
+  if (!state.pinyin) return '';
+  let full = '', init = '';
+  for (const ch of toSimplified(String(s || ''))) {
+    if (ch >= '\u4e00' && ch <= '\u9fff') {
+      const arr = state.pinyin[ch];
+      if (arr && arr.length) { full += arr[0]; init += arr[0][0]; }
+    }
+  }
+  return full + ' ' + init;
+}
+
+function coverScore(song, r) {
+  const nt = coverNorm(song.title), na = coverNorm(song.artist), nalbum = coverNorm(song.album);
+  const rt = coverNorm(r.trackName), ra = coverNorm(r.artistName), ral = coverNorm(r.collectionName);
+  let sc = 0;
+  if (rt === nt) sc += 100;
+  else if (rt && nt && (rt.includes(nt) || nt.includes(rt))) sc += 60;
+  else {
+    const set = new Set(nt);
+    let common = 0;
+    set.forEach((ch) => { if (rt.includes(ch)) common++; });
+    sc += Math.round(common / Math.max(1, set.size) * 45);
+  }
+  if (na && ra) {
+    if (ra === na) sc += 35;
+    else if (ra.includes(na) || na.includes(ra)) sc += 20;
+    else {
+      const pa = coverPinyin(na);
+      if (pa && (ra.includes(pa) || pa.includes(ra))) sc += 18;
+    }
+  }
+  if (nalbum && ral && (ral === nalbum || ral.includes(nalbum))) sc += 10;
+  const dur = (r.trackTimeMillis || 0) / 1000;
+  if (song.duration && dur) {
+    const diff = Math.abs(dur - song.duration);
+    if (diff <= 2) sc += 25; else if (diff <= 6) sc += 12; else if (diff > 30) sc -= 15;
+  }
+  return sc;
+}
+
+function fetchWithTimeout(url, ms) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms);
+  return fetch(url, { signal: ctrl.signal, cache: 'no-store' }).finally(() => clearTimeout(t));
+}
+
+async function fetchCoverForSong(song) {
+  const title = String(song.title || '').trim();
+  if (!title) return null;
+  const artist = String(song.artist || '').trim();
+  const q = artist ? (title + ' ' + artist) : title;
+  const api = 'https://itunes.apple.com/search?term=' + encodeURIComponent(q) + '&media=music&entity=song&limit=6';
+  let j;
+  try { j = await (await fetchWithTimeout(api, 9000)).json(); } catch (e) { return null; }
+  let results = (j && j.results) || [];
+  if (!results.length && artist) {
+    try {
+      const api2 = 'https://itunes.apple.com/search?term=' + encodeURIComponent(title) + '&media=music&entity=song&limit=6';
+      j = await (await fetchWithTimeout(api2, 9000)).json();
+      results = (j && j.results) || [];
+    } catch (e) { /* ignore */ }
+  }
+  let best = null, bestScore = 0;
+  for (const r of results) {
+    if (!r.artworkUrl100) continue;
+    const sc = coverScore(song, r);
+    if (sc > bestScore) { bestScore = sc; best = r; }
+  }
+  if (!best || bestScore < 45) return null;
+  const art = String(best.artworkUrl100).replace(/100x100bb\.(jpg|png)$/i, '600x600bb.$1');
+  try {
+    const res = await fetchWithTimeout(art, 10000);
+    if (!res.ok) return null;
+    const blob = await res.blob();
+    if (!blob || blob.size < 1000 || !/^image\//.test(blob.type || '')) return null;
+    return blob;
+  } catch (e) { return null; }
+}
+
+async function saveCoverResult(song, blob) {
+  await dbPut('covers', { id: song.id, blob: blob });
+  song.hasCover = true;
+  await dbPut('songs', song);
+  state.coverFailed.delete(song.id);
+  const cached = state.coverCache.get(song.id);
+  if (cached) { try { URL.revokeObjectURL(cached); } catch (e) { /* ignore */ } state.coverCache.delete(song.id); }
+  if (state.current && state.current.id === song.id) updateNowPlayingUI(song);
+}
+
+function coverTargets(retryFailed) {
+  return state.songs.filter((s) => !s.hasCover && (retryFailed || !state.coverFailed.has(s.id)));
+}
+
+function updateCoverUI() {
+  const net = netInfo();
+  const label = !net.online ? '离线'
+    : net.cellular ? '移动数据（自动抓取已暂停）'
+    : net.saveData ? '省流量模式（自动抓取已暂停）'
+    : net.wifi ? (net.type === 'wifi' ? 'Wi‑Fi' : '以太网') : '已联网';
+  const netEl = $('#cover-net');
+  if (netEl) netEl.textContent = label;
+  const missingEl = $('#cover-missing');
+  if (missingEl) missingEl.textContent = state.songs.filter((s) => !s.hasCover).length + ' 首';
+  const autoEl = $('#cover-auto');
+  if (autoEl) autoEl.checked = !!state.coverAuto;
+  const prog = $('#cover-prog');
+  if (prog) {
+    prog.hidden = !state.coverBusy;
+    if (state.coverBusy) $('#cover-prog-n').textContent = (state.coverDone || 0) + '/' + (state.coverTotal || 0);
+    const stopBtn = $('#cover-stop');
+    if (stopBtn) stopBtn.disabled = !state.coverBusy || state.coverCancel;
+  }
+  const fetchBtn = $('#cover-fetch');
+  if (fetchBtn) fetchBtn.disabled = !net.online || state.coverBusy || !coverTargets(false).length;
+  const retryBtn = $('#cover-retry');
+  if (retryBtn) retryBtn.disabled = !net.online || state.coverBusy || !state.coverFailed.size;
+}
+
+async function runCoverFetch(retryFailed, manual, skipConfirm) {
+  if (state.coverBusy) { toast('正在抓取封面，请稍候'); return; }
+  const net = netInfo();
+  if (!net.online) { toast('当前无网络，无法抓取封面'); return; }
+  const targets = coverTargets(retryFailed);
+  if (!targets.length) {
+    toast(manual ? '没有需要抓取的封面了' : '');
+    updateCoverUI();
+    return;
+  }
+  if (manual && !skipConfirm && (net.cellular || net.saveData)) {
+    const mb = Math.max(0.1, (targets.length * 0.03)).toFixed(1);
+    confirmSheet('当前使用移动数据', '抓取 ' + targets.length + ' 首歌曲的封面大约消耗 ' + mb + ' MB 流量，是否继续？', '继续抓取',
+      () => runCoverFetch(retryFailed, true, true));
+    return;
+  }
+  state.coverBusy = true;
+  state.coverCancel = false;
+  state.coverTotal = targets.length;
+  state.coverDone = 0;
+  updateCoverUI();
+  let found = 0, miss = 0, i = 0;
+  async function worker() {
+    while (i < targets.length && !state.coverCancel) {
+      const song = targets[i++];
+      try {
+        const blob = await fetchCoverForSong(song);
+        if (blob) { await saveCoverResult(song, blob); found++; }
+        else { state.coverFailed.add(song.id); miss++; }
+      } catch (e) { state.coverFailed.add(song.id); miss++; }
+      state.coverDone++;
+      updateCoverUI();
+      if (!state.coverCancel) await new Promise((r) => setTimeout(r, 80));
+    }
+  }
+  await Promise.all([worker(), worker()]);
+  try { await kvSet('cover_failed_v1', Array.from(state.coverFailed).slice(-3000)); } catch (e) { /* ignore */ }
+  state.coverBusy = false;
+  updateCoverUI();
+  refreshAll();
+  const msg = (state.coverCancel ? '已停止抓取' : (manual ? '抓取完成' : '已自动抓取封面'))
+    + '：抓到 ' + found + ' 首，未找到 ' + miss + ' 首';
+  toast(msg, 3200);
+}
+
+function maybeAutoFetchCovers() {
+  if (state.coverAutoDone || !state.coverAuto || state.coverBusy) return;
+  const net = netInfo();
+  if (!net.online) return; // 等 online 事件再触发
+  if (net.cellular || net.saveData || !coverTargets(false).length) {
+    updateCoverUI();
+    return;
+  }
+  state.coverAutoDone = true;
+  setTimeout(() => {
+    if (state.coverAuto && !state.coverBusy && !netInfo().cellular) runCoverFetch(false, false);
+  }, 1200);
 }
 
 // ------------------------------------------------------------------ 渲染：歌曲行
@@ -401,7 +607,7 @@ function activateTab(name) {
   $$('.tab').forEach((el) => el.classList.toggle('active', el.id === 'tab-' + name));
   $$('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
   $('#view').scrollTop = 0;
-  if (name === 'settings') refreshStats();
+  if (name === 'settings') { refreshStats(); updateCoverUI(); }
   if (name === 'playlists') renderPlaylists();
   if (name === 'search') setTimeout(() => { try { $('#global-search').focus(); } catch (e) { /* ignore */ } }, 80);
   updateFabs();
@@ -491,6 +697,7 @@ function saveSettings() {
       mode: state.mode,
       npView: state.npView,
       eq: state.eq,
+      coverAuto: state.coverAuto,
       lastSongId: state.current ? state.current.id : null,
       queue: state.queue.slice(0, 400),
       queuePos: state.queuePos,
@@ -1281,6 +1488,8 @@ async function clearAllData() {
   saveLiked();
   state.selectMode = false;
   state.selected.clear();
+  state.coverFailed.clear();
+  state.coverAutoDone = false;
   await reloadSongs();
   await reloadPlaylists();
   setMiniVisible(false);
@@ -1794,6 +2003,25 @@ function bindEvents() {
   $('#set-clear').addEventListener('click', () => {
     confirmSheet('清空全部数据', '这会删除已导入的全部歌曲、封面、歌词和歌单（手机里的原始音频文件不会被删除）。确定继续吗？', '清空', clearAllData);
   });
+  // 抓取封面
+  $('#cover-auto').addEventListener('change', (e) => {
+    state.coverAuto = !!e.target.checked;
+    saveSettings();
+    if (state.coverAuto) maybeAutoFetchCovers();
+    updateCoverUI();
+  });
+  $('#cover-fetch').addEventListener('click', () => runCoverFetch(false, true));
+  $('#cover-retry').addEventListener('click', () => runCoverFetch(true, true));
+  $('#cover-stop').addEventListener('click', () => {
+    state.coverCancel = true;
+    $('#cover-prog-n').textContent = '停止中…';
+    $('#cover-stop').disabled = true;
+  });
+  // 网络恢复 / 类型变化时更新网络显示并触发自动抓取
+  window.addEventListener('online', () => { updateCoverUI(); maybeAutoFetchCovers(); });
+  window.addEventListener('offline', updateCoverUI);
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn && conn.addEventListener) conn.addEventListener('change', () => { updateCoverUI(); maybeAutoFetchCovers(); });
 
   // 均衡器
   $('#eq-enable').addEventListener('change', (e) => {
@@ -1976,6 +2204,8 @@ async function init() {
 
   const st = readStored();
   state.liked = new Set(readLiked());
+  if (typeof st.coverAuto === 'boolean') state.coverAuto = st.coverAuto;
+  try { state.coverFailed = new Set((await kvGet('cover_failed_v1', [])) || []); } catch (e) { /* ignore */ }
   if (['order', 'one', 'shuffle'].includes(st.mode)) state.mode = st.mode;
   state.npView = st.npView === 'lyrics' ? 'lyrics' : 'art';
   if (st.eq && typeof st.eq === 'object') {
@@ -2000,6 +2230,8 @@ async function init() {
   registerSW();
   updatePlayIcons();
   updateFabs();
+  updateCoverUI();
+  maybeAutoFetchCovers();
 
   // 保存页面状态时用
   window.addEventListener('pagehide', saveSettings);

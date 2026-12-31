@@ -129,6 +129,25 @@
         </div>
       </div>
 
+      <div class="set-card" id="cover-card">
+        <div class="set-title">抓取封面</div>
+        <div class="hint">为曲库中没有封面的歌曲联网匹配专辑封面，结果存到浏览器里，之后离线也能显示。建议 Wi‑Fi 下使用；检测到使用移动数据时会自动暂停，需要你手动确认才会消耗流量。</div>
+        <div class="set-row"><span>当前网络</span><b id="cover-net">—</b></div>
+        <div class="set-row"><span>待抓取（无封面）</span><b id="cover-missing">0 首</b></div>
+        <div class="set-row">
+          <span>联网时自动抓取（非移动数据）</span>
+          <label class="switch"><input id="cover-auto" type="checkbox" checked><span class="slider"></span></label>
+        </div>
+        <div id="cover-prog" class="cover-prog" hidden>
+          <span>正在抓取 <b id="cover-prog-n">0/0</b> …</span>
+          <button id="cover-stop" class="btn-ghost small" type="button">停止</button>
+        </div>
+        <div class="set-actions">
+          <button id="cover-fetch" class="btn-primary" type="button">抓取缺失封面</button>
+          <button id="cover-retry" class="btn-ghost" type="button">重试未找到的</button>
+        </div>
+      </div>
+
       <div class="set-card">
         <div class="set-title">均衡器</div>
         <div class="set-row">
@@ -147,7 +166,7 @@
 
       <div class="set-card">
         <div class="set-title">关于</div>
-        <div class="hint">大杂烩 · 离线音乐（纯前端 PWA）v1.3.0<br>从手机本地读取歌曲，元数据、封面、歌词、歌单都存在浏览器里，不需要电脑，也不需要联网。首次使用建议在 Wi‑Fi 下导入歌曲。</div>
+        <div class="hint">大杂烩 · 离线音乐（纯前端 PWA）v1.4.0<br>从手机本地读取歌曲，元数据、封面、歌词、歌单都存在浏览器里，不需要电脑，也不需要联网。首次使用建议在 Wi‑Fi 下导入歌曲。</div>
         <div class="set-actions"><button id="btn-update-sw" class="btn-ghost" type="button">检查更新</button></div>
       </div>
     </section>

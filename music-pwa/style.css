@@ -237,6 +237,14 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .eq-band label{flex:0 0 64px;white-space:nowrap}
 .eq-band input[type=range]{flex:1 1 auto;accent-color:var(--accent)}
 .eq-band .eq-val{flex:0 0 40px;text-align:right;font-variant-numeric:tabular-nums;color:var(--sub)}
+.cover-prog{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:9px 12px;
+  border-radius:10px;background:rgba(var(--accent-rgb),.14);border:1px solid rgba(var(--accent-rgb),.35);
+  font-size:12.5px;color:var(--sub);
+}
+.cover-prog b{color:var(--text);font-variant-numeric:tabular-nums}
+.cover-prog[hidden]{display:none}
+.cover-prog .btn-ghost.small{flex:0 0 auto;min-width:0}
 
 /* ---------- 迷你播放器（酷狗式底栏） ---------- */
 .mini{

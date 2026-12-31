@@ -1,10 +1,11 @@
 // sw.js — 离线缓存（应用外壳 + 静态资源），音频与封面数据存在 IndexedDB，不经过这里
-const CACHE = 'dhh-pwa-v1.3.0';
+const CACHE = 'dhh-pwa-v1.4.0';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
+  './t2s.js',
   './audio-meta.js',
   './db.js',
   './zip.js',
