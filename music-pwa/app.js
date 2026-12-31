@@ -124,6 +124,11 @@ const state = {
   coverCancel: false,        // 用户点了停止
   coverFailed: new Set(),    // 已尝试但没找到封面的歌曲 id（避免每次启动重复请求）
   coverAutoDone: false,      // 本次打开是否已触发过自动抓取
+  floatOn: false,            // 显示悬浮歌词
+  floatLocked: false,        // 锁定悬浮歌词位置（禁止拖动）
+  floatWake: false,          // 开屏显示歌词（屏幕常亮 + 锁屏/通知栏歌词）
+  floatPos: null,            // 悬浮歌词位置 {x,y}（视口像素）
+  wakeLock: null,            // Screen Wake Lock 句柄
 };
 
 /* 多选勾选图标 */
@@ -698,6 +703,10 @@ function saveSettings() {
       npView: state.npView,
       eq: state.eq,
       coverAuto: state.coverAuto,
+      floatOn: state.floatOn,
+      floatLocked: state.floatLocked,
+      floatWake: state.floatWake,
+      floatPos: state.floatPos,
       lastSongId: state.current ? state.current.id : null,
       queue: state.queue.slice(0, 400),
       queuePos: state.queuePos,
@@ -753,16 +762,8 @@ async function updateNowPlayingUI(song) {
     npPh.hidden = false;
   }
 
-  if ('mediaSession' in navigator && typeof MediaMetadata === 'function') {
-    try {
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title: song.title || '未知歌曲',
-        artist: song.artist || '未知歌手',
-        album: song.album || '大杂烩',
-        artwork: url ? [{ src: url, sizes: '512x512' }] : [],
-      });
-    } catch (e) { /* ignore */ }
-  }
+  refreshMediaMeta();
+  updateFloatUI();
   syncPlayingRows();
 }
 
@@ -818,6 +819,8 @@ function setLyricsView(rec) {
   }
   $('#np-lyrics').scrollTop = 0;
   syncLyric(true);
+  updateFloatLyrics();
+  refreshMediaMeta();
 }
 
 function scrollLyricTo(idx, smooth) {
@@ -831,7 +834,10 @@ function scrollLyricTo(idx, smooth) {
 
 function syncLyric(force) {
   const rec = state.lyrics;
-  if (!rec || !rec.lines || !rec.lines.length) return;
+  if (!rec || !rec.lines || !rec.lines.length) {
+    if (force) updateFloatLyrics();
+    return;
+  }
   const t = audio.currentTime || 0;
   const lines = rec.lines;
   let idx = -1;
@@ -846,6 +852,185 @@ function syncLyric(force) {
     el.classList.toggle('near', i === idx - 1 || i === idx + 1);
   });
   if (idx >= 0 && Date.now() >= state.userScrollUntil) scrollLyricTo(idx, true);
+  updateFloatLyrics();
+  refreshMediaMeta();
+}
+
+// ------------------------------------------------------------------ 悬浮歌词（桌面歌词式）
+function currentLyricText() {
+  const rec = state.lyrics;
+  if (!rec) return '';
+  if (rec.lines && rec.lines.length) {
+    const i = state.lyricIdx;
+    return i >= 0 && i < rec.lines.length ? (rec.lines[i].text || '') : '';
+  }
+  if (rec.text) return String(rec.text).split(/\r?\n/).find((x) => x.trim()) || '';
+  return '';
+}
+
+function refreshMediaMeta() {
+  if (!('mediaSession' in navigator) || typeof MediaMetadata !== 'function' || !state.current) return;
+  const song = state.current;
+  const npCov = $('#np-cover');
+  const url = npCov && !npCov.hidden && npCov.src ? npCov.src : '';
+  const lyricLine = currentLyricText();
+  let title = song.title || '未知歌曲';
+  let artist = song.artist || '未知歌手';
+  if (state.floatWake && lyricLine) {
+    // 开屏歌词：把当前歌词行放到锁屏 / 通知栏的大标题，歌名与歌手放副标题
+    title = lyricLine;
+    artist = (song.title || '未知歌曲') + ' · ' + (song.artist || '未知歌手');
+  }
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title, artist, album: song.album || '大杂烩',
+      artwork: url ? [{ src: url, sizes: '512x512' }] : [],
+    });
+  } catch (e) { /* ignore */ }
+}
+
+function updateFloatLyrics() {
+  const cur = $('#fl-cur'), prev = $('#fl-prev'), next = $('#fl-next');
+  const title = $('#fl-title');
+  if (!cur || !prev || !next) return;
+  const song = state.current;
+  title.textContent = song ? (song.title || '未知歌曲') : '—';
+  const rec = state.lyrics;
+  const lines = rec && rec.lines ? rec.lines : null;
+  const idx = state.lyricIdx;
+  const setLine = (el, text, empty) => {
+    el.textContent = text || '';
+    el.classList.toggle('empty', !!empty);
+  };
+  if (lines && lines.length) {
+    setLine(prev, idx > 0 ? (lines[idx - 1].text || '♪') : '', ! (idx > 0));
+    setLine(cur, idx >= 0 ? (lines[idx].text || '♪') : '♪', idx < 0);
+    setLine(next, idx + 1 < lines.length ? (lines[idx + 1].text || '♪') : '', ! (idx + 1 < lines.length));
+  } else if (rec && rec.text) {
+    const first = String(rec.text).split(/\r?\n/).find((x) => x.trim()) || '';
+    setLine(prev, '', true);
+    setLine(cur, first || '♪', !first);
+    setLine(next, '', true);
+  } else {
+    setLine(prev, '', true);
+    setLine(cur, song ? '暂无歌词' : '♪', true);
+    setLine(next, '', true);
+  }
+}
+
+function updateWakeState() {
+  const el = $('#fl-wake-state');
+  if (!el) return;
+  if (!state.floatWake) el.textContent = '未启用';
+  else if (!('wakeLock' in navigator)) el.textContent = '浏览器不支持常亮（锁屏歌词仍可用）';
+  else if (state.wakeLock) el.textContent = '屏幕常亮中';
+  else el.textContent = document.hidden ? '后台已暂停' : '播放时自动常亮';
+}
+
+async function syncWakeLock() {
+  const want = state.floatWake && !!state.loadedId && !audio.paused && !audio.ended && !document.hidden;
+  if (want) {
+    if (state.wakeLock) { updateWakeState(); return; }
+    if (!('wakeLock' in navigator)) { updateWakeState(); return; }
+    try {
+      const wl = await navigator.wakeLock.request('screen');
+      state.wakeLock = wl;
+      const release = () => { if (state.wakeLock === wl) state.wakeLock = null; updateWakeState(); };
+      if (wl.addEventListener) wl.addEventListener('release', release);
+    } catch (e) { state.wakeLock = null; }
+  } else if (state.wakeLock) {
+    const wl = state.wakeLock;
+    state.wakeLock = null;
+    try { await wl.release(); } catch (e) { /* ignore */ }
+  }
+  updateWakeState();
+}
+
+function floatApplyPos() {
+  const el = $('#float-lyrics');
+  if (!el || el.hidden) return;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const w = el.offsetWidth || 300, h = el.offsetHeight || 120;
+  if (!state.floatPos) state.floatPos = { x: Math.round((vw - w) / 2), y: Math.round(vh * 0.16) };
+  state.floatPos.x = Math.max(4, Math.min(state.floatPos.x, vw - w - 4));
+  state.floatPos.y = Math.max(4, Math.min(state.floatPos.y, vh - h - 4));
+  el.style.left = state.floatPos.x + 'px';
+  el.style.top = state.floatPos.y + 'px';
+}
+
+function updateFloatUI() {
+  const el = $('#float-lyrics');
+  if (!el) return;
+  const show = state.floatOn && !!state.current && $('#np').hidden && $('#sheet-mask').hidden && $('#imp-mask').hidden;
+  el.hidden = !show;
+  el.classList.toggle('locked', !!state.floatLocked);
+  const lockBtn = $('#fl-bar-lock');
+  if (lockBtn) {
+    lockBtn.title = state.floatLocked ? '解锁位置（可拖动）' : '锁定位置';
+    lockBtn.setAttribute('aria-label', lockBtn.title);
+    lockBtn.innerHTML = state.floatLocked
+      ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.6-1.8"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/></svg>';
+  }
+  const en = $('#fl-enable'), lk = $('#fl-lock'), wk = $('#fl-wake');
+  if (en) en.checked = state.floatOn;
+  if (lk) lk.checked = state.floatLocked;
+  if (wk) wk.checked = state.floatWake;
+  const npFloat = $('#np-float');
+  if (npFloat) npFloat.classList.toggle('on', state.floatOn);
+  updateWakeState();
+  if (show) { floatApplyPos(); updateFloatLyrics(); }
+}
+
+function setFloatOn(v) {
+  state.floatOn = !!v;
+  saveSettings();
+  updateFloatUI();
+  syncWakeLock();
+  if (state.floatOn) toast(state.floatLocked ? '已开启悬浮歌词（位置已锁定）' : '已开启悬浮歌词，可拖动标题栏调整位置');
+  else toast('已关闭悬浮歌词');
+}
+
+function setFloatLocked(v) {
+  state.floatLocked = !!v;
+  saveSettings();
+  updateFloatUI();
+  toast(state.floatLocked ? '已锁定歌词位置' : '已解锁，可拖动歌词位置');
+}
+
+function setFloatWake(v) {
+  state.floatWake = !!v;
+  saveSettings();
+  updateFloatUI();
+  syncWakeLock();
+  refreshMediaMeta();
+  toast(state.floatWake ? '已开启开屏显示歌词（播放时常亮 + 锁屏歌词）' : '已关闭开屏显示歌词');
+}
+
+function bindFloatDrag() {
+  const el = $('#float-lyrics'), bar = $('#fl-bar');
+  if (!el || !bar) return;
+  let drag = null;
+  bar.addEventListener('pointerdown', (e) => {
+    if (state.floatLocked || e.target.closest('.fl-tool')) return;
+    floatApplyPos();
+    drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: state.floatPos.x, oy: state.floatPos.y };
+    try { bar.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    e.preventDefault();
+  });
+  bar.addEventListener('pointermove', (e) => {
+    if (!drag || drag.id !== e.pointerId || state.floatLocked) return;
+    state.floatPos = { x: drag.ox + (e.clientX - drag.sx), y: drag.oy + (e.clientY - drag.sy) };
+    floatApplyPos();
+  });
+  const end = (e) => {
+    if (!drag || drag.id !== e.pointerId) return;
+    drag = null;
+    saveSettings();
+  };
+  bar.addEventListener('pointerup', end);
+  bar.addEventListener('pointercancel', end);
+  window.addEventListener('resize', () => { floatApplyPos(); });
 }
 
 function updateProgress() {
@@ -1102,12 +1287,14 @@ function openSheet(title) {
   body.innerHTML = '';
   body.onclick = null;
   $('#sheet-mask').hidden = false;
+  updateFloatUI();
 }
 
 function closeSheet() {
   $('#sheet-mask').hidden = true;
   $('#sheet-body').innerHTML = '';
   $('#sheet-body').onclick = null;
+  updateFloatUI();
 }
 
 function confirmSheet(title, text, okText, onOk) {
@@ -1496,6 +1683,8 @@ async function clearAllData() {
   closeNP();
   refreshAll();
   updatePlayIcons();
+  updateFloatUI();
+  syncWakeLock();
   saveSettings();
   toast('已清空全部数据');
 }
@@ -1843,12 +2032,14 @@ function openNP() {
   np.classList.add('open');
   setNpView(state.npView);
   updateFabs();
+  updateFloatUI();
 }
 
 function closeNP() {
   $('#np').classList.remove('open');
   $('#np').hidden = true;
   updateFabs();
+  updateFloatUI();
 }
 
 // ------------------------------------------------------------------ 音源解锁（iOS 要求用户手势内启动过 audio）
@@ -2023,6 +2214,24 @@ function bindEvents() {
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   if (conn && conn.addEventListener) conn.addEventListener('change', () => { updateCoverUI(); maybeAutoFetchCovers(); });
 
+  // 悬浮歌词
+  $('#fl-enable').addEventListener('change', (e) => setFloatOn(e.target.checked));
+  $('#fl-lock').addEventListener('change', (e) => setFloatLocked(e.target.checked));
+  $('#fl-wake').addEventListener('change', (e) => setFloatWake(e.target.checked));
+  $('#fl-reset').addEventListener('click', () => {
+    state.floatPos = null;
+    floatApplyPos();
+    saveSettings();
+    toast('已重置悬浮歌词位置');
+  });
+  $('#fl-bar-lock').addEventListener('click', () => setFloatLocked(!state.floatLocked));
+  $('#fl-close').addEventListener('click', () => setFloatOn(false));
+  $('#np-float').addEventListener('click', () => {
+    closeNP();
+    setFloatOn(!state.floatOn);
+  });
+  bindFloatDrag();
+
   // 均衡器
   $('#eq-enable').addEventListener('change', (e) => {
     state.eq.enabled = !!e.target.checked;
@@ -2135,8 +2344,8 @@ function bindEvents() {
   $('#sheet-mask').addEventListener('click', (e) => { if (e.target === $('#sheet-mask')) closeSheet(); });
 
   // 音频事件
-  audio.addEventListener('play', () => { updatePlayIcons(); state.userScrollUntil = 0; });
-  audio.addEventListener('pause', () => updatePlayIcons());
+  audio.addEventListener('play', () => { updatePlayIcons(); state.userScrollUntil = 0; syncWakeLock(); });
+  audio.addEventListener('pause', () => { updatePlayIcons(); syncWakeLock(); });
   audio.addEventListener('ended', () => { updatePlayIcons(); onEnded(); });
   audio.addEventListener('loadedmetadata', () => updateProgress());
   audio.addEventListener('durationchange', () => updateProgress());
@@ -2205,6 +2414,10 @@ async function init() {
   const st = readStored();
   state.liked = new Set(readLiked());
   if (typeof st.coverAuto === 'boolean') state.coverAuto = st.coverAuto;
+  state.floatOn = !!st.floatOn;
+  state.floatLocked = !!st.floatLocked;
+  state.floatWake = !!st.floatWake;
+  if (st.floatPos && typeof st.floatPos.x === 'number' && typeof st.floatPos.y === 'number') state.floatPos = st.floatPos;
   try { state.coverFailed = new Set((await kvGet('cover_failed_v1', [])) || []); } catch (e) { /* ignore */ }
   if (['order', 'one', 'shuffle'].includes(st.mode)) state.mode = st.mode;
   state.npView = st.npView === 'lyrics' ? 'lyrics' : 'art';
@@ -2231,11 +2444,16 @@ async function init() {
   updatePlayIcons();
   updateFabs();
   updateCoverUI();
+  updateFloatUI();
+  syncWakeLock();
   maybeAutoFetchCovers();
 
-  // 保存页面状态时用
+  // 保存页面状态时用；回到前台时重新申请屏幕常亮
   window.addEventListener('pagehide', saveSettings);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) saveSettings(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) saveSettings();
+    syncWakeLock();
+  });
   // 首次进入有数据但未授权 EQ 的情况下恢复 EQ 设置不做处理
 }
 

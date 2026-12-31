@@ -148,6 +148,27 @@
         </div>
       </div>
 
+      <div class="set-card" id="float-lyric-card">
+        <div class="set-title">悬浮歌词</div>
+        <div class="hint">在曲库、歌单等页面上方显示当前播放歌词（可拖动到任意位置）。「开屏显示歌词」会保持屏幕常亮，并把当前歌词同步到锁屏 / 通知栏的播放卡片，方便不进播放页也能看词；屏幕常亮会增加耗电，不用时建议关闭。</div>
+        <div class="set-row">
+          <span>显示悬浮歌词</span>
+          <label class="switch"><input id="fl-enable" type="checkbox"><span class="slider"></span></label>
+        </div>
+        <div class="set-row">
+          <span>锁定歌词位置（禁止拖动）</span>
+          <label class="switch"><input id="fl-lock" type="checkbox"><span class="slider"></span></label>
+        </div>
+        <div class="set-row">
+          <span>开屏显示歌词（常亮 + 锁屏歌词）</span>
+          <label class="switch"><input id="fl-wake" type="checkbox"><span class="slider"></span></label>
+        </div>
+        <div class="set-row"><span>屏幕常亮状态</span><b id="fl-wake-state">未启用</b></div>
+        <div class="set-actions">
+          <button id="fl-reset" class="btn-ghost small" type="button">重置歌词位置</button>
+        </div>
+      </div>
+
       <div class="set-card">
         <div class="set-title">均衡器</div>
         <div class="set-row">
@@ -166,7 +187,7 @@
 
       <div class="set-card">
         <div class="set-title">关于</div>
-        <div class="hint">大杂烩 · 离线音乐（纯前端 PWA）v1.4.0<br>从手机本地读取歌曲，元数据、封面、歌词、歌单都存在浏览器里，不需要电脑，也不需要联网。首次使用建议在 Wi‑Fi 下导入歌曲。</div>
+        <div class="hint">大杂烩 · 离线音乐（纯前端 PWA）v1.5.0<br>从手机本地读取歌曲，元数据、封面、歌词、歌单都存在浏览器里，不需要电脑，也不需要联网。首次使用建议在 Wi‑Fi 下导入歌曲。</div>
         <div class="set-actions"><button id="btn-update-sw" class="btn-ghost" type="button">检查更新</button></div>
       </div>
     </section>
@@ -276,6 +297,7 @@
     </div>
 
     <div class="np-bottom">
+      <button id="np-float" class="np-chip" type="button">悬浮歌词</button>
       <button id="np-eq" class="np-chip" type="button">均衡器</button>
       <button id="np-addpl" class="np-chip" type="button">加入歌单</button>
     </div>
@@ -299,6 +321,26 @@
       <div class="imp-bar"><i id="imp-bar-fill"></i></div>
       <div class="imp-detail" id="imp-detail">准备中…</div>
       <button id="imp-cancel" class="btn-ghost small" type="button">停止</button>
+    </div>
+  </div>
+
+  <!-- 悬浮歌词（桌面歌词式：可拖动、可锁定位置，任意页面可见） -->
+  <div id="float-lyrics" class="float-lyrics" hidden>
+    <div id="fl-bar" class="fl-bar">
+      <span id="fl-title" class="fl-title">—</span>
+      <div class="fl-tools">
+        <button id="fl-bar-lock" class="fl-tool" type="button" aria-label="锁定歌词位置" title="锁定位置">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/></svg>
+        </button>
+        <button id="fl-close" class="fl-tool" type="button" aria-label="关闭悬浮歌词" title="关闭">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="fl-lines" class="fl-lines">
+      <div id="fl-prev" class="fl-line prev"></div>
+      <div id="fl-cur" class="fl-line cur">♪</div>
+      <div id="fl-next" class="fl-line next"></div>
     </div>
   </div>
 
