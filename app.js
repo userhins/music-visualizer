@@ -4029,6 +4029,14 @@ const UI_PRESETS = {
   amber:  { label: '琥珀', bg: '#130e08', bg2: '#1f1710', accent: '#f0a23b', accent2: '#ff6b57' },
 };
 const DEFAULT_SUB = { played_color: '#ffffff', next_color: '#e8ecfa', scale: 1, locked: false };
+const SUB_PRESETS = [
+  { id: 'classic', label: '经典白', played_color: '#ffffff', next_color: '#e8ecfa' },
+  { id: 'amber',   label: '暖金',   played_color: '#ffe6a8', next_color: '#c9b48a' },
+  { id: 'sakura',  label: '樱粉',   played_color: '#ffd0e4', next_color: '#d9a8c2' },
+  { id: 'ocean',   label: '星蓝',   played_color: '#bfe4ff', next_color: '#9ab8d4' },
+  { id: 'forest',  label: '森绿',   played_color: '#b9f5cf', next_color: '#96c9ab' },
+  { id: 'neon',    label: '荧光',   played_color: '#7dffb3', next_color: '#5cb8a0' },
+];
 let uiSettings = Object.assign({}, DEFAULT_UI);
 let subSettings = Object.assign({}, DEFAULT_SUB);
 let settingsInfo = null;     // 服务端 /api/settings 返回（含 defaults）
@@ -4127,10 +4135,39 @@ function renderPresetChips() {
   }
 }
 
+/* 桌面歌词配色预设 chips（一键设定已播放 / 未播放颜色，实时同步字幕窗） */
+function renderSubPresetChips() {
+  const box = $('set-sub-presets');
+  if (!box) return;
+  if (!box.children.length) {
+    box.innerHTML = SUB_PRESETS.map(p =>
+      `<button class="set-preset" data-subpreset="${p.id}" title="${p.label}配色"><span class="set-dot" style="background:linear-gradient(135deg,${p.played_color},${p.next_color})"></span>${p.label}</button>`
+    ).join('');
+    box.querySelectorAll('.set-preset').forEach(btn => {
+      btn.onclick = () => {
+        const p = SUB_PRESETS.find(x => x.id === btn.dataset.subpreset);
+        if (!p) return;
+        subSettings.played_color = p.played_color;
+        subSettings.next_color = p.next_color;
+        renderSettingsControls();
+        saveSubSettings();
+        toast('已应用「' + p.label + '」桌面歌词配色');
+      };
+    });
+  }
+  const sub = subSettings;
+  box.querySelectorAll('.set-preset').forEach(b => {
+    const p = SUB_PRESETS.find(x => x.id === b.dataset.subpreset);
+    b.classList.toggle('active', !!(p && p.played_color.toLowerCase() === String(sub.played_color).toLowerCase()
+      && p.next_color.toLowerCase() === String(sub.next_color).toLowerCase()));
+  });
+}
+
 /* 把当前 uiSettings / subSettings 回填到设置弹窗里的各个控件 */
 function renderSettingsControls() {
   if (!$('settings-modal')) return;
   renderPresetChips();
+  renderSubPresetChips();
   const ui = uiSettings, sub = subSettings;
   document.querySelectorAll('#set-presets .set-preset').forEach(b => b.classList.toggle('active', b.dataset.preset === ui.preset));
   const set = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v; };
@@ -4526,6 +4563,13 @@ function bindSettings() {
     subSettings.locked = e.target.checked;
     saveSubSettings();
     toast(e.target.checked ? '已锁定桌面歌词位置（禁止拖动）' : '已解锁桌面歌词位置，可以用鼠标拖动');
+  });
+  $('set-sub-reset').addEventListener('click', () => {
+    const d = (settingsInfo && settingsInfo.defaults && settingsInfo.defaults.subtitle) || DEFAULT_SUB;
+    subSettings = Object.assign({}, DEFAULT_SUB, d);
+    renderSettingsControls();
+    saveSubSettings();
+    toast('已恢复默认桌面歌词样式');
   });
 
   // 专辑封面一键抓取

@@ -409,7 +409,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .float-lyrics{
   position:fixed;z-index:55;left:0;top:0;width:min(86vw,340px);
   border-radius:14px;overflow:hidden;user-select:none;-webkit-user-select:none;
-  background:rgba(12,16,28,.78);border:1px solid rgba(255,255,255,.14);
+  background:rgba(12,16,28,var(--fl-bg-a,.78));border:1px solid rgba(255,255,255,.14);
   box-shadow:0 12px 36px rgba(0,0,0,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   animation:fadeIn .18s ease;
 }
@@ -435,13 +435,31 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .float-lyrics.locked #fl-bar-lock{color:var(--accent)}
 .fl-lines{padding:10px 12px 12px;text-align:center}
 .fl-line{
-  font-size:12.5px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:calc(12.5px * var(--fl-size,1));line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   transition:color .2s,font-size .2s;
 }
-.fl-line.prev,.fl-line.next{color:rgba(255,255,255,.36)}
-.fl-line.cur{color:#fff;font-size:16px;font-weight:600;margin:4px 0;text-shadow:0 0 14px rgba(var(--accent-rgb),.6)}
-.fl-line.empty{color:var(--muted);font-size:12.5px;font-weight:400;text-shadow:none}
+.fl-line.prev,.fl-line.next{color:var(--fl-next,rgba(255,255,255,.36))}
+.fl-line.cur{color:var(--fl-played,#fff);font-size:calc(16px * var(--fl-size,1));font-weight:600;margin:4px 0;text-shadow:0 0 14px rgba(var(--accent-rgb),.6)}
+.fl-line.empty{color:var(--muted);font-size:calc(12.5px * var(--fl-size,1));font-weight:400;text-shadow:none}
 .float-lyrics.plain .fl-lines{background:none}
+
+/* 悬浮歌词样式设置 */
+.fl-style{margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
+.fl-style-title{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:8px}
+.fl-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fl-preset{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+  font-size:11.5px;color:var(--sub);background:rgba(255,255,255,.05);border:1px solid var(--line);transition:.15s;
+}
+.fl-preset.active{color:#fff;background:rgba(var(--accent-rgb),.32);border-color:rgba(var(--accent-rgb),.6)}
+.fl-preset .dot{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.2) inset}
+.fl-band{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;color:var(--sub)}
+.fl-band label{flex:0 0 auto;white-space:nowrap}
+.fl-band input[type=range]{flex:1 1 auto;min-width:0;accent-color:var(--accent)}
+.fl-band .fl-val{flex:0 0 42px;text-align:right;font-variant-numeric:tabular-nums;color:var(--text)}
+.fl-color{width:34px;height:26px;padding:0;border:1px solid var(--line);border-radius:7px;background:var(--panel);cursor:pointer}
+.fl-color::-webkit-color-swatch-wrapper{padding:2px}
+.fl-color::-webkit-color-swatch{border:none;border-radius:5px}
 
 /* ---------- 底部弹窗 ---------- */
 .sheet-mask{

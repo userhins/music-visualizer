@@ -465,6 +465,8 @@
 
       <div class="set-block">
         <div class="set-block-title">🖥 桌面歌词 <span class="set-block-sub">点控制栏「幕」或放大页「🖥 桌面歌词」开启悬浮歌词窗，修改实时生效</span></div>
+        <div class="set-tip" style="margin-top:0">配色预设（一键设置已播放 / 未播放歌词颜色）：</div>
+        <div class="set-presets" id="set-sub-presets"></div>
         <div class="set-row">
           <span class="set-label">已播放歌词颜色</span>
           <span class="set-inline"><input type="color" class="set-color" id="set-sub-played" title="已播放（当前句）歌词颜色"><span class="set-hex" id="set-sub-played-hex">#ffffff</span></span>
@@ -480,6 +482,9 @@
           </label>
         </div>
         <div class="set-tip">桌面歌词窗始终置顶：按住左键拖动位置、滚轮缩放字号、右键单击关闭；锁定位置后不能用鼠标拖动，需要到设置里解锁。</div>
+        <div class="set-actions" style="margin-top:8px">
+          <button class="set-btn" id="set-sub-reset" type="button">恢复默认歌词样式</button>
+        </div>
       </div>
 
       <div class="set-block">

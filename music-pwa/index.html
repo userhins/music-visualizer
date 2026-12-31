@@ -164,8 +164,29 @@
           <label class="switch"><input id="fl-wake" type="checkbox"><span class="slider"></span></label>
         </div>
         <div class="set-row"><span>屏幕常亮状态</span><b id="fl-wake-state">未启用</b></div>
+        <div class="fl-style">
+          <div class="fl-style-title">歌词样式</div>
+          <div class="fl-presets" id="fl-presets"></div>
+          <div class="fl-band">
+            <label for="fl-size">歌词字号</label>
+            <input id="fl-size" type="range" min="60" max="180" step="5" value="100">
+            <span id="fl-size-val" class="fl-val">100%</span>
+          </div>
+          <div class="fl-band">
+            <label for="fl-alpha">背景透明度</label>
+            <input id="fl-alpha" type="range" min="0" max="100" step="1" value="78">
+            <span id="fl-alpha-val" class="fl-val">78%</span>
+          </div>
+          <div class="fl-band">
+            <label for="fl-played">已播放歌词</label>
+            <input id="fl-played" type="color" class="fl-color">
+            <label for="fl-next" style="margin-left:6px">未播放歌词</label>
+            <input id="fl-next" type="color" class="fl-color">
+          </div>
+        </div>
         <div class="set-actions">
           <button id="fl-reset" class="btn-ghost small" type="button">重置歌词位置</button>
+          <button id="fl-style-reset" class="btn-ghost small" type="button">恢复默认样式</button>
         </div>
       </div>
 
@@ -187,7 +208,7 @@
 
       <div class="set-card">
         <div class="set-title">关于</div>
-        <div class="hint">大杂烩 · 离线音乐（纯前端 PWA）v1.5.0<br>从手机本地读取歌曲，元数据、封面、歌词、歌单都存在浏览器里，不需要电脑，也不需要联网。首次使用建议在 Wi‑Fi 下导入歌曲。</div>
+        <div class="hint">大杂烩 · 离线音乐（纯前端 PWA）v1.6.0<br>从手机本地读取歌曲，元数据、封面、歌词、歌单都存在浏览器里，不需要电脑，也不需要联网。首次使用建议在 Wi‑Fi 下导入歌曲。</div>
         <div class="set-actions"><button id="btn-update-sw" class="btn-ghost" type="button">检查更新</button></div>
       </div>
     </section>

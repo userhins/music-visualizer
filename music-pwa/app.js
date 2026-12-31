@@ -128,8 +128,20 @@ const state = {
   floatLocked: false,        // 锁定悬浮歌词位置（禁止拖动）
   floatWake: false,          // 开屏显示歌词（屏幕常亮 + 锁屏/通知栏歌词）
   floatPos: null,            // 悬浮歌词位置 {x,y}（视口像素）
+  floatStyle: { size: 100, alpha: 78, played: '#ffffff', next: '#e8ecfa' }, // 悬浮歌词样式
   wakeLock: null,            // Screen Wake Lock 句柄
 };
+
+/* 悬浮歌词配色预设（对齐电脑端桌面歌词风格） */
+const DEFAULT_FLOAT_STYLE = { size: 100, alpha: 78, played: '#ffffff', next: '#e8ecfa' };
+const FLOAT_PRESETS = [
+  { id: 'classic', label: '经典白', played: '#ffffff', next: '#e8ecfa' },
+  { id: 'amber',   label: '暖金',   played: '#ffe6a8', next: '#c9b48a' },
+  { id: 'sakura',  label: '樱粉',   played: '#ffd0e4', next: '#d9a8c2' },
+  { id: 'ocean',   label: '星蓝',   played: '#bfe4ff', next: '#9ab8d4' },
+  { id: 'forest',  label: '森绿',   played: '#b9f5cf', next: '#96c9ab' },
+  { id: 'neon',    label: '荧光',   played: '#7dffb3', next: '#5cb8a0' },
+];
 
 /* 多选勾选图标 */
 const CHECK_ICON = '<svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M4.6 10.4l3.5 3.5 7.3-7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -707,6 +719,7 @@ function saveSettings() {
       floatLocked: state.floatLocked,
       floatWake: state.floatWake,
       floatPos: state.floatPos,
+      floatStyle: state.floatStyle,
       lastSongId: state.current ? state.current.id : null,
       queue: state.queue.slice(0, 400),
       queuePos: state.queuePos,
@@ -978,8 +991,65 @@ function updateFloatUI() {
   if (wk) wk.checked = state.floatWake;
   const npFloat = $('#np-float');
   if (npFloat) npFloat.classList.toggle('on', state.floatOn);
+  applyFloatStyle();
   updateWakeState();
   if (show) { floatApplyPos(); updateFloatLyrics(); }
+}
+
+function hexToRgba(hex, a) {
+  const h = String(hex || '').replace('#', '');
+  const v = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+  if (!/^[0-9a-fA-F]{6}$/.test(v)) return 'rgba(255,255,255,' + a + ')';
+  const r = parseInt(v.slice(0, 2), 16), g = parseInt(v.slice(2, 4), 16), b = parseInt(v.slice(4, 6), 16);
+  return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+}
+
+function renderFloatPresets() {
+  const box = $('#fl-presets');
+  if (!box) return;
+  if (!box.children.length) {
+    box.innerHTML = FLOAT_PRESETS.map((p) =>
+      '<button class="fl-preset" type="button" data-preset="' + p.id + '" title="' + p.label + '">' +
+      '<span class="dot" style="background:linear-gradient(135deg,' + p.played + ',' + p.next + ')"></span>' + p.label + '</button>'
+    ).join('');
+    box.querySelectorAll('.fl-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = FLOAT_PRESETS.find((x) => x.id === btn.dataset.preset);
+        if (!p) return;
+        state.floatStyle.played = p.played;
+        state.floatStyle.next = p.next;
+        applyFloatStyle();
+        saveSettings();
+        toast('已应用「' + p.label + '」歌词配色');
+      });
+    });
+  }
+  const st = state.floatStyle;
+  box.querySelectorAll('.fl-preset').forEach((btn) => {
+    const p = FLOAT_PRESETS.find((x) => x.id === btn.dataset.preset);
+    btn.classList.toggle('active', !!(p && p.played.toLowerCase() === st.played.toLowerCase() && p.next.toLowerCase() === st.next.toLowerCase()));
+  });
+}
+
+function applyFloatStyle() {
+  const st = Object.assign({}, DEFAULT_FLOAT_STYLE, state.floatStyle || {});
+  state.floatStyle = st;
+  const el = $('#float-lyrics');
+  if (el) {
+    el.style.setProperty('--fl-size', String(st.size / 100));
+    el.style.setProperty('--fl-bg-a', String(st.alpha / 100));
+    el.style.setProperty('--fl-played', st.played);
+    el.style.setProperty('--fl-next', hexToRgba(st.next, 0.45));
+  }
+  const set = (id, v) => { const n = $('#' + id); if (n && document.activeElement !== n) n.value = v; };
+  set('fl-size', st.size);
+  set('fl-alpha', st.alpha);
+  set('fl-played', st.played);
+  set('fl-next', st.next);
+  const sz = $('#fl-size-val'), al = $('#fl-alpha-val');
+  if (sz) sz.textContent = st.size + '%';
+  if (al) al.textContent = st.alpha + '%';
+  renderFloatPresets();
 }
 
 function setFloatOn(v) {
@@ -2224,6 +2294,32 @@ function bindEvents() {
     saveSettings();
     toast('已重置悬浮歌词位置');
   });
+  $('#fl-style-reset').addEventListener('click', () => {
+    state.floatStyle = Object.assign({}, DEFAULT_FLOAT_STYLE);
+    applyFloatStyle();
+    saveSettings();
+    toast('已恢复默认歌词样式');
+  });
+  $('#fl-size').addEventListener('input', (e) => {
+    state.floatStyle.size = Number(e.target.value) || 100;
+    applyFloatStyle();
+    saveSettings();
+  });
+  $('#fl-alpha').addEventListener('input', (e) => {
+    state.floatStyle.alpha = Number(e.target.value);
+    applyFloatStyle();
+    saveSettings();
+  });
+  $('#fl-played').addEventListener('input', (e) => {
+    state.floatStyle.played = e.target.value;
+    applyFloatStyle();
+    saveSettings();
+  });
+  $('#fl-next').addEventListener('input', (e) => {
+    state.floatStyle.next = e.target.value;
+    applyFloatStyle();
+    saveSettings();
+  });
   $('#fl-bar-lock').addEventListener('click', () => setFloatLocked(!state.floatLocked));
   $('#fl-close').addEventListener('click', () => setFloatOn(false));
   $('#np-float').addEventListener('click', () => {
@@ -2418,6 +2514,17 @@ async function init() {
   state.floatLocked = !!st.floatLocked;
   state.floatWake = !!st.floatWake;
   if (st.floatPos && typeof st.floatPos.x === 'number' && typeof st.floatPos.y === 'number') state.floatPos = st.floatPos;
+  if (st.floatStyle && typeof st.floatStyle === 'object') {
+    const fs = st.floatStyle;
+    const clamp = (v, lo, hi, d) => { const n = Number(v); return isFinite(n) ? Math.max(lo, Math.min(hi, n)) : d; };
+    state.floatStyle = {
+      size: clamp(fs.size, 60, 180, 100),
+      alpha: clamp(fs.alpha, 0, 100, 78),
+      played: /^#[0-9a-fA-F]{6}$/.test(fs.played || '') ? fs.played : DEFAULT_FLOAT_STYLE.played,
+      next: /^#[0-9a-fA-F]{6}$/.test(fs.next || '') ? fs.next : DEFAULT_FLOAT_STYLE.next,
+    };
+  }
+  applyFloatStyle();
   try { state.coverFailed = new Set((await kvGet('cover_failed_v1', [])) || []); } catch (e) { /* ignore */ }
   if (['order', 'one', 'shuffle'].includes(st.mode)) state.mode = st.mode;
   state.npView = st.npView === 'lyrics' ? 'lyrics' : 'art';
