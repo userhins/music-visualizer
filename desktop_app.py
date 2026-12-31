@@ -260,6 +260,44 @@ def _cleanup_old_apps(data_root, keep):
         pass
 
 
+def _prev_program_config(data_root):
+    """数据目录下现有程序目录（app / app-*）里最新的 config.json 内容（保留用户手改过的路径配置）。"""
+    best, best_t = {}, -1.0
+    try:
+        names = os.listdir(data_root)
+    except OSError:
+        return best
+    for name in names:
+        if name != 'app' and not name.startswith('app-'):
+            continue
+        p = os.path.join(data_root, name, 'config.json')
+        try:
+            t = os.path.getmtime(p)
+        except OSError:
+            continue
+        if t > best_t and os.path.isfile(p):
+            try:
+                with open(p, 'r', encoding='utf-8') as fp:
+                    data = json.load(fp)
+            except Exception:
+                continue
+            if isinstance(data, dict):
+                best, best_t = data, t
+    return best
+
+
+def _merge_payload_config(builtin, prev, data_root):
+    """新版本内置 config.json 与旧版用户配置合并：旧配置优先（不覆盖用户手改的路径）；
+    music_folder 为空或是打包自带相对路径 '音乐库' 时，指向数据根目录的 音乐库（升级不丢）。"""
+    merged = dict(builtin) if isinstance(builtin, dict) else {}
+    if isinstance(prev, dict):
+        merged.update(prev)
+    mf = str(merged.get('music_folder') or '').strip()
+    if not mf or not os.path.isabs(mf):
+        merged['music_folder'] = os.path.join(data_root, '音乐库')
+    return merged
+
+
 def _extract_payload(data_root, digest):
     """把单文件 exe 内置资源解压到临时目录，返回 (临时目录, 资源目录)。"""
     temp_root = os.path.join(data_root, '.extract-%d' % os.getpid())
@@ -278,9 +316,9 @@ def _extract_payload(data_root, digest):
                 cfg = json.load(fp)
         except Exception:
             cfg = {}
-        cfg['music_folder'] = os.path.join(data_root, '音乐库')
+        merged = _merge_payload_config(cfg, _prev_program_config(data_root), data_root)
         with open(cfg_path, 'w', encoding='utf-8') as fp:
-            json.dump(cfg, fp, ensure_ascii=False, indent=2)
+            json.dump(merged, fp, ensure_ascii=False, indent=2)
         with open(os.path.join(staged, '.payload_sha256'), 'w', encoding='ascii') as fp:
             fp.write(digest)
         return temp_root, staged

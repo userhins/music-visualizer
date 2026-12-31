@@ -2408,12 +2408,17 @@ def search_online_lyrics(title, artist, duration=0, query=''):
 # ---------------- 存储路径与引用目录（原地读取，不复制歌曲） ----------------
 
 def _save_user_storage():
-    """把当前音乐库/缓存目录与引用目录写入用户配置（升级程序后仍保留）"""
+    """把当前音乐库/缓存目录与引用目录写入用户配置（升级程序后仍保留）。
+    同时写回程序目录 config.json 的 music_folder：手动编辑 config.json 与界面更改目录保持同一份真实路径。"""
     try:
         config.save_user_config({'music_folder': MUSIC_FOLDER, 'extra_paths': list(EXTRA_PATHS)})
-        return ''
     except Exception as e:
         return str(e)
+    try:
+        config.save_program_config({'music_folder': MUSIC_FOLDER})
+    except Exception as e:
+        return str(e)
+    return ''
 
 
 def storage_info():
@@ -4181,6 +4186,10 @@ class Handler(BaseHTTPRequestHandler):
                 ok, info = _set_music_folder(body.get('music_folder'), bool(body.get('move')))
             except Exception as e:
                 return self._send({'error': '更改缓存目录失败：%s' % e}, code=500)
+            try:
+                print('[storage] 更改缓存目录 -> %s' % (info if ok else ('失败: ' + str(info))), flush=True)
+            except Exception:
+                pass
             if not ok:
                 return self._send({'error': info}, code=400)
             return self._send(dict({'ok': True}, **info))

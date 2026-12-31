@@ -3,6 +3,19 @@
 本项目每次改动都会记录在此文件，并随代码提交（commit）与 GitHub Release 一起发布。
 版本号规则：`v0.x.y`（x 为功能批次，y 为修复/小改动）。
 
+## [v0.5.1] - 2026-12-31
+
+### 修复：缓存/下载目录修改后重启又回到默认路径
+- 原因一：单文件版启动器每次解压 / 升级程序目录时，都会把程序目录 `config.json` 的 `music_folder` 无条件改写成数据目录下的默认「音乐库」，在 `config.json` 里手动改过的路径每次启动都会被覆盖回去。
+- 原因二：`config.py` 解析缓存目录时 `user_config.json` 的 `music_folder` 优先于 `config.json`；只要 `user_config.json` 里留存了默认路径，手改 `config.json` 永远不会生效。
+- 修复：
+  - 启动器 `desktop_app.py` 解压新版本时合并旧程序目录的 `config.json`（旧值优先，不再覆盖用户的 `music_folder` 等修改；只有缺失或仍是打包默认的相对路径「音乐库」时才指向数据根目录）；
+  - `config.py` 新增 `save_program_config()`；缓存目录优先级改为 `DHH_MUSIC` 环境变量 > `config.json` 里手动指定的非默认路径 > `user_config.json`（界面「更改目录」保存的值）> `config.json` 默认值；
+  - 界面「更改目录」成功后同时写入 `user_config.json` 与程序目录 `config.json`，两者始终一致；
+  - `POST /api/storage` 在服务端日志里记录更改结果（成功 / 失败原因）。
+- 验证：隔离实例 6 组优先级用例 + 端到端（界面改目录 → 双配置同步 → 重装合并 → 重启保留；手改 config.json 生效；非法目标提示）全部通过。
+- 电脑端「📱 手机访问」二维码入口保持不变。
+
 ## [v0.5.0] - 2026-12-31
 
 ### 新增：手机端 / 平板访问（同一 Wi-Fi 打开手机版界面）

@@ -102,10 +102,44 @@ def _first_dir(*cands):
     return ''
 
 
-# 音乐库（下载缓存目录）：环境变量 DHH_MUSIC > 用户设置(界面里更改过的目录) > config 指定 > 兼容个人环境 D:\大杂烩 > 程序目录/音乐库
-MUSIC_FOLDER = (_resolve(os.environ.get('DHH_MUSIC'))
-                or _resolve(USER_CFG.get('music_folder'))
-                or _resolve(CFG.get('music_folder')))
+def _same_path(a, b):
+    try:
+        return os.path.normcase(os.path.normpath(a)) == os.path.normcase(os.path.normpath(b))
+    except Exception:
+        return False
+
+
+def _default_music_folder():
+    """程序默认的缓存/下载目录（单文件版在数据根目录，便携版在程序目录）"""
+    return os.path.join(_data_root(), '音乐库')
+
+
+def save_program_config(patch):
+    """更新程序目录的 config.json（保留其它字段，原子替换）。
+    界面「更改目录」时与 user_config.json 同步写入，用户手动改 config.json 也能生效。"""
+    data = _load_config()
+    if isinstance(patch, dict):
+        data.update(patch)
+    tmp = CONFIG_PATH + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as fp:
+        json.dump(data, fp, ensure_ascii=False, indent=2)
+    os.replace(tmp, CONFIG_PATH)
+    return data
+
+
+# 音乐库（下载缓存目录）优先级：
+#   环境变量 DHH_MUSIC >
+#   config.json 里手动改过的其它路径（与程序默认目录不同） >
+#   user_config.json（界面「更改目录」保存的） >
+#   config.json 的默认值 > 兼容个人环境 D:\大杂烩 > 程序目录/音乐库
+_env_m = _resolve(os.environ.get('DHH_MUSIC'))
+_cfg_m = _resolve(CFG.get('music_folder'))
+_user_m = _resolve(USER_CFG.get('music_folder'))
+if _cfg_m and not (_same_path(_cfg_m, _default_music_folder()) or _same_path(_cfg_m, _resolve('音乐库'))):
+    _picked_m = _cfg_m          # 用户在 config.json 里手动指定了其它目录
+else:
+    _picked_m = _user_m or _cfg_m
+MUSIC_FOLDER = _env_m or _picked_m
 if not MUSIC_FOLDER:
     MUSIC_FOLDER = r'D:\大杂烩' if os.path.isdir(r'D:\大杂烩') else os.path.join(BASE, '音乐库')
 LYRIC_FOLDER = os.path.join(MUSIC_FOLDER, '歌词')
