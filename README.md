@@ -4,6 +4,10 @@
 
 > 更新记录见 [CHANGELOG.md](CHANGELOG.md)，每次改动都会提交并发布到 [Releases](../../releases)。
 
+## 手机离线版（PWA，不依赖电脑）
+
+`music-pwa/` 是独立的纯前端离线播放器（不启动电脑、不需要服务器）：手机浏览器打开 <https://userhins.github.io/music-visualizer/music-pwa/>，导入手机本地歌曲（FLAC / MP3 / M4A / WAV / OGG，复制到浏览器 IndexedDB），即可离线播放、封面、内嵌/同名 `.lrc` 歌词、歌单、拼音搜索、3 段均衡器；支持「添加到主屏幕」像 App 一样使用，断网、电脑关机都不影响。详见 [music-pwa/README.md](music-pwa/README.md)。
+
 ## 下载安装
 
 到本仓库的 **Releases** 页面下载最新版本：
