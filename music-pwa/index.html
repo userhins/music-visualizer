@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0e17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="大杂烩离线">
+<title>大杂烩 · 离线音乐</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="app">
+
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">大杂烩</div>
+        <div class="brand-sub">离线音乐 · PWA</div>
+      </div>
+    </div>
+    <button id="btn-import-top" class="btn-pill" type="button">＋ 导入歌曲</button>
+  </header>
+
+  <!-- 主视图 -->
+  <main id="view" class="view">
+
+    <!-- 曲库 -->
+    <section id="tab-library" class="tab active">
+      <div class="lib-tools">
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="lib-search" type="search" placeholder="搜索歌名 / 歌手 / 专辑 / 拼音首字母" autocomplete="off" enterkeyhint="search">
+        </div>
+        <select id="lib-sort" class="select" aria-label="排序">
+          <option value="added">最近添加</option>
+          <option value="title">按歌名</option>
+          <option value="artist">按歌手</option>
+          <option value="album">按专辑</option>
+          <option value="duration">按时长</option>
+        </select>
+      </div>
+      <div id="lib-meta" class="list-meta"></div>
+      <div id="song-list" class="song-list"></div>
+      <div id="lib-empty" class="empty">
+        <div class="empty-ico">🎵</div>
+        <div class="empty-title">曲库还是空的</div>
+        <div class="empty-sub">从手机里选歌，存到浏览器里离线播放<br>支持 FLAC / MP3 / M4A / WAV / OGG</div>
+        <div class="empty-btns">
+          <button id="empty-import-files" class="btn-primary" type="button">选择歌曲文件</button>
+          <button id="empty-import-folder" class="btn-ghost" type="button">选择文件夹</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 歌单 -->
+    <section id="tab-playlists" class="tab">
+      <div class="pl-head">
+        <div class="section-title">我的歌单 <span id="pl-count" class="count-badge">0</span></div>
+        <button id="btn-pl-new" class="btn-pill small" type="button">＋ 新建歌单</button>
+      </div>
+      <div id="pl-list" class="pl-list"></div>
+      <div id="pl-empty" class="empty small">
+        <div class="empty-ico">📁</div>
+        <div class="empty-title">还没有歌单</div>
+        <div class="empty-sub">按心情、场景给歌曲分组</div>
+      </div>
+    </section>
+
+    <!-- 搜索 -->
+    <section id="tab-search" class="tab">
+      <div class="search-wrap big">
+        <svg class="search-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="global-search" type="search" placeholder="搜歌名 / 歌手 / 专辑 / 拼音首字母" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div id="search-tip" class="hint">在本地曲库中搜索，点击结果即可播放。</div>
+      <div id="search-results" class="song-list"></div>
+      <div class="online-note">
+        <div class="online-note-title">在线搜歌</div>
+        <div class="online-note-body">纯离线版不连服务器，因此没有在线搜歌；需要在线找歌、试听时请使用电脑端播放器（可用手机浏览器访问它的「手机访问」地址）。</div>
+      </div>
+    </section>
+
+    <!-- 设置 -->
+    <section id="tab-settings" class="tab">
+      <div class="set-card">
+        <div class="set-title">曲库</div>
+        <div class="set-row"><span>歌曲数量</span><b id="set-count">0</b></div>
+        <div class="set-row"><span>已用浏览器存储</span><b id="set-usage">—</b></div>
+        <div class="set-row"><span>可用存储配额</span><b id="set-quota">—</b></div>
+        <div class="set-actions">
+          <button id="set-import-files" class="btn-primary" type="button">选择歌曲文件</button>
+          <button id="set-import-folder" class="btn-ghost" type="button">选择文件夹</button>
+        </div>
+        <div class="set-actions">
+          <button id="set-export" class="btn-ghost" type="button">导出歌单 JSON</button>
+          <button id="set-clear" class="btn-ghost danger" type="button">清空全部数据</button>
+        </div>
+      </div>
+
+      <div class="set-card">
+        <div class="set-title">均衡器</div>
+        <div class="set-row">
+          <span>启用均衡器（Web Audio）</span>
+          <label class="switch"><input id="eq-enable" type="checkbox"><span class="slider"></span></label>
+        </div>
+        <div id="eq-presets" class="eq-presets"></div>
+        <div id="eq-sliders" class="eq-sliders"></div>
+      </div>
+
+      <div class="set-card" id="install-card" hidden>
+        <div class="set-title">安装到手机桌面</div>
+        <div class="hint">把本页添加到主屏幕后，可以像 App 一样全屏打开、离线使用。</div>
+        <div class="set-actions"><button id="btn-install" class="btn-primary" type="button">安装到主屏幕</button></div>
+      </div>
+
+      <div class="set-card">
+        <div class="set-title">关于</div>
+        <div class="hint">大杂烩 · 离线音乐（纯前端 PWA）v1.0.0<br>从手机本地读取歌曲，元数据、封面、歌词、歌单都存在浏览器里，不需要电脑，也不需要联网。首次使用建议在 Wi‑Fi 下导入歌曲。</div>
+        <div class="set-actions"><button id="btn-update-sw" class="btn-ghost" type="button">检查更新</button></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 迷你播放器 -->
+  <div id="mini" class="mini" hidden>
+    <div id="mini-bar" class="mini-bar"><i id="mini-bar-fill"></i></div>
+    <div class="mini-main" id="mini-open">
+      <div class="mini-cover" id="mini-cover"></div>
+      <div class="mini-info">
+        <div class="mini-title" id="mini-title">—</div>
+        <div class="mini-artist" id="mini-artist">—</div>
+      </div>
+      <button id="mini-play" class="icon-btn" type="button" aria-label="播放/暂停">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path id="mini-play-ico" d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button id="mini-next" class="icon-btn" type="button" aria-label="下一首">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 底部标签栏 -->
+  <nav class="tabbar" role="tablist">
+    <button class="tab-btn active" data-tab="library" type="button">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      <span>曲库</span>
+    </button>
+    <button class="tab-btn" data-tab="playlists" type="button">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15v6M14 18h6"/></svg>
+      <span>歌单</span>
+    </button>
+    <button class="tab-btn" data-tab="search" type="button">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>搜索</span>
+    </button>
+    <button class="tab-btn" data-tab="settings" type="button">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03z"/></svg>
+      <span>设置</span>
+    </button>
+  </nav>
+
+  <!-- 全屏播放页 -->
+  <div id="np" class="np" hidden>
+    <div class="np-top">
+      <button id="np-close" class="icon-btn" type="button" aria-label="收起">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="np-top-title">正在播放</div>
+      <button id="np-more" class="icon-btn" type="button" aria-label="更多">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+      </button>
+    </div>
+
+    <div id="np-stage" class="np-stage">
+      <!-- 封面视图 -->
+      <div id="np-art" class="np-art">
+        <div class="np-disc" id="np-disc"><img id="np-cover" alt="封面" hidden><div id="np-cover-ph" class="np-disc-ph">♪</div></div>
+      </div>
+      <!-- 歌词视图 -->
+      <div id="np-lyrics" class="np-lyrics" hidden>
+        <div id="np-lyrics-inner" class="np-lyrics-inner"></div>
+      </div>
+    </div>
+
+    <div class="np-meta" id="np-meta">
+      <div class="np-song" id="np-song">—</div>
+      <div class="np-artist" id="np-artist">—</div>
+    </div>
+
+    <div class="np-progress">
+      <div class="np-time" id="np-cur">0:00</div>
+      <input id="np-progress" class="range" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度">
+      <div class="np-time right" id="np-dur">0:00</div>
+    </div>
+
+    <div class="np-controls">
+      <button id="np-mode" class="icon-btn" type="button" aria-label="播放模式">
+        <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path id="np-mode-ico" d="M17 2l4 4-4 4"/><path id="np-mode-ico2" d="M3 11v-1a4 4 0 0 1 4-4h14"/><path id="np-mode-ico3" d="M7 22l-4-4 4-4"/><path id="np-mode-ico4" d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+      </button>
+      <button id="np-prev" class="icon-btn big" type="button" aria-label="上一首">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+      </button>
+      <button id="np-play" class="np-play-btn" type="button" aria-label="播放/暂停">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path id="np-play-ico" d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button id="np-next" class="icon-btn big" type="button" aria-label="下一首">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg>
+      </button>
+      <button id="np-view" class="icon-btn" type="button" aria-label="歌词/封面">
+        <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 10h12M4 14h16M4 18h9"/></svg>
+      </button>
+    </div>
+
+    <div class="np-bottom">
+      <button id="np-eq" class="np-chip" type="button">均衡器</button>
+      <button id="np-addpl" class="np-chip" type="button">加入歌单</button>
+    </div>
+  </div>
+
+  <!-- 底部弹窗 -->
+  <div id="sheet-mask" class="sheet-mask" hidden>
+    <div id="sheet" class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <div id="sheet-title" class="sheet-title"></div>
+        <button id="sheet-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div id="sheet-body" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- 导入进度 -->
+  <div id="imp-mask" class="imp-mask" hidden>
+    <div class="imp-box">
+      <div class="imp-title" id="imp-title">正在导入…</div>
+      <div class="imp-bar"><i id="imp-bar-fill"></i></div>
+      <div class="imp-detail" id="imp-detail">准备中…</div>
+      <button id="imp-cancel" class="btn-ghost small" type="button">停止</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- 隐藏文件选择器 -->
+  <input id="inp-files" type="file" accept="audio/*,.flac,.mp3,.m4a,.wav,.ogg,.opus,.lrc" multiple hidden>
+  <input id="inp-dir" type="file" webkitdirectory multiple hidden>
+  <audio id="audio" preload="metadata"></audio>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
