@@ -339,10 +339,30 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 @keyframes npUp{from{transform:translateY(6%);opacity:.4}to{transform:none;opacity:1}}
 .np-top{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;height:44px}
 .np-top-title{font-size:12.5px;letter-spacing:1px;color:var(--sub)}
-.np-stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0}
-.np-art{width:100%;display:flex;justify-content:center;align-items:center}
+/* 歌词工具条（查找歌词 + 偏移微调） */
+.np-lyric-tools{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 6px;
+}
+.np-lyric-tools[hidden]{display:none}
+.ly-tool-btn{
+  padding:6px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--sub);
+  background:rgba(255,255,255,.06);border:1px solid var(--line);white-space:nowrap;transition:.15s;
+}
+.ly-tool-btn:active{background:var(--panel-hover);color:var(--text);transform:scale(.96)}
+.ly-offset{display:flex;align-items:center;gap:6px}
+.ly-offset-val{
+  min-width:74px;padding:5px 8px;border-radius:999px;font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted);
+  background:transparent;border:1px dashed var(--line);white-space:nowrap;
+}
+.ly-offset-val.on{color:#ffd9a0;border-color:rgba(255,200,120,.45);border-style:solid;background:rgba(255,196,110,.12)}
+.np-meta{flex:0 0 auto;text-align:center;padding:2px 0 6px}
+.np-song{font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.np-artist{font-size:12.5px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px}
+.np-stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0}
+.np-art{width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;min-height:0}
+.np-art[hidden]{display:none}
 .np-disc{
-  width:min(74vw,290px);aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;flex:0 0 auto;
+  width:min(64vw,252px,32vh);aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;flex:0 0 auto;
   background:radial-gradient(circle at 32% 28%,#2a3150,#12172a 70%);
   box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 10px rgba(255,255,255,.03);
   display:grid;place-items:center;
@@ -353,11 +373,27 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 }
 .np-disc img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .np-disc img[hidden]{display:none}
-.np-disc-ph{font-size:70px;color:rgba(255,255,255,.22)}
+.np-disc-ph{font-size:64px;color:rgba(255,255,255,.22)}
 .np.spinning .np-disc{animation:spin 22s linear infinite}
 .np.paused .np-disc{animation-play-state:paused}
 @keyframes spin{to{transform:rotate(360deg)}}
-
+/* 封面页三行歌词预览（上一句 / 当前句 / 下一句） */
+.np-preview{
+  width:100%;padding:0 6px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;min-height:92px;
+}
+.np-prev-line,.np-next-line{
+  width:100%;font-size:13.5px;line-height:1.45;color:rgba(232,236,250,.5);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.np-prev-line.empty,.np-next-line.empty{opacity:0}
+.np-cur-line{
+  width:100%;font-size:18px;line-height:1.5;font-weight:600;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 0 20px rgba(var(--accent-rgb),.65);
+  transition:color .2s;
+}
+.np-preview.empty .np-cur-line{color:rgba(255,255,255,.55);font-weight:500;font-size:15px;text-shadow:none}
 /* 歌词 */
 .np-lyrics{
   position:relative;width:100%;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
@@ -372,7 +408,9 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 }
 .ly-line.active{color:#fff;font-size:17.5px;font-weight:600;text-shadow:0 0 18px rgba(var(--accent-rgb),.55)}
 .ly-line.near{color:rgba(255,255,255,.66)}
-.ly-empty{text-align:center;color:var(--muted);font-size:13.5px;padding:30% 0;line-height:1.8}
+.ly-empty{text-align:center;color:var(--muted);font-size:13.5px;padding:26% 0;line-height:1.8}
+.ly-empty-actions{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.ly-empty-actions .btn-ghost{color:var(--text)}
 
 .np-meta{flex:0 0 auto;text-align:center;padding:10px 0 6px}
 .np-song{font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
@@ -443,6 +481,11 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .fl-line.empty{color:var(--muted);font-size:calc(12.5px * var(--fl-size,1));font-weight:400;text-shadow:none}
 .float-lyrics.plain .fl-lines{background:none}
 
+/* 跨应用画中画歌词按钮 */
+.pip-btn{box-shadow:none;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:7px 12px;font-size:12px;white-space:nowrap}
+.pip-btn.on{background:linear-gradient(135deg,var(--accent),#6d8bff);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(var(--accent-rgb),.35)}
+.fl-tool.on{color:var(--accent)}
+
 /* 悬浮歌词样式设置 */
 .fl-style{margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
 .fl-style-title{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:8px}
@@ -467,6 +510,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
   background:rgba(3,5,10,.62);backdrop-filter:blur(3px);
 }
 .sheet{
+  position:relative;
   width:100%;max-width:760px;max-height:76vh;display:flex;flex-direction:column;
   background:#141a2b;border:1px solid var(--line);border-bottom:none;
   border-radius:20px 20px 0 0;padding-bottom:var(--sa-b);
@@ -494,6 +538,44 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .sheet-actions .cancel{background:rgba(255,255,255,.07);color:var(--sub)}
 .sheet-hint{font-size:12px;color:var(--muted);line-height:1.7;padding:0 4px}
 .sheet-list{display:flex;flex-direction:column;gap:5px;max-height:42vh;overflow-y:auto}
+
+/* 播放列表（队列）：全量列表 + 滚动悬浮按钮 + 插播区 */
+.sheet.sheet-queue{height:86vh;max-height:86vh}
+.sheet.sheet-queue .sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding-bottom:96px;gap:0}
+.sheet.sheet-queue .q-list{max-height:none;overflow:visible;display:flex;flex-direction:column;gap:2px;padding-bottom:8px}
+.q-list.locating .song-row{content-visibility:visible}
+.q-head{position:sticky;top:0;z-index:2;background:linear-gradient(180deg,#141a2b 70%,rgba(20,26,43,0));padding:2px 6px 8px;margin:0 -12px 4px}
+.q-insert{
+  margin:0 0 8px;padding:8px 6px 6px;border-radius:13px;
+  background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.38);
+}
+.q-insert-head{font-size:11.5px;font-weight:600;color:#cbb9ff;padding:0 4px 6px;display:flex;align-items:center;gap:6px}
+.q-insert-head .q-ins-badge{font-size:10px;font-weight:600;padding:1px 7px;border-radius:999px;background:rgba(var(--accent-rgb),.35);color:#fff}
+.q-ins-tag{
+  display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 3px;border-radius:6px;
+  font-size:10px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),#6d8bff);
+}
+.q-insert .song-row{padding:5px 6px}
+.sheet .fab-col.q-fabs{
+  position:absolute;right:14px;bottom:calc(16px + var(--sa-b));z-index:6;display:flex;flex-direction:column;gap:10px;
+}
+.sheet .q-fabs.show{opacity:1;pointer-events:auto;transform:none}
+.fab-col.q-fabs{opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .18s ease,transform .18s ease}
+.song-row .s-cover img{content-visibility:auto}
+
+/* 查找歌词 */
+.ly-search-song{font-size:12.5px;color:var(--sub);padding:2px 4px 8px;line-height:1.6}
+.ly-search-song b{color:var(--text)}
+.ly-search-row{display:flex;gap:8px;align-items:center}
+.ly-search-row .sheet-input{flex:1 1 auto;min-width:0;margin:0}
+.ly-search-row .btn-primary{flex:0 0 auto;white-space:nowrap;padding:11px 16px;height:46px;border-radius:12px}
+.ly-search-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.ly-results{max-height:none;flex:1 1 auto;min-height:0}
+.ly-result{align-items:center}
+.ly-res-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ly-res-title{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ly-res-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ly-result .si-sub{flex:0 0 auto;font-size:10.5px;color:var(--sub);background:rgba(255,255,255,.07);border-radius:999px;padding:2px 7px}
 
 /* 歌单详情视图（作为 sheet 内展示，全屏感） */
 .pld-body{display:flex;flex-direction:column;gap:6px}
