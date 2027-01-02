@@ -150,7 +150,7 @@
 
       <div class="set-card" id="float-lyric-card">
         <div class="set-title">悬浮歌词</div>
-        <div class="hint">「显示悬浮歌词」只在本应用页面内悬浮（可拖动）。「跨应用悬浮歌词」会把歌词放进画中画小窗，切到其他应用或桌面时也浮在最上层（需支持画中画的浏览器：Android Chrome 105+、桌面 Chrome / Edge）。「开屏显示歌词」会保持屏幕常亮，并把当前歌词同步到锁屏 / 通知栏的播放卡片。</div>
+        <div class="hint">「显示悬浮歌词」只在本应用页面内悬浮（可拖动）。「跨应用悬浮歌词」把歌词放进系统悬浮小窗，切到其他应用或桌面时也浮在最上层。「开屏显示歌词」会保持屏幕常亮，并把当前歌词同步到锁屏 / 通知栏的播放卡片。安卓系统对「添加到桌面」的独立应用限制了网页画中画，这类应用会自动改用「全屏歌词」备用方式：进入全屏歌词后按 Home 键，系统会把它缩成悬浮小窗。</div>
         <div class="set-row">
           <span>显示悬浮歌词（应用内）</span>
           <label class="switch"><input id="fl-enable" type="checkbox"><span class="slider"></span></label>
@@ -158,6 +158,11 @@
         <div class="set-row">
           <span>跨应用悬浮歌词（画中画）</span>
           <button id="fl-pip" class="btn-pill small pip-btn" type="button" aria-pressed="false">开启跨应用歌词</button>
+        </div>
+        <div class="hint pip-note" id="fl-pip-note"></div>
+        <div class="set-row" id="fl-pip-fs-row" hidden>
+          <span>备用：全屏歌词（按 Home 自动变浮窗）</span>
+          <button id="fl-pip-fs" class="btn-pill small pip-btn" type="button">全屏歌词</button>
         </div>
         <div class="set-row">
           <span>锁定歌词位置（禁止拖动）</span>
@@ -212,7 +217,7 @@
 
       <div class="set-card">
         <div class="set-title">关于</div>
-        <div class="hint">大杂烩 · 离线音乐（纯前端 PWA）v1.7.1<br>从手机本地读取歌曲，元数据、封面、歌词、歌单都存在浏览器里，不需要电脑，也不需要联网。首次使用建议在 Wi‑Fi 下导入歌曲。</div>
+        <div class="hint">大杂烩 · 离线音乐（纯前端 PWA）v1.8.0<br>从手机本地读取歌曲，元数据、封面、歌词、歌单都存在浏览器里，不需要电脑，也不需要联网。首次使用建议在 Wi‑Fi 下导入歌曲。</div>
         <div class="set-actions"><button id="btn-update-sw" class="btn-ghost" type="button">检查更新</button></div>
       </div>
     </section>

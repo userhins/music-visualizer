@@ -148,11 +148,16 @@ const FLOAT_PRESETS = [
 /* 多选勾选图标 */
 const CHECK_ICON = '<svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M4.6 10.4l3.5 3.5 7.3-7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-/* 跨应用悬浮歌词（画中画）：把歌词画到 canvas → captureStream → video → Picture-in-Picture */
+/* 跨应用悬浮歌词（画中画）：把歌词画到 canvas → captureStream → video → 系统悬浮窗
+   两种方式：
+   - pip：video.requestPictureInPicture()（桌面 Chrome/Edge、安卓浏览器标签页）
+   - fs ：进入全屏歌词视频，按 Home / 切换应用时由系统自动缩成画中画小窗
+          （安卓「添加到桌面」的独立应用 / WebAPK 会拦截网页画中画接口，只能用这种方式） */
 const PIP = {
-  active: false, video: null, canvas: null, ctx: null, stream: null,
-  ticker: 0, lastKey: '',
+  active: false, mode: '', video: null, canvas: null, ctx: null, stream: null,
+  ticker: 0, lastKey: '', inPip: false, onFsChange: null, fsBtn: null, nativeFs: false,
 };
+let pipFsTimer = 0;
 
 /* 手机返回键：页面内层级栈（主页 → 播放页 / 弹窗 / 其他标签页 / 多选）
    历史里始终保留一条哨兵记录：有层级时返回键逐层关闭，回到主页后再按返回也不退出（拦截并保留后台播放） */
@@ -856,6 +861,8 @@ let homeBackToastAt = 0;
 function handlePopState() {
   // 先把哨兵补回（同步 pushState，返回键永远停留在本页，不会退出/关闭应用）
   armHistoryGuard();
+  // 正在显示全屏歌词（备用方式）时，返回键先退出歌词
+  if (PIP.active && PIP.mode === 'fs') { pipClose(true); return; }
   if (!navLayers.length) {
     // 已在主页：拦截返回键，不退出应用，音乐继续播放（真正切后台由系统 Home 键/手势完成）
     const now = Date.now();
@@ -888,7 +895,7 @@ function activateTab(name, opts = {}) {
   } else if (!hasTabLayer) {
     openLayer('tab');
   }
-  if (name === 'settings') { refreshStats(); updateCoverUI(); }
+  if (name === 'settings') { refreshStats(); updateCoverUI(); updatePipHint(); }
   if (name === 'playlists') renderPlaylists();
   if (name === 'search') setTimeout(() => { try { $('#global-search').focus(); } catch (e) { /* ignore */ } }, 80);
   updateFabs();
@@ -1530,7 +1537,7 @@ function updateFloatUI() {
     pipBtn.textContent = PIP.active ? '关闭跨应用歌词' : '开启跨应用歌词';
     pipBtn.title = PIP.active
       ? '点击关闭跨应用悬浮歌词'
-      : (pipSupported() ? '把歌词悬浮到桌面 / 其他应用之上（画中画）' : '当前浏览器不支持画中画（需 Android Chrome 105+ 或桌面 Chrome / Edge）');
+      : '把歌词悬浮到桌面 / 其他应用之上（画中画 / 全屏歌词备用方式）';
   }
   const pipBar = $('#fl-bar-pip');
   if (pipBar) {
@@ -1538,6 +1545,12 @@ function updateFloatUI() {
     pipBar.title = PIP.active ? '关闭跨应用歌词（画中画）' : '跨应用悬浮歌词（画中画）';
     pipBar.setAttribute('aria-label', pipBar.title);
   }
+  const pipFsBtn = $('#fl-pip-fs');
+  if (pipFsBtn) {
+    pipFsBtn.textContent = (PIP.active && PIP.mode === 'fs') ? '退出全屏歌词' : '全屏歌词';
+    pipFsBtn.classList.toggle('on', PIP.active && PIP.mode === 'fs');
+  }
+  updatePipHint();
   applyFloatStyle();
   updateWakeState();
   if (show) { floatApplyPos(); updateFloatLyrics(); }
@@ -1652,16 +1665,53 @@ function bindFloatDrag() {
 }
 
 // ------------------------------------------------------------------ 跨应用悬浮歌词（画中画）
-// 把歌词画到离屏 canvas → captureStream() → 隐藏 <video> → requestPictureInPicture()，
-// 切到桌面或其他应用后，歌词小窗会一直浮在最上层。
-// 需要 Android Chrome 105+ / 桌面 Chrome、Edge；iOS Safari 没有 captureStream，只能降级用应用内悬浮歌词。
-function pipSupported() {
+// 把歌词画到 canvas → captureStream() → <video> → 系统悬浮窗：
+// - 正常方式：requestPictureInPicture()（桌面 Chrome / Edge、安卓 Chrome 105+ 浏览器标签页）
+// - 备用方式：全屏歌词视频，按 Home / 切换应用时由安卓系统自动缩成画中画小窗
+//   （安卓「添加到桌面」的独立应用 WebAPK、以及不支持网页画中画接口的 Edge 安卓版/国产浏览器都走这个）
+function pipEnv() {
+  const ua = navigator.userAgent || '';
+  const m = ua.match(/Android\s+(\d+)/i);
+  let standalone = false;
   try {
-    if (!document.pictureInPictureEnabled) return false;
-    if (typeof HTMLVideoElement === 'undefined' || typeof HTMLVideoElement.prototype.requestPictureInPicture !== 'function') return false;
-    if (typeof HTMLCanvasElement === 'undefined' || typeof HTMLCanvasElement.prototype.captureStream !== 'function') return false;
-    return true;
-  } catch (e) { return false; }
+    standalone = !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  } catch (e) { /* ignore */ }
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const edge = /EdgA\/|EdgiOS\/|Edg\//i.test(ua);
+  const hasApi = typeof HTMLVideoElement !== 'undefined' && typeof HTMLVideoElement.prototype.requestPictureInPicture === 'function';
+  const enabled = !!document.pictureInPictureEnabled;
+  const capture = typeof HTMLCanvasElement !== 'undefined' && typeof HTMLCanvasElement.prototype.captureStream === 'function';
+  return {
+    ua, android: !!m, androidVer: m ? parseInt(m[1], 10) : 0, ios, standalone, edge,
+    hasApi, enabled, capture, api: enabled && hasApi && capture,
+  };
+}
+
+function pipSupported() { return pipEnv().api; }
+
+// 设置页「环境检测」说明：告诉用户当前设备能不能用画中画，不能用时该怎么走备用方式
+function updatePipHint() {
+  const note = $('#fl-pip-note');
+  const row = $('#fl-pip-fs-row');
+  if (!note) return;
+  const env = pipEnv();
+  if (row) row.hidden = !env.android;
+  let t = '';
+  if (env.ios) {
+    t = '环境检测：iOS 不支持网页画中画。跨应用看歌词请开启「开屏显示歌词」（锁屏 / 通知栏显示当前歌词），或用应用内悬浮歌词。';
+  } else if (env.android && env.standalone) {
+    t = '环境检测：当前是「添加到桌面」的独立应用' + (env.edge ? '（Edge 安卓版）' : '') + '。安卓系统会拦截独立应用里的网页画中画浮窗，开启跨应用歌词时会自动改用备用方式「全屏歌词」——进入后按 Home 键 / 切换应用，系统会把它缩成悬浮小窗；若没有浮窗，请到 系统设置 → 应用 → 特殊权限 → 画中画 允许该浏览器。';
+  } else if (env.android && !env.api) {
+    t = '环境检测：当前浏览器没有开放网页画中画接口' + (env.edge ? '（Edge 安卓版常见）' : '') + '。点「开启跨应用歌词」会自动改用备用方式「全屏歌词」——进入后按 Home 键 / 切换应用，系统会把它缩成悬浮小窗；也可以在 Chrome 浏览器里直接打开本页使用标准画中画。';
+  } else if (env.api) {
+    t = '环境检测：画中画接口可用，开启后会直接弹出系统悬浮小窗，切到其他应用也一直在最上层。' +
+      (env.android ? '若切到其他应用后没有看到浮窗，请改用下方「备用：全屏歌词」：进入后按 Home 键由系统缩成小窗。' : '');
+  } else if (env.android) {
+    t = '环境检测：当前浏览器不支持画布画中画，可尝试用备用方式「全屏歌词」：进入后按 Home 键让系统缩成小窗。';
+  } else {
+    t = '环境检测：当前浏览器不支持画中画，跨应用悬浮需要桌面版 Chrome / Edge。';
+  }
+  note.textContent = t;
 }
 
 function pipFitText(ctx, text, maxW) {
@@ -1675,6 +1725,7 @@ function pipDraw() {
   const ctx = PIP.ctx, cvs = PIP.canvas;
   if (!ctx || !cvs) return;
   const W = cvs.width, H = cvs.height;
+  const k = W / 480; // 480×270 为基准，全屏歌词用 960×540 时等比放大
   const song = state.current;
   const tr = lyricTriplet();
   const st = Object.assign({}, DEFAULT_FLOAT_STYLE, state.floatStyle || {});
@@ -1693,38 +1744,45 @@ function pipDraw() {
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = '600 15px "PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+  const font = (weight, px) => weight + ' ' + Math.round(px * k) + 'px "PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+  ctx.font = font(600, 15);
   ctx.fillStyle = 'rgba(232,236,250,.72)';
   const head = song ? ((song.title || '未知歌曲') + (song.artist ? ' · ' + song.artist : '')) : '大杂烩 · 离线音乐';
-  ctx.fillText(pipFitText(ctx, head, W - 44), W / 2, 34);
+  ctx.fillText(pipFitText(ctx, head, W - 44 * k), W / 2, 34 * k);
 
   const dim = !tr.has || (tr.timed && tr.beforeFirst);
   if (tr.prev) {
-    ctx.font = '500 16px "PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+    ctx.font = font(500, 16);
     ctx.fillStyle = hexToRgba(st.next, 0.46);
-    ctx.fillText(pipFitText(ctx, tr.prev, W - 48), W / 2, 92);
+    ctx.fillText(pipFitText(ctx, tr.prev, W - 48 * k), W / 2, 92 * k);
   }
   if (tr.next) {
-    ctx.font = '500 16px "PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+    ctx.font = font(500, 16);
     ctx.fillStyle = hexToRgba(st.next, 0.38);
-    ctx.fillText(pipFitText(ctx, tr.next, W - 48), W / 2, 204);
+    ctx.fillText(pipFitText(ctx, tr.next, W - 48 * k), W / 2, 204 * k);
   }
   ctx.save();
-  ctx.font = '700 27px "PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+  ctx.font = font(700, 27);
   ctx.shadowColor = 'rgba(139,108,255,.75)';
-  ctx.shadowBlur = 18;
+  ctx.shadowBlur = 18 * k;
   ctx.fillStyle = dim ? hexToRgba(st.next, 0.7) : st.played;
-  ctx.fillText(pipFitText(ctx, tr.cur || '♪', W - 56), W / 2, 148);
+  ctx.fillText(pipFitText(ctx, tr.cur || '♪', W - 56 * k), W / 2, 148 * k);
   ctx.restore();
 
   // 底部播放进度
   const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : ((song && song.duration) || 0);
   const p = dur ? Math.max(0, Math.min(1, (audio.currentTime || 0) / dur)) : 0;
-  const bx = 36, bw = W - 72, by = H - 18;
+  const bx = 36 * k, bw = W - 72 * k, by = H - 18 * k;
   ctx.fillStyle = 'rgba(255,255,255,.12)';
-  ctx.fillRect(bx, by, bw, 4);
+  ctx.fillRect(bx, by, bw, 4 * k);
   ctx.fillStyle = accent;
-  ctx.fillRect(bx, by, Math.max(3, bw * p), 4);
+  ctx.fillRect(bx, by, Math.max(3 * k, bw * p), 4 * k);
+  // 全屏歌词（备用方式）提示：还没有进入画中画时显示操作说明
+  if (PIP.mode === 'fs' && !PIP.inPip) {
+    ctx.font = font(500, 13);
+    ctx.fillStyle = 'rgba(232,236,250,.62)';
+    ctx.fillText('按 Home 键 / 切换应用 → 自动缩成悬浮小窗', W / 2, H - 46 * k);
+  }
 }
 
 function pipTick(force) {
@@ -1747,39 +1805,72 @@ function pipTick(force) {
 function pipCleanup() {
   clearInterval(PIP.ticker);
   PIP.ticker = 0;
+  clearTimeout(pipFsTimer);
+  if (PIP.onFsChange) {
+    try { document.removeEventListener('fullscreenchange', PIP.onFsChange); } catch (e) { /* ignore */ }
+    PIP.onFsChange = null;
+  }
   const v = PIP.video;
   if (v) {
     try { v.pause(); } catch (e) { /* ignore */ }
     try { v.srcObject = null; } catch (e) { /* ignore */ }
     try { v.remove(); } catch (e) { /* ignore */ }
   }
+  if (PIP.fsBtn) { try { PIP.fsBtn.remove(); } catch (e) { /* ignore */ } }
   if (PIP.stream) {
     try { PIP.stream.getTracks().forEach((t) => t.stop()); } catch (e) { /* ignore */ }
   }
-  PIP.video = null; PIP.stream = null; PIP.canvas = null; PIP.ctx = null;
-  PIP.active = false; PIP.lastKey = '';
+  PIP.video = null; PIP.stream = null; PIP.canvas = null; PIP.ctx = null; PIP.fsBtn = null;
+  PIP.active = false; PIP.mode = ''; PIP.inPip = false; PIP.nativeFs = false; PIP.lastKey = '';
 }
 
 function pipClose(withToast) {
   if (!PIP.active) return;
+  const mode = PIP.mode;
   try {
     if (document.pictureInPictureElement && document.exitPictureInPicture) {
       const p = document.exitPictureInPicture();
       if (p && p.catch) p.catch(() => {});
     }
   } catch (e) { /* ignore */ }
+  if (mode === 'fs') {
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        const p = document.exitFullscreen();
+        if (p && p.catch) p.catch(() => {});
+      }
+    } catch (e) { /* ignore */ }
+  }
   pipCleanup();
   updateFloatUI();
   if (withToast) toast('已关闭跨应用悬浮歌词');
 }
 
+function pipFailToast(e) {
+  const name = (e && e.name) || '';
+  const msg = String((e && e.message) || e || '');
+  if (name === 'NotAllowedError' || /gesture|user/i.test(msg)) {
+    toast('浏览器要求用户点击后才能开启画中画，请再点一次「开启跨应用歌词」', 3400);
+  } else if (name === 'NotSupportedError') {
+    toast('当前浏览器不支持画中画（需桌面 Chrome / Edge 或安卓 Chrome 105+）', 3600);
+  } else {
+    toast('开启跨应用歌词失败：' + (msg || '未知错误'), 3200);
+  }
+}
+
 async function pipOpen() {
   if (PIP.active) return;
-  if (!pipSupported()) {
-    toast('当前浏览器不支持跨应用悬浮歌词（需 Android Chrome 105+ 或桌面版 Chrome / Edge，iOS 暂不支持）。应用内悬浮歌词仍可正常使用。', 4200);
+  if (!state.current) { toast('先播放一首歌，再开启跨应用歌词'); return; }
+  const env = pipEnv();
+  if (env.ios) { toast('iOS 不支持网页画中画，跨应用看歌词请用「开屏显示歌词」（锁屏 / 通知栏）', 4200); return; }
+  if (!env.capture) { toast('当前浏览器不支持画布视频，无法开启跨应用歌词；可用应用内悬浮歌词或「开屏显示歌词」', 3800); return; }
+  // 安卓「添加到桌面」的独立应用（WebAPK / Edge 桌面快捷方式）会拦截网页画中画浮窗；
+  // 没开放画中画接口的浏览器（如 Edge 安卓版）同理 —— 直接走备用方式：全屏歌词 → 按 Home 自动变浮窗
+  if (env.android && (env.standalone || !env.api)) {
+    await pipOpenFullscreen(true);
     return;
   }
-  if (!state.current) { toast('先播放一首歌，再开启跨应用歌词'); return; }
+  if (!env.api) { toast('当前浏览器不支持画中画，跨应用悬浮需要桌面版 Chrome / Edge', 3600); return; }
   const cvs = document.createElement('canvas');
   cvs.width = 480; cvs.height = 270;
   cvs.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
@@ -1789,7 +1880,9 @@ async function pipOpen() {
   video.muted = true;
   video.playsInline = true;
   video.setAttribute('playsinline', '');
-  video.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
+  video.setAttribute('webkit-playsinline', '');
+  // 留在视口内（2px、透明），部分安卓机型对完全移出屏幕的视频会拒绝进入画中画
+  video.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none';
   document.body.appendChild(video);
   try {
     const stream = cvs.captureStream(15);
@@ -1797,14 +1890,24 @@ async function pipOpen() {
     PIP.canvas = cvs; PIP.ctx = ctx; PIP.video = video; PIP.stream = stream; PIP.lastKey = '';
     try { pipDraw(); } catch (e) { /* ignore */ }
     video.addEventListener('leavepictureinpicture', () => {
-      if (!PIP.active) return;
+      if (!PIP.active || PIP.mode !== 'pip') return;
       pipCleanup();
       updateFloatUI();
       toast('跨应用歌词已关闭');
     });
-    await video.play();
-    await video.requestPictureInPicture();
-    PIP.active = true;
+    // 在点击手势里同步发起：先启动播放（不等待），紧接着请求画中画；首帧未就绪被拒时再补试一次
+    const playP = video.play();
+    if (playP && playP.catch) playP.catch(() => {});
+    let req;
+    try { req = video.requestPictureInPicture(); } catch (err) { req = Promise.reject(err); }
+    try {
+      await req;
+    } catch (e1) {
+      for (let i = 0; i < 12 && video.readyState < 1; i++) await new Promise((r) => setTimeout(r, 50));
+      await new Promise((r) => setTimeout(r, 60));
+      await video.requestPictureInPicture();
+    }
+    PIP.active = true; PIP.mode = 'pip';
     PIP.ticker = setInterval(() => pipTick(false), 300);
     updateFloatUI();
     toast('已开启跨应用悬浮歌词：切到桌面或其他应用时歌词会一直浮在最上层', 3200);
@@ -1817,16 +1920,108 @@ async function pipOpen() {
       try { cvs.remove(); } catch (err) { /* ignore */ }
       if (PIP.stream) PIP.stream.getTracks().forEach((t) => t.stop());
     } catch (err) { /* ignore */ }
-    PIP.stream = null; PIP.canvas = null; PIP.ctx = null; PIP.active = false;
+    PIP.stream = null; PIP.canvas = null; PIP.ctx = null; PIP.active = false; PIP.mode = '';
     updateFloatUI();
-    const msg = String((e && e.message) || e || '');
-    if ((e && e.name === 'NotAllowedError') || /gesture|user/i.test(msg)) {
-      toast('浏览器要求用户点击后才能开启画中画，请再点一次「开启跨应用歌词」', 3400);
-    } else if (e && e.name === 'NotSupportedError') {
-      toast('当前浏览器不支持画中画（需 Android Chrome 105+ 或桌面 Chrome / Edge）', 3600);
+    if (env.android) {
+      // 安卓标准画中画被拒 → 自动切换备用方式
+      await pipOpenFullscreen(true);
     } else {
-      toast('开启跨应用歌词失败：' + (msg || '未知错误'), 3000);
+      pipFailToast(e);
     }
+  }
+}
+
+// 备用方式：全屏歌词视频 → 按 Home / 切换应用时由安卓系统自动缩成画中画浮窗
+// （不依赖 requestPictureInPicture，安卓「添加到桌面」独立应用也能用）
+async function pipOpenFullscreen(auto) {
+  if (PIP.active) return;
+  if (!state.current) { toast('先播放一首歌，再开启跨应用歌词'); return; }
+  const env = pipEnv();
+  if (!env.android) { toast('全屏歌词备用方式仅用于安卓；桌面请直接用画中画'); return; }
+  if (!env.capture) { toast('当前浏览器不支持画布视频，无法使用全屏歌词备用方式'); return; }
+  const cvs = document.createElement('canvas');
+  cvs.width = 960; cvs.height = 540;
+  const ctx = cvs.getContext('2d');
+  const video = document.createElement('video');
+  video.muted = true;
+  video.playsInline = true;
+  video.setAttribute('playsinline', '');
+  video.setAttribute('webkit-playsinline', '');
+  video.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;object-fit:contain;background:#000;z-index:9999';
+  document.body.appendChild(video);
+  // 应用内全屏（系统全屏被拒时）用的退出按钮；原生全屏时 DOM 被视频覆盖看不到，靠返回键退出全屏
+  const fsBtn = document.createElement('button');
+  fsBtn.id = 'pip-fs-exit';
+  fsBtn.type = 'button';
+  fsBtn.textContent = '✕ 退出全屏歌词';
+  fsBtn.style.cssText = 'position:fixed;top:14px;right:14px;z-index:10000;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(12,16,28,.72);color:#e8ecfa;font-size:13px;line-height:1.2';
+  fsBtn.addEventListener('click', (e) => { e.stopPropagation(); pipClose(true); });
+  document.body.appendChild(fsBtn);
+  PIP.fsBtn = fsBtn;
+  try {
+    const stream = cvs.captureStream(15);
+    video.srcObject = stream;
+    PIP.canvas = cvs; PIP.ctx = ctx; PIP.video = video; PIP.stream = stream; PIP.lastKey = '';
+    PIP.mode = 'fs';
+    try { pipDraw(); } catch (e) { /* ignore */ }
+    video.addEventListener('enterpictureinpicture', () => {
+      PIP.inPip = true;
+      try { pipTick(true); } catch (e) { /* ignore */ }
+    });
+    video.addEventListener('leavepictureinpicture', () => {
+      if (!PIP.active || PIP.mode !== 'fs') return;
+      pipClose(false);
+      toast('跨应用歌词已关闭');
+    });
+    PIP.onFsChange = () => {
+      if (!PIP.active || PIP.mode !== 'fs') return;
+      if (document.fullscreenElement) return;
+      clearTimeout(pipFsTimer);
+      // 进入系统自动画中画时也会先退出全屏：稍等一下，若确实进入了画中画就不清理
+      pipFsTimer = setTimeout(() => {
+        if (!PIP.active || PIP.mode !== 'fs') return;
+        if (document.fullscreenElement || document.pictureInPictureElement || PIP.inPip) return;
+        pipCleanup();
+        updateFloatUI();
+        toast('已退出全屏歌词');
+      }, 500);
+    };
+    document.addEventListener('fullscreenchange', PIP.onFsChange);
+    PIP.active = true;
+    const playP = video.play();
+    if (playP && playP.catch) playP.catch(() => {});
+    PIP.ticker = setInterval(() => pipTick(false), 300);
+    updateFloatUI();
+    PIP.nativeFs = false;
+    const fsP = video.requestFullscreen ? video.requestFullscreen() : Promise.reject(new Error('no fullscreen'));
+    try {
+      await fsP;
+      PIP.nativeFs = true;
+    } catch (e) {
+      // 少数机型不允许对 video 直接全屏：退而全屏整个页面，video 固定在屏幕上
+      try {
+        if (document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+          PIP.nativeFs = true;
+        }
+      } catch (e2) { /* 连系统全屏都不允许：保留应用内全屏歌词（有退出按钮），不中断 */ }
+    }
+    if (PIP.nativeFs) toast('已进入全屏歌词：按 Home 键 / 切换应用，系统会自动把它缩成悬浮小窗', 4200);
+    else toast('已进入全屏歌词（当前环境不允许系统全屏）：按 Home 键尝试缩成悬浮小窗，或点右上角退出', 4200);
+  } catch (e) {
+    try {
+      if (PIP.video === video) PIP.video = null;
+      try { video.pause(); } catch (err) { /* ignore */ }
+      try { video.srcObject = null; } catch (err) { /* ignore */ }
+      try { video.remove(); } catch (err) { /* ignore */ }
+      try { cvs.remove(); } catch (err) { /* ignore */ }
+      try { fsBtn.remove(); } catch (err) { /* ignore */ }
+      if (PIP.fsBtn === fsBtn) PIP.fsBtn = null;
+      if (PIP.stream) { try { PIP.stream.getTracks().forEach((t) => t.stop()); } catch (err) { /* ignore */ } }
+    } catch (err) { /* ignore */ }
+    PIP.stream = null; PIP.canvas = null; PIP.ctx = null; PIP.mode = ''; PIP.active = false;
+    updateFloatUI();
+    toast('开启全屏歌词失败：' + ((e && e.message) || e || '未知错误'), 3400);
   }
 }
 
@@ -3170,6 +3365,11 @@ function bindEvents() {
   $('#fl-close').addEventListener('click', () => setFloatOn(false));
   $('#fl-pip').addEventListener('click', togglePip);
   $('#fl-bar-pip').addEventListener('click', togglePip);
+  const pipFsBtn = $('#fl-pip-fs');
+  if (pipFsBtn) pipFsBtn.addEventListener('click', () => {
+    if (PIP.active) { pipClose(true); return; }
+    pipOpenFullscreen(false);
+  });
   $('#np-float').addEventListener('click', () => {
     closeNP();
     setFloatOn(!state.floatOn);

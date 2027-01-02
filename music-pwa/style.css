@@ -484,6 +484,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 /* 跨应用画中画歌词按钮 */
 .pip-btn{box-shadow:none;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:7px 12px;font-size:12px;white-space:nowrap}
 .pip-btn.on{background:linear-gradient(135deg,var(--accent),#6d8bff);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(var(--accent-rgb),.35)}
+.pip-note{font-size:11.5px;line-height:1.6;padding:0 4px 8px;color:var(--muted)}
 .fl-tool.on{color:var(--accent)}
 
 /* 悬浮歌词样式设置 */
