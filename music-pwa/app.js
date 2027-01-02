@@ -155,9 +155,8 @@ const PIP = {
 };
 
 /* 手机返回键：页面内层级栈（主页 → 播放页 / 弹窗 / 其他标签页 / 多选）
-   有层级时压入一条历史哨兵，返回键逐层关闭；主页再返回交给系统（退出 / 切后台） */
+   历史里始终保留一条哨兵记录：有层级时返回键逐层关闭，回到主页后再按返回也不退出（拦截并保留后台播放） */
 const navLayers = [];
-let guardCleanupTimer = 0;
 
 // ------------------------------------------------------------------ 拼音搜索
 async function loadPinyin() {
@@ -849,18 +848,23 @@ function removeLayer(kind) {
   const i = navLayers.lastIndexOf(kind);
   if (i >= 0) navLayers.splice(i, 1);
 }
-function closeLayer(kind, fromBack) {
+function closeLayer(kind) {
+  // 从界面关闭层级：主页哨兵常驻，不再需要 history.back() 清理
   removeLayer(kind);
-  if (fromBack) return;
-  clearTimeout(guardCleanupTimer);
-  // 延后清理：同一轮同步代码里可能「关弹窗 → 马上打开播放页/切换标签」，这时哨兵还要继续用
-  guardCleanupTimer = setTimeout(() => {
-    if (navLayers.length) return;
-    if (isGuardState()) { try { history.back(); } catch (e) { /* ignore */ } }
-  }, 40);
 }
+let homeBackToastAt = 0;
 function handlePopState() {
-  if (!navLayers.length) return; // 自己 history.back() 清哨兵，或已经在主页
+  // 先把哨兵补回（同步 pushState，返回键永远停留在本页，不会退出/关闭应用）
+  armHistoryGuard();
+  if (!navLayers.length) {
+    // 已在主页：拦截返回键，不退出应用，音乐继续播放（真正切后台由系统 Home 键/手势完成）
+    const now = Date.now();
+    if (now - homeBackToastAt > 3000) {
+      homeBackToastAt = now;
+      toast('返回键已拦截：应用不退出、音乐继续播放（按 Home 键可切到后台）', 2600);
+    }
+    return;
+  }
   const kind = navLayers[navLayers.length - 1];
   removeLayer(kind);
   try {
@@ -869,8 +873,6 @@ function handlePopState() {
     else if (kind === 'tab') activateTab('library', { fromBack: true });
     else if (kind === 'select') exitSelectMode(true, true);
   } catch (e) { /* ignore */ }
-  // 还有上一层就再压一个哨兵，保证下一次返回继续逐层回主页
-  if (navLayers.length) armHistoryGuard();
 }
 
 // ------------------------------------------------------------------ 顶部标签 / 滚动悬浮按钮（返回顶部、定位当前播放）
@@ -3363,14 +3365,9 @@ function restoreLast(st) {
 // ------------------------------------------------------------------ 启动
 async function init() {
   bindEvents();
-  // 刷新时若正停留在播放页/弹窗/其他标签页，历史里会残留一条层级哨兵：
-  // 启动后回到主页，把它清掉，保证主页按返回键能直接退出/切后台
-  if (isGuardState()) {
-    setTimeout(() => {
-      if (navLayers.length) return;
-      try { history.back(); } catch (e) { /* ignore */ }
-    }, 0);
-  }
+  // 刷新/重开时先归位：若历史记录里残留旧的层级哨兵，把它还原成普通记录，再统一压入新的主页哨兵
+  if (isGuardState()) { try { history.replaceState(null, ''); } catch (e) { /* ignore */ } }
+  armHistoryGuard();
   await openDB();
   await loadPinyin();
 
