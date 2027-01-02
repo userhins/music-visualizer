@@ -156,6 +156,7 @@ const CHECK_ICON = '<svg viewBox="0 0 20 20" width="12" height="12" aria-hidden=
 const PIP = {
   active: false, mode: '', video: null, canvas: null, ctx: null, stream: null,
   ticker: 0, lastKey: '', inPip: false, onFsChange: null, fsBtn: null, nativeFs: false,
+  fsWrap: null, pendingFsCleanup: false, lastHintAt: 0,
 };
 let pipFsTimer = 0;
 
@@ -981,6 +982,7 @@ let playToken = 0;
 
 function saveSettings() {
   try {
+    const playing = !!state.loadedId && state.current && state.loadedId === state.current.id && !audio.paused && !audio.ended;
     localStorage.setItem('dhhp_state_v1', JSON.stringify({
       mode: state.mode,
       npView: state.npView,
@@ -995,6 +997,9 @@ function saveSettings() {
       queue: state.queue,
       queuePos: state.queuePos,
       insertedQueue: state.insertedQueue,
+      // 断点续播：被系统/误操作关掉应用后，重开能回到同一首歌的同一进度
+      lastPos: playing || (state.loadedId && state.current && state.loadedId === state.current.id) ? (audio.currentTime || 0) : 0,
+      lastPlaying: playing,
     }));
   } catch (e) { /* ignore */ }
 }
@@ -1700,7 +1705,7 @@ function updatePipHint() {
   if (env.ios) {
     t = '环境检测：iOS 不支持网页画中画。跨应用看歌词请开启「开屏显示歌词」（锁屏 / 通知栏显示当前歌词），或用应用内悬浮歌词。';
   } else if (env.android && env.standalone) {
-    t = '环境检测：当前是「添加到桌面」的独立应用' + (env.edge ? '（Edge 安卓版）' : '') + '。安卓系统会拦截独立应用里的网页画中画浮窗，开启跨应用歌词时会自动改用备用方式「全屏歌词」——进入后按 Home 键 / 切换应用，系统会把它缩成悬浮小窗；若没有浮窗，请到 系统设置 → 应用 → 特殊权限 → 画中画 允许该浏览器。';
+    t = '环境检测：当前是「添加到桌面」的独立应用' + (env.edge ? '（Edge 安卓版）' : '') + '。安卓会拦截独立应用里的网页画中画浮窗，开启跨应用歌词会自动改用备用方式「全屏歌词」——进入后按 Home 键 / 切换应用，支持自动画中画的浏览器会把它缩成悬浮小窗。若按 Home 没出现浮窗（Edge 常见）：到 系统设置 → 应用 → 特殊权限 → 画中画 允许，或改用 Chrome 打开本页并「添加到主屏幕」。右上角「✕」随时可退出。';
   } else if (env.android && !env.api) {
     t = '环境检测：当前浏览器没有开放网页画中画接口' + (env.edge ? '（Edge 安卓版常见）' : '') + '。点「开启跨应用歌词」会自动改用备用方式「全屏歌词」——进入后按 Home 键 / 切换应用，系统会把它缩成悬浮小窗；也可以在 Chrome 浏览器里直接打开本页使用标准画中画。';
   } else if (env.api) {
@@ -1806,6 +1811,8 @@ function pipCleanup() {
   clearInterval(PIP.ticker);
   PIP.ticker = 0;
   clearTimeout(pipFsTimer);
+  pipFsTimer = 0;
+  PIP.pendingFsCleanup = false;
   if (PIP.onFsChange) {
     try { document.removeEventListener('fullscreenchange', PIP.onFsChange); } catch (e) { /* ignore */ }
     PIP.onFsChange = null;
@@ -1816,11 +1823,13 @@ function pipCleanup() {
     try { v.srcObject = null; } catch (e) { /* ignore */ }
     try { v.remove(); } catch (e) { /* ignore */ }
   }
-  if (PIP.fsBtn) { try { PIP.fsBtn.remove(); } catch (e) { /* ignore */ } }
+  if (PIP.fsWrap) { try { PIP.fsWrap.remove(); } catch (e) { /* ignore */ } }
+  if (PIP.fsBtn && PIP.fsBtn.parentNode) { try { PIP.fsBtn.remove(); } catch (e) { /* ignore */ } }
   if (PIP.stream) {
     try { PIP.stream.getTracks().forEach((t) => t.stop()); } catch (e) { /* ignore */ }
   }
   PIP.video = null; PIP.stream = null; PIP.canvas = null; PIP.ctx = null; PIP.fsBtn = null;
+  PIP.fsWrap = null;
   PIP.active = false; PIP.mode = ''; PIP.inPip = false; PIP.nativeFs = false; PIP.lastKey = '';
 }
 
@@ -1947,22 +1956,40 @@ async function pipOpenFullscreen(auto) {
   video.playsInline = true;
   video.setAttribute('playsinline', '');
   video.setAttribute('webkit-playsinline', '');
-  video.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;object-fit:contain;background:#000;z-index:9999';
-  document.body.appendChild(video);
-  // 应用内全屏（系统全屏被拒时）用的退出按钮；原生全屏时 DOM 被视频覆盖看不到，靠返回键退出全屏
+  // 关键：video 和退出按钮放进同一个容器，系统全屏请求「容器」而不是 video ——
+  // 此前全屏请求在 video 上，按钮留在 body 里不在全屏层内，原生全屏时看不到也点不到；
+  // 现在无论走到原生全屏还是应用内全屏，「✕ 退出」都在全屏层内，始终可见可点。
+  const wrap = document.createElement('div');
+  wrap.id = 'pip-fs-wrap';
+  wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center';
+  video.style.cssText = 'width:100vw;height:100vh;object-fit:contain;background:#000';
+  wrap.appendChild(video);
   const fsBtn = document.createElement('button');
   fsBtn.id = 'pip-fs-exit';
   fsBtn.type = 'button';
   fsBtn.textContent = '✕ 退出全屏歌词';
-  fsBtn.style.cssText = 'position:fixed;top:14px;right:14px;z-index:10000;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(12,16,28,.72);color:#e8ecfa;font-size:13px;line-height:1.2';
-  fsBtn.addEventListener('click', (e) => { e.stopPropagation(); pipClose(true); });
-  document.body.appendChild(fsBtn);
+  fsBtn.style.cssText = 'position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));'
+    + 'z-index:10000;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.28);'
+    + 'background:rgba(12,16,28,.78);color:#e8ecfa;font-size:15px;line-height:1.2;touch-action:manipulation;cursor:pointer';
+  // pointerdown + click 双保险：部分安卓浏览器在全屏视频上层会吞掉合成 click
+  const exitHandler = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.type === 'click' && !PIP.active) return; // pointerdown 已处理过，避免重复
+    pipClose(true);
+  };
+  fsBtn.addEventListener('pointerdown', exitHandler);
+  fsBtn.addEventListener('click', exitHandler);
+  wrap.appendChild(fsBtn);
+  document.body.appendChild(wrap);
+  PIP.fsWrap = wrap;
   PIP.fsBtn = fsBtn;
   try {
     const stream = cvs.captureStream(15);
     video.srcObject = stream;
     PIP.canvas = cvs; PIP.ctx = ctx; PIP.video = video; PIP.stream = stream; PIP.lastKey = '';
     PIP.mode = 'fs';
+    PIP.pendingFsCleanup = false;
     try { pipDraw(); } catch (e) { /* ignore */ }
     video.addEventListener('enterpictureinpicture', () => {
       PIP.inPip = true;
@@ -1977,10 +2004,12 @@ async function pipOpenFullscreen(auto) {
       if (!PIP.active || PIP.mode !== 'fs') return;
       if (document.fullscreenElement) return;
       clearTimeout(pipFsTimer);
-      // 进入系统自动画中画时也会先退出全屏：稍等一下，若确实进入了画中画就不清理
+      // 进入系统自动画中画时也会先退出全屏：稍等一下，若确实进入了画中画就不清理；
+      // 若此刻页面已被切到后台（按了 Home），先记账，回到前台再给结论与提示
       pipFsTimer = setTimeout(() => {
         if (!PIP.active || PIP.mode !== 'fs') return;
         if (document.fullscreenElement || document.pictureInPictureElement || PIP.inPip) return;
+        if (document.hidden) { PIP.pendingFsCleanup = true; return; }
         pipCleanup();
         updateFloatUI();
         toast('已退出全屏歌词');
@@ -1993,12 +2022,12 @@ async function pipOpenFullscreen(auto) {
     PIP.ticker = setInterval(() => pipTick(false), 300);
     updateFloatUI();
     PIP.nativeFs = false;
-    const fsP = video.requestFullscreen ? video.requestFullscreen() : Promise.reject(new Error('no fullscreen'));
+    const fsP = wrap.requestFullscreen ? wrap.requestFullscreen() : Promise.reject(new Error('no fullscreen'));
     try {
       await fsP;
       PIP.nativeFs = true;
     } catch (e) {
-      // 少数机型不允许对 video 直接全屏：退而全屏整个页面，video 固定在屏幕上
+      // 少数机型不允许对普通容器全屏：退而全屏整个页面，容器仍在屏幕上（退出按钮同样可用）
       try {
         if (document.documentElement.requestFullscreen) {
           await document.documentElement.requestFullscreen();
@@ -2013,9 +2042,8 @@ async function pipOpenFullscreen(auto) {
       if (PIP.video === video) PIP.video = null;
       try { video.pause(); } catch (err) { /* ignore */ }
       try { video.srcObject = null; } catch (err) { /* ignore */ }
-      try { video.remove(); } catch (err) { /* ignore */ }
-      try { cvs.remove(); } catch (err) { /* ignore */ }
-      try { fsBtn.remove(); } catch (err) { /* ignore */ }
+      try { wrap.remove(); } catch (err) { /* ignore */ }
+      if (PIP.fsWrap === wrap) PIP.fsWrap = null;
       if (PIP.fsBtn === fsBtn) PIP.fsBtn = null;
       if (PIP.stream) { try { PIP.stream.getTracks().forEach((t) => t.stop()); } catch (err) { /* ignore */ } }
     } catch (err) { /* ignore */ }
@@ -2028,6 +2056,24 @@ async function pipOpenFullscreen(auto) {
 function togglePip() {
   if (PIP.active) { pipClose(true); return; }
   pipOpen();
+}
+
+// 全屏歌词按 Home 后回到前台的结论提示：
+// - 系统没生成画中画小窗时（Edge 安卓版常见），给明确原因和替代做法，而不是无声消失
+function fsReturnHint() {
+  if (!PIP.active || PIP.mode !== 'fs') return;
+  if (document.fullscreenElement || document.pictureInPictureElement || PIP.inPip) return;
+  const now = Date.now();
+  if (now - PIP.lastHintAt < 8000) return;
+  PIP.lastHintAt = now;
+  if (PIP.pendingFsCleanup) {
+    PIP.pendingFsCleanup = false;
+    pipCleanup();
+    updateFloatUI();
+    toast('按 Home 后系统没有生成悬浮小窗：当前浏览器不支持自动画中画（Edge 安卓版常见）。可在 系统设置 → 应用 → 特殊权限 → 画中画 里允许，或改用 Chrome 打开本页并「添加到主屏幕」。', 6200);
+  } else {
+    toast('若刚才按 Home 没出现悬浮小窗：请到 系统设置 → 应用 → 特殊权限 → 画中画 允许该浏览器，或改用 Chrome 安装本应用。全屏歌词还在，可直接再按 Home 重试。', 6200);
+  }
 }
 
 function updateProgress() {
@@ -2046,9 +2092,15 @@ function updateProgress() {
     try { navigator.mediaSession.setPositionState({ duration: dur, playbackRate: 1, position: Math.min(cur, dur) }); }
     catch (e) { /* ignore */ }
   }
+  // 播放中每 3 秒落一次盘：万一应用被系统侧滑/误操作关掉，重开最多损失 3 秒进度
+  if (!audio.paused && Date.now() - lastAutoSaveAt > 3000) {
+    lastAutoSaveAt = Date.now();
+    saveSettings();
+  }
   if (PIP.active) pipTick(false);
 }
 let lastPosStateAt = 0;
+let lastAutoSaveAt = 0;
 
 function setMode(mode) {
   state.mode = mode;
@@ -2131,6 +2183,17 @@ async function playSongById(id, queueIds, pos, opts = {}) {
   state.lyricOffset = loadLyricOffset(id);
   audio.src = objUrls.audio;
   try { audio.load(); } catch (e) { /* ignore */ }
+  // 断点续播：元数据就绪后跳到上次播放位置
+  if (opts.resumeSec && opts.resumeSec > 2) {
+    const seekTo = Math.max(0, opts.resumeSec);
+    const applySeek = () => {
+      try {
+        if (isFinite(audio.duration) && audio.duration > 0 && seekTo < audio.duration - 1) audio.currentTime = seekTo;
+      } catch (e) { /* ignore */ }
+    };
+    if (audio.readyState >= 1) applySeek();
+    else audio.addEventListener('loadedmetadata', applySeek, { once: true });
+  }
 
   const lyr = await getLyrics(id);
   if (token !== playToken) return;
@@ -2144,7 +2207,7 @@ async function playSongById(id, queueIds, pos, opts = {}) {
   if (EQ.ctx && EQ.ctx.state === 'suspended') { EQ.ctx.resume().catch(() => {}); }
   try { await audio.play(); } catch (e) {
     if (e && e.name === 'NotAllowedError') {
-      toast('请再点一次播放键开始播放');
+      toast(opts.resumeSec > 2 ? '已恢复上次播放位置，点一下播放键继续播放' : '请再点一次播放键开始播放');
     } else if (e && e.name !== 'AbortError') {
       toast('播放失败：' + ((e && e.message) || '格式不支持'));
     }
@@ -2160,7 +2223,10 @@ function togglePlay() {
   }
   if (state.loadedId !== state.current.id || !audio.src) {
     const pos = state.queuePos >= 0 ? state.queuePos : 0;
-    playSongById(state.current.id, state.queue.length ? null : [state.current.id], pos);
+    // 上次被关掉时没在播放但进度 >2 秒：这次手动点播放要从原进度继续
+    const resumeSec = pendingResume && pendingResume.id === state.current.id ? pendingResume.pos : 0;
+    pendingResume = null;
+    playSongById(state.current.id, state.queue.length ? null : [state.current.id], pos, { resumeSec });
     return;
   }
   if (audio.paused) {
@@ -3497,8 +3563,8 @@ function bindEvents() {
   $('#sheet-mask').addEventListener('click', (e) => { if (e.target === $('#sheet-mask')) closeSheet(); });
 
   // 音频事件
-  audio.addEventListener('play', () => { updatePlayIcons(); state.userScrollUntil = 0; syncWakeLock(); });
-  audio.addEventListener('pause', () => { updatePlayIcons(); syncWakeLock(); });
+  audio.addEventListener('play', () => { updatePlayIcons(); state.userScrollUntil = 0; syncWakeLock(); saveSettings(); });
+  audio.addEventListener('pause', () => { updatePlayIcons(); syncWakeLock(); saveSettings(); });
   audio.addEventListener('ended', () => { updatePlayIcons(); onEnded(); });
   audio.addEventListener('loadedmetadata', () => updateProgress());
   audio.addEventListener('durationchange', () => updateProgress());
@@ -3539,6 +3605,9 @@ function bindEvents() {
 }
 
 // ------------------------------------------------------------------ 恢复上次状态
+// 断点续播：上次会话被关掉时正在播的歌与进度（restoreLast 里填充，init/togglePlay 消费）
+let pendingResume = null;
+
 function restoreLast(st) {
   const q = Array.isArray(st.queue) ? st.queue.filter((id) => state.byId.has(id)) : [];
   state.queue = q;
@@ -3558,6 +3627,8 @@ function restoreLast(st) {
     $('#np-progress').value = '0';
     $('#np-cur').textContent = '0:00';
     $('#np-dur').textContent = fmtTime(song.duration || 0);
+    const pos = Number(st.lastPos) || 0;
+    if (pos > 2 || st.lastPlaying) pendingResume = { id: song.id, pos, autoplay: !!st.lastPlaying };
   }
   if (st.queuePos >= 0 && st.queuePos < state.queue.length && !state.current) state.queuePos = st.queuePos;
 }
@@ -3606,6 +3677,13 @@ async function init() {
   Array.from(state.liked).forEach((id) => { if (!state.byId.has(id)) { state.liked.delete(id); likedDirty = true; } });
   if (likedDirty) saveLiked();
   restoreLast(st);
+  // 断点续播：上次会话被关掉时正在播 → 重开自动接着播；浏览器拦自动播放时会提示手动点一下
+  if (pendingResume && pendingResume.autoplay) {
+    const rid = pendingResume.id;
+    const rpos = pendingResume.pos;
+    pendingResume = null;
+    playSongById(rid, null, undefined, { keepQueuePos: true, resumeSec: rpos }).catch(() => {});
+  }
   updateModeUI();
   renderEqUI();
   refreshAll();
@@ -3621,10 +3699,14 @@ async function init() {
   syncWakeLock();
   maybeAutoFetchCovers();
 
-  // 保存页面状态时用；回到前台时重新申请屏幕常亮
+  // 保存页面状态时用；回到前台时重新申请屏幕常亮 + 处理全屏歌词按 Home 后的结论提示
   window.addEventListener('pagehide', saveSettings);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) saveSettings();
+    else {
+      saveSettings();
+      fsReturnHint();
+    }
     syncWakeLock();
   });
   // 首次进入有数据但未授权 EQ 的情况下恢复 EQ 设置不做处理
